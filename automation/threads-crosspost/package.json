@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "crosspost": "tsx src/cli.ts run",
+    "connect": "tsx src/setup.ts",
     "preview": "tsx src/cli.ts preview",
     "token:check": "tsx src/cli.ts token-check",
     "token:exchange": "tsx src/cli.ts token-exchange",
-    "token:refresh": "tsx src/cli.ts token-refresh",
     "test": "tsx --test src/*.test.ts",
     "typecheck": "tsc --noEmit"
   },

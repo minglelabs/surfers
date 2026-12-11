@@ -17,6 +17,7 @@ const envSchema = z.object({
   THREADS_KO_TOKEN: optionalString,
   THREADS_EN_TOKEN: optionalString,
   THREADS_APP_SECRET: optionalString,
+  CROSSPOST_STATE_KEY: optionalString,
   THREADS_API_BASE: z.string().url().default("https://graph.threads.com/v1.0"),
   ANTHROPIC_MODEL: z.string().min(1).default("claude-opus-5-5"),
   ANTHROPIC_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
@@ -37,6 +38,7 @@ export type CrosspostEnv = {
   koToken?: string | undefined;
   enToken?: string | undefined;
   appSecret?: string | undefined;
+  stateKey?: string | undefined;
   threadsApiBase: string;
   model: string;
   effort: "low" | "medium" | "high" | "xhigh" | "max";
@@ -67,6 +69,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     koToken: parsed.THREADS_KO_TOKEN,
     enToken: parsed.THREADS_EN_TOKEN,
     appSecret: parsed.THREADS_APP_SECRET,
+    stateKey: parsed.CROSSPOST_STATE_KEY,
     threadsApiBase: parsed.THREADS_API_BASE.replace(/\/$/, ""),
     model: parsed.ANTHROPIC_MODEL,
     effort: parsed.ANTHROPIC_EFFORT,

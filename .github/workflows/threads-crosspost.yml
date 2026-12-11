@@ -63,6 +63,7 @@ jobs:
           THREADS_KO_TOKEN: ${{ secrets.THREADS_KO_TOKEN }}
           THREADS_EN_TOKEN: ${{ secrets.THREADS_EN_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CROSSPOST_STATE_KEY: ${{ secrets.CROSSPOST_STATE_KEY }}
           CROSSPOST_DRY_RUN: ${{ (inputs.dry_run && inputs.dry_run != 'default') && inputs.dry_run || vars.THREADS_CROSSPOST_DRY_RUN || 'true' }}
           CROSSPOST_TOPIC_TAG: ${{ vars.THREADS_CROSSPOST_TOPIC_TAG }}
         run: pnpm crosspost

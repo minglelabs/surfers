@@ -12,59 +12,27 @@
 
 ## 처음 설정 (한 번만)
 
-### 1. Meta 앱과 토큰
+### 1. Meta 앱 (한 번만)
 
-1. [developers.facebook.com](https://developers.facebook.com/apps)에서 앱 만들기 → 사용 사례 **"Threads API 액세스"** 선택.
-2. 권한에 `threads_basic`, `threads_content_publish`를 추가합니다.
-3. **앱 역할 → 역할 → Threads 테스터**에 두 계정(@surfers.ai, 영어 계정)을 추가합니다. 그다음 각 계정의 Threads 앱 **설정 → 계정 → 웹사이트 권한**에서 초대를 수락합니다. 앱 검수 없이 테스터 계정으로 바로 쓸 수 있습니다.
-4. 대시보드의 토큰 생성기나 Graph API 탐색기에서 계정별 사용자 토큰을 만듭니다. 1시간짜리 토큰이면 60일 토큰으로 바꿉니다. `.env`에 `THREADS_APP_SECRET`을 넣은 뒤 실행하세요:
+1. [developers.facebook.com](https://developers.facebook.com/apps)에서 앱을 만들고, 사용 사례는 **"Threads API 액세스"**를 고릅니다. 권한은 `threads_basic`, `threads_content_publish`입니다.
+2. **앱 역할 → Threads 테스터**에 두 계정(@surfers.ai, 영어 계정)을 추가합니다. 각 계정의 Threads **설정 → 계정 → 웹사이트 권한**에서 초대를 수락합니다. 앱 검수는 필요 없습니다.
+3. 사용 사례 설정의 토큰 생성기에서 계정별 토큰을 만듭니다.
 
-```bash
-cd automation/threads-crosspost && pnpm install
-```
+### 2. 명령 하나로 연결
 
 ```bash
-pnpm token:exchange --token <1시간짜리 토큰>
+cd ~/surfers && git pull && cd automation/threads-crosspost && pnpm install && pnpm run connect
 ```
 
-5. `.env`에 `THREADS_KO_TOKEN`, `THREADS_EN_TOKEN`을 넣고 확인합니다. 두 계정 아이디가 맞게 나오면 됩니다:
+순서대로 물어보는 값을 붙여넣으면 됩니다. 입력한 값은 화면에 안 보입니다.
 
-```bash
-pnpm token:check
-```
+- Threads 앱 시크릿: 토큰이 1시간짜리일 때만 필요하고, 아니면 그냥 Enter.
+- 한국어 계정 토큰, 영어 계정 토큰: 계정 이름을 보여주고 방향이 맞는지 한 번 더 묻습니다.
+- Claude API 키: [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys)
 
-### 2. GitHub에 비밀값 넣기
+값을 하나씩 확인한 뒤 GitHub Secrets에 저장합니다. 저장소가 공개라서 파일에는 남기지 않습니다. 그다음 **미리보기 모드로 켜고** 첫 실행을 시작합니다.
 
-저장소가 **공개**라서 토큰은 절대 파일에 넣지 말고 Secrets에만 넣습니다. 각 명령은 값을 물어봅니다.
-
-```bash
-gh secret set THREADS_KO_TOKEN --repo minglelabs/surfers
-```
-
-```bash
-gh secret set THREADS_EN_TOKEN --repo minglelabs/surfers
-```
-
-```bash
-gh secret set ANTHROPIC_API_KEY --repo minglelabs/surfers
-```
-
-```bash
-gh secret set THREADS_SECRETS_ADMIN_TOKEN --repo minglelabs/surfers
-```
-
-- `ANTHROPIC_API_KEY`: [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys)에서 만듭니다.
-- `THREADS_SECRETS_ADMIN_TOKEN`: 매주 토큰을 연장해서 Secrets에 다시 저장하는 데 씁니다. GitHub **fine-grained token**을 만들고, 이 저장소만 고른 뒤 권한은 **Secrets: Read and write**만 줍니다. 없으면 60일 뒤 토큰이 만료됩니다.
-
-### 3. 켜기 (처음엔 미리보기 모드)
-
-```bash
-gh variable set THREADS_CROSSPOST_ENABLED --body true --repo minglelabs/surfers
-```
-
-```bash
-gh variable set THREADS_CROSSPOST_DRY_RUN --body true --repo minglelabs/surfers
-```
+### 3. 실제 게시로 전환
 
 미리보기 모드에서는 아무것도 올리지 않습니다. 한국어 글을 올리고 30분쯤 뒤 **Actions → Threads crosspost → 실행 요약**에서 영어 초안을 확인하세요. 마음에 들면 실제 게시로 바꿉니다:
 
@@ -94,6 +62,7 @@ pnpm preview --recent 5
 
 - **Actions 로그는 공개입니다.** 영어 초안과 건너뛴 이유가 실행 요약에 보입니다. 토큰은 가려집니다.
 - 처리 기록은 `threads-crosspost-state` 브랜치의 `state.json`에 남습니다. 같은 글이 두 번 올라가지 않게 막는 기록이니 지우지 마세요.
+- Threads 토큰은 일주일마다 자동으로 60일씩 연장됩니다. 연장된 토큰은 `CROSSPOST_STATE_KEY`(연결 명령이 만든 무작위 키)로 암호화해서 같은 파일에 둡니다. 한 달 넘게 실행이 멈췄다가 토큰이 만료되면 `pnpm run connect`를 다시 실행하세요.
 - 실패한 글은 다음 실행에서 한 번 더 시도하고, 그래도 안 되면 포기합니다(`gave_up`). 직접 올리면 됩니다.
 - 저장소에 60일간 활동이 없으면 GitHub가 스케줄 실행을 끌 수 있습니다. 그러면 Actions 탭에서 다시 켜세요.
 - 기본 모델은 `claude-opus-5-5`입니다. 정책상 거절되는 글이면 API가 같은 호출 안에서 기본 대체 모델로 다시 시도합니다(`fallbacks: "default"`).
