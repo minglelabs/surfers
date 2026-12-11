@@ -1,16 +1,7 @@
 {
   "version": 1,
   "startedAt": "2026-12-11T17:06:37.887Z",
-  "posts": {
-    "18048136463835446": {
-      "status": "skipped",
-      "sourceTimestamp": "2026-12-11T17:14:13.000Z",
-      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg0PYY4kmt8",
-      "attempts": 0,
-      "reason": "About how the Surfers account itself is run (auto-posting English versions to the global account).",
-      "updatedAt": "2026-12-11T17:22:42.170Z"
-    }
-  },
+  "posts": {},
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
