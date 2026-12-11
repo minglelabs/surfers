@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import type { StoredToken } from "./tokens.js";
 
 export type PostStatus = "posted" | "skipped" | "dry_run" | "failed" | "gave_up" | "publishing";
 
@@ -22,6 +23,8 @@ export type CrosspostState = {
   startedAt: string;
   lastRunAt?: string | undefined;
   posts: Record<string, PostRecord>;
+  /** Refreshed Threads tokens, encrypted (see tokens.ts). */
+  tokens?: Partial<Record<"ko" | "en", StoredToken>> | undefined;
 };
 
 /** Records are kept this long so quote posts can still find their English counterpart. */

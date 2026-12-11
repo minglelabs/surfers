@@ -8,6 +8,7 @@ import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } fr
 import { loadState, newState, pruneState, saveState } from "./state.js";
 import { threadsLength } from "./text.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
+import { parseStateKey, resolveToken } from "./tokens.js";
 
 const USAGE = `Usage: tsx src/cli.ts <command>
 
@@ -17,9 +18,7 @@ const USAGE = `Usage: tsx src/cli.ts <command>
   preview --recent 5       Show English versions of the 5 latest Korean posts (needs THREADS_KO_TOKEN; posts nothing)
   token-check              Show which accounts THREADS_KO_TOKEN / THREADS_EN_TOKEN belong to
   token-exchange --token <short-lived token>
-                           Exchange a 1-hour token for a 60-day token (needs THREADS_APP_SECRET)
-  token-refresh --out-dir <dir>
-                           Refresh both 60-day tokens and write them to <dir> (used by CI)`;
+                           Exchange a 1-hour token for a 60-day token (needs THREADS_APP_SECRET)`;
 
 async function main(): Promise<number> {
   const [command, ...rest] = process.argv.slice(2);
@@ -33,8 +32,6 @@ async function main(): Promise<number> {
       return tokenCheck(env);
     case "token-exchange":
       return tokenExchange(env, rest);
-    case "token-refresh":
-      return tokenRefresh(env, rest);
     default:
       console.log(USAGE);
       return command ? 1 : 0;
@@ -52,18 +49,38 @@ function makeLocalizer(env: CrosspostEnv, styleGuide: string): (input: LocalizeI
 }
 
 async function run(env: CrosspostEnv): Promise<number> {
-  const source = new ThreadsClient(requireValue(env.koToken, "THREADS_KO_TOKEN"), env.threadsApiBase);
-  const target = env.dryRun
-    ? undefined
-    : new ThreadsClient(requireValue(env.enToken, "THREADS_EN_TOKEN"), env.threadsApiBase);
   const styleGuide = await fs.readFile(env.styleGuideFile, "utf8");
-
   const now = new Date();
   const loaded = await loadState(env.stateFile);
   const state = pruneState(loaded ?? newState(env.startAt ?? now), now);
   if (!loaded) {
     console.log(`No state yet. Only Korean posts published after ${state.startedAt} will be cross-posted.`);
   }
+
+  const key = env.stateKey ? parseStateKey(env.stateKey) : undefined;
+  if (!key) {
+    console.log("CROSSPOST_STATE_KEY is not set, so tokens are not refreshed and expire after 60 days.");
+  }
+  const token = async (account: "ko" | "en", secretToken: string): Promise<string> => {
+    const value = await resolveToken({
+      account,
+      secretToken,
+      state,
+      key,
+      now,
+      refresh: (current) => refreshLongLivedToken(current, env.threadsApiBase),
+      log: console.log
+    });
+    if (process.env.GITHUB_ACTIONS && value !== secretToken) {
+      console.log(`::add-mask::${value}`);
+    }
+    return value;
+  };
+  const source = new ThreadsClient(await token("ko", requireValue(env.koToken, "THREADS_KO_TOKEN")), env.threadsApiBase);
+  // Resolve the English token even in a dry run, so it keeps being refreshed.
+  const enToken = env.enToken ? await token("en", env.enToken) : undefined;
+  const target = env.dryRun ? undefined : new ThreadsClient(requireValue(enToken, "THREADS_EN_TOKEN"), env.threadsApiBase);
+  await saveState(env.stateFile, state);
 
   const report = await runCrosspost(
     state,
@@ -197,25 +214,6 @@ async function tokenExchange(env: CrosspostEnv, args: string[]): Promise<number>
   );
   const days = result.expires_in ? Math.round(result.expires_in / 86400) : 60;
   console.log(`60-day token (valid about ${days} days). Store it as a GitHub secret, not in the repo:\n${result.access_token}`);
-  return 0;
-}
-
-async function tokenRefresh(env: CrosspostEnv, args: string[]): Promise<number> {
-  const { values } = parseArgs({ args, options: { "out-dir": { type: "string" } } });
-  const outDir = path.resolve(requireValue(values["out-dir"], "--out-dir"));
-  await fs.mkdir(outDir, { recursive: true, mode: 0o700 });
-  for (const [name, token] of [
-    ["THREADS_KO_TOKEN", requireValue(env.koToken, "THREADS_KO_TOKEN")],
-    ["THREADS_EN_TOKEN", requireValue(env.enToken, "THREADS_EN_TOKEN")]
-  ] as const) {
-    const result = await refreshLongLivedToken(token, env.threadsApiBase);
-    if (process.env.GITHUB_ACTIONS) {
-      console.log(`::add-mask::${result.access_token}`);
-    }
-    await fs.writeFile(path.join(outDir, name), result.access_token, { mode: 0o600 });
-    const days = result.expires_in ? Math.round(result.expires_in / 86400) : 60;
-    console.log(`${name}: refreshed, valid about ${days} more days`);
-  }
   return 0;
 }
 
