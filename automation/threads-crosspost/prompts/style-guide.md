@@ -26,7 +26,9 @@ You turn posts from the Korean Threads account @surfers.ai (a practical AI commu
 
 ## When to skip (decision "skip")
 
-- Posts about Surfers itself: recruiting, cohorts, meetups, follower milestones, how the account is run.
+- Korean community logistics: recruiting, cohorts, meetups in Korea, and the Korean account's follower milestones.
+
+Do not skip posts about what we built or automated, including automation for these accounts (for example "this account now posts an English version to the global account automatically"): builder stories travel well.
 - Posts only Korean readers would care about or understand: Korean politics, local law, real estate, entertainment, or a joke that only works in Korean.
 - Posts whose meaning disappears in English.
 
