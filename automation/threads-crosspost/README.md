@@ -26,8 +26,7 @@ cd ~/surfers && git pull && cd automation/threads-crosspost && pnpm install && p
 
 순서대로 물어보는 값을 붙여넣으면 됩니다. 입력한 값은 화면에 안 보입니다.
 
-- Threads 앱 시크릿: 토큰이 1시간짜리일 때만 필요하고, 아니면 그냥 Enter.
-- 한국어 계정 토큰, 영어 계정 토큰: 계정 이름을 보여주고 방향이 맞는지 한 번 더 묻습니다.
+- 한국어 계정 토큰, 영어 계정 토큰: Meta 앱(Surfers Crosspost) → 이용 사례 → Threads API → 설정 → **사용자 토큰 생성기**에서 계정별로 만듭니다(60일짜리). 계정 이름을 보여주고 방향이 맞는지 한 번 더 묻습니다.
 - Claude API 키: [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys)
 
 값을 하나씩 확인한 뒤 GitHub Secrets에 저장합니다. 저장소가 공개라서 파일에는 남기지 않습니다. 그다음 **미리보기 모드로 켜고** 첫 실행을 시작합니다.
