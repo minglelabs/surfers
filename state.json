@@ -1,18 +1,27 @@
 {
   "version": 1,
   "startedAt": "2026-12-11T17:06:37.887Z",
-  "posts": {},
+  "posts": {
+    "18048136463835446": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-12-11T17:14:13.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg0PYY4kmt8",
+      "attempts": 0,
+      "reason": "About how the Surfers account itself is run (auto-posting English versions to the global account).",
+      "updatedAt": "2026-12-11T17:22:42.170Z"
+    }
+  },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "xFFAWNEtP0DXaHapJqhsH5DZhLc7RHxvup0ih0z3/SfYXXU3ooxhcR5tNaah3rEnrUgZc4fyrgOsjuT/MAi1myBQ+ljGnUznpPC3Gbmzc7lLXX4FZX6zrVQkipirVmYy86AgxY6PXfBQqD0HAuaMf1YPzeJW4sjAokbfXECJmmzk+fOwlQxSzMamR0QUPL+gMfSJf8CKI+Y6KCY1mj109jOTTHy37qTqkkpFbkEQl8iu/OeHz0SiS2GJKWhycS8BQbH1oLgncgo9SRSP1maqIEYo/4YpAv9GHMY6/ddW+szdvb0UK8g=",
+      "cipher": "fLAoC+JQ38pMyQIw+H2SvFaKdS5cmk9FU+o1zbdb0JmTJazcQlmRZOHnF6+z7IUZrXmYAmbIuMygLVxvWDFulEg37RvHvE6/Ekz69hY8hFIrGzE+BhZRoOO/0f3OMONVz59VxtByyCOfUbtB8+kbbgFtDJmw2eGpy3ULJAyrPtrRxTUZxtiaLLs10H6qEQ31VOvbn+CUgb1EMQcxtbuqcp9N7Z9KmgHQwlg9XU50TS5tx5am5rnb6RDuA9W+fdKTNnYThNQRshoHQrzPaDPov0ZOxNPRMQyy0zSNddFPJmBkqjzQPew=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "PSjwiYoF7j0hPs+jpQ66ePgrkGBOiq+St29L0sWigkzFK+Vu1a0YLs9kHvTvAF9amTdHe+3cxqIIOzvKqN5wwOJqNIIQtt3jg0y0bziZtj7+71S8/aXCo5pE3HaljdZ6sf3NeA0MLu7EWxVXjAP/limMWk+GyqZ1/CU7/YlbZDER0Ont8zOqY5uEQjAanxCCgBQ15MCfP7772UPRziXJUe4e7llwIf5LaKI/D6WS91ztKLxZ9Hwcv3NpRESdQAZ08vlgkFvG6OFQptmzyfaezYNfX/3Vv5B849LCcvFJ7f8a2294ZA==",
+      "cipher": "pkKTStstPyZIw3toXGs3SvSaaB+pGH4hlREJIJWfqM5jKQQS3cNXeiiPhQCadzTs6sg3yGFuw84SUDjfZm59xBKOjVZx2MPRDtYf5PuSPtrU/GLhkYt6wllLTwk/rZJB08KTqA7EMKYZl7g2PftoEPxpVXvcoTtj3ulB89tmiixAMy8IZZg09axZIjjMVkm7OXf6fAPG+E+qnnqQ8ZPo35HPIpfFC/1GLRzhaUfaqRV+dqvup5NQRjjMHrUZle7aNTCBCP+/UjPqwXd/9TFQqhMn9ph5+cmsuanYX5Gb6OZgmRu/aw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-11T17:06:37.887Z"
+  "lastRunAt": "2026-12-11T17:22:42.170Z"
 }
