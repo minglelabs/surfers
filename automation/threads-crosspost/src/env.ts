@@ -1,0 +1,92 @@
+import path from "node:path";
+import { config as loadDotenv } from "dotenv";
+import { z } from "zod";
+
+loadDotenv({ path: path.resolve(process.cwd(), ".env"), quiet: true });
+
+const booleanish = z
+  .union([z.boolean(), z.string()])
+  .transform((value) => (typeof value === "boolean" ? value : value.trim().toLowerCase() === "true"));
+
+const optionalString = z
+  .string()
+  .optional()
+  .transform((value) => (value && value.trim() !== "" ? value.trim() : undefined));
+
+const envSchema = z.object({
+  THREADS_KO_TOKEN: optionalString,
+  THREADS_EN_TOKEN: optionalString,
+  THREADS_APP_SECRET: optionalString,
+  THREADS_API_BASE: z.string().url().default("https://graph.threads.com/v1.0"),
+  ANTHROPIC_MODEL: z.string().min(1).default("claude-opus-5-5"),
+  ANTHROPIC_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
+  CROSSPOST_DRY_RUN: booleanish.default(true),
+  CROSSPOST_START_AT: optionalString,
+  CROSSPOST_MIN_AGE_MINUTES: z.coerce.number().min(0).default(15),
+  CROSSPOST_MAX_AGE_HOURS: z.coerce.number().positive().default(24),
+  CROSSPOST_MAX_PER_RUN: z.coerce.number().int().positive().default(3),
+  CROSSPOST_MAX_ATTEMPTS: z.coerce.number().int().positive().default(2),
+  CROSSPOST_TARGET_LENGTH: z.coerce.number().int().min(100).max(500).default(450),
+  CROSSPOST_MAX_REVISIONS: z.coerce.number().int().min(0).default(3),
+  CROSSPOST_TOPIC_TAG: optionalString,
+  CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
+  CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
+});
+
+export type CrosspostEnv = {
+  koToken?: string | undefined;
+  enToken?: string | undefined;
+  appSecret?: string | undefined;
+  threadsApiBase: string;
+  model: string;
+  effort: "low" | "medium" | "high" | "xhigh" | "max";
+  dryRun: boolean;
+  startAt?: Date | undefined;
+  minAgeMinutes: number;
+  maxAgeHours: number;
+  maxPerRun: number;
+  maxAttempts: number;
+  targetLength: number;
+  maxRevisions: number;
+  topicTag?: string | undefined;
+  stateFile: string;
+  styleGuideFile: string;
+};
+
+export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
+  const parsed = envSchema.parse(rawEnv);
+  let startAt: Date | undefined;
+  if (parsed.CROSSPOST_START_AT) {
+    startAt = new Date(parsed.CROSSPOST_START_AT);
+    if (Number.isNaN(startAt.getTime())) {
+      throw new Error(`CROSSPOST_START_AT is not a valid date: ${parsed.CROSSPOST_START_AT}`);
+    }
+  }
+
+  return {
+    koToken: parsed.THREADS_KO_TOKEN,
+    enToken: parsed.THREADS_EN_TOKEN,
+    appSecret: parsed.THREADS_APP_SECRET,
+    threadsApiBase: parsed.THREADS_API_BASE.replace(/\/$/, ""),
+    model: parsed.ANTHROPIC_MODEL,
+    effort: parsed.ANTHROPIC_EFFORT,
+    dryRun: parsed.CROSSPOST_DRY_RUN,
+    startAt,
+    minAgeMinutes: parsed.CROSSPOST_MIN_AGE_MINUTES,
+    maxAgeHours: parsed.CROSSPOST_MAX_AGE_HOURS,
+    maxPerRun: parsed.CROSSPOST_MAX_PER_RUN,
+    maxAttempts: parsed.CROSSPOST_MAX_ATTEMPTS,
+    targetLength: parsed.CROSSPOST_TARGET_LENGTH,
+    maxRevisions: parsed.CROSSPOST_MAX_REVISIONS,
+    topicTag: parsed.CROSSPOST_TOPIC_TAG,
+    stateFile: path.resolve(parsed.CROSSPOST_STATE_FILE),
+    styleGuideFile: path.resolve(parsed.CROSSPOST_STYLE_GUIDE)
+  };
+}
+
+export function requireValue<T>(value: T | undefined, name: string): T {
+  if (value === undefined) {
+    throw new Error(`${name} is not set. See automation/threads-crosspost/README.md.`);
+  }
+  return value;
+}

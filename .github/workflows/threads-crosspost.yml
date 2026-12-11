@@ -1,0 +1,90 @@
+name: Threads crosspost (KO -> EN)
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only, post nothing (default: repository variable THREADS_CROSSPOST_DRY_RUN)"
+        type: choice
+        options: ["default", "true", "false"]
+        default: "default"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-crosspost
+  cancel-in-progress: false
+
+env:
+  STATE_BRANCH: threads-crosspost-state
+
+jobs:
+  crosspost:
+    # Does nothing until the repository variable THREADS_CROSSPOST_ENABLED is set to "true".
+    if: vars.THREADS_CROSSPOST_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: automation/threads-crosspost/pnpm-lock.yaml
+
+      - name: Install
+        working-directory: automation/threads-crosspost
+        run: pnpm install --frozen-lockfile
+
+      - name: Load state
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/crosspost-state"
+          mkdir -p "$dir"
+          echo "CROSSPOST_STATE_FILE=$dir/state.json" >> "$GITHUB_ENV"
+          if git fetch --quiet --depth=1 origin "+refs/heads/$STATE_BRANCH:refs/remotes/origin/$STATE_BRANCH" 2>/dev/null; then
+            git show "origin/$STATE_BRANCH:state.json" > "$dir/state.json"
+            echo "STATE_BRANCH_EXISTS=true" >> "$GITHUB_ENV"
+          else
+            echo "No state branch yet; this run starts a fresh state."
+          fi
+
+      - name: Cross-post
+        working-directory: automation/threads-crosspost
+        env:
+          THREADS_KO_TOKEN: ${{ secrets.THREADS_KO_TOKEN }}
+          THREADS_EN_TOKEN: ${{ secrets.THREADS_EN_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CROSSPOST_DRY_RUN: ${{ (inputs.dry_run && inputs.dry_run != 'default') && inputs.dry_run || vars.THREADS_CROSSPOST_DRY_RUN || 'true' }}
+          CROSSPOST_TOPIC_TAG: ${{ vars.THREADS_CROSSPOST_TOPIC_TAG }}
+        run: pnpm crosspost
+
+      - name: Save state
+        if: always()
+        run: |
+          set -euo pipefail
+          [ -f "$CROSSPOST_STATE_FILE" ] || exit 0
+          tree="$RUNNER_TEMP/state-tree"
+          if [ "${STATE_BRANCH_EXISTS:-}" = "true" ]; then
+            git worktree add --quiet -B "$STATE_BRANCH" "$tree" "origin/$STATE_BRANCH"
+          else
+            git worktree add --quiet --orphan -b "$STATE_BRANCH" "$tree"
+          fi
+          cp "$CROSSPOST_STATE_FILE" "$tree/state.json"
+          cd "$tree"
+          git add state.json
+          if git diff --cached --quiet; then
+            echo "State unchanged."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Update Threads crosspost state"
+          git push --quiet origin "HEAD:$STATE_BRANCH"

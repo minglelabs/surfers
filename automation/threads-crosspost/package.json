@@ -1,0 +1,25 @@
+{
+  "name": "surfers-threads-crosspost",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crosspost": "tsx src/cli.ts run",
+    "preview": "tsx src/cli.ts preview",
+    "token:check": "tsx src/cli.ts token-check",
+    "token:exchange": "tsx src/cli.ts token-exchange",
+    "token:refresh": "tsx src/cli.ts token-refresh",
+    "test": "tsx --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

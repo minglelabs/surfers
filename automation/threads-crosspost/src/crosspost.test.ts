@@ -1,0 +1,187 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseThreadsTime, runCrosspost, selectCandidates, type CrosspostOptions, type TargetApi } from "./crosspost.js";
+import type { LocalizeInput, LocalizeResult } from "./localize.js";
+import { newState, type CrosspostState } from "./state.js";
+import type { ContainerParams, ThreadsPost } from "./threads-api.js";
+
+const NOW = new Date("2026-12-12T12:00:00Z");
+const options: CrosspostOptions = { dryRun: false, minAgeMinutes: 15, maxAgeHours: 24, maxPerRun: 3, maxAttempts: 2 };
+
+function minutesAgo(minutes: number): string {
+  // Threads formats offsets as +0000.
+  return new Date(NOW.getTime() - minutes * 60_000).toISOString().replace(/\.\d{3}Z$/, "+0000");
+}
+
+function koPost(id: string, minutes: number, extra: Partial<ThreadsPost> = {}): ThreadsPost {
+  return { id, media_type: "TEXT_POST", media_product_type: "THREADS", text: `한국어 글 ${id}`, timestamp: minutesAgo(minutes), permalink: `https://www.threads.com/@surfers.ai/post/${id}`, ...extra };
+}
+
+function fakeTarget() {
+  const containers: ContainerParams[] = [];
+  const published: string[] = [];
+  const target: TargetApi = {
+    async createContainer(params) {
+      containers.push(params);
+      return `container-${containers.length}`;
+    },
+    async waitForContainer() {},
+    async publish(containerId) {
+      published.push(containerId);
+      return `en-${containerId}`;
+    },
+    async getMedia<T extends object>(id: string): Promise<T> {
+      return { permalink: `https://www.threads.com/@en/post/${id}` } as T;
+    }
+  };
+  return { target, containers, published };
+}
+
+function fakeSource(posts: ThreadsPost[], children: Record<string, { media_type: string; media_url: string }> = {}) {
+  return {
+    async listOwnPosts() {
+      return posts;
+    },
+    async getMedia<T extends object>(id: string): Promise<T> {
+      return children[id] as T;
+    }
+  };
+}
+
+function localizer(result: (input: LocalizeInput) => LocalizeResult) {
+  const calls: LocalizeInput[] = [];
+  return {
+    calls,
+    localize: async (input: LocalizeInput) => {
+      calls.push(input);
+      return result(input);
+    }
+  };
+}
+
+const english = (text = "English version.") => (): LocalizeResult => ({ decision: "post", text, length: text.length, revisions: 0 });
+const startedLongAgo = (): CrosspostState => newState(new Date(NOW.getTime() - 48 * 3600_000));
+
+test("parseThreadsTime accepts the +0000 offset format", () => {
+  assert.equal(parseThreadsTime("2026-12-11T13:07:12+0000"), Date.parse("2026-12-11T13:07:12Z"));
+});
+
+test("selectCandidates keeps new, old-enough, unhandled posts, oldest first", () => {
+  const state = newState(new Date(NOW.getTime() - 3 * 3600_000));
+  state.posts.done = { status: "posted", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  state.posts.retry = { status: "failed", sourceTimestamp: NOW.toISOString(), attempts: 1, updatedAt: NOW.toISOString() };
+  const posts = [
+    koPost("young", 5),
+    koPost("done", 30),
+    koPost("retry", 40),
+    koPost("b", 60),
+    koPost("a", 120),
+    koPost("before-start", 200),
+    koPost("repost", 50, { media_type: "REPOST_FACADE" })
+  ];
+  const { candidates, waiting } = selectCandidates(posts, state, options, NOW);
+  assert.deepEqual(candidates.map((post) => post.id), ["a", "b", "retry"]);
+  assert.equal(waiting, 1);
+});
+
+test("a dry run records drafts but never touches the English account", async () => {
+  const state = startedLongAgo();
+  const { localize } = localizer(english("Dry run draft."));
+  const report = await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), localize, now: () => NOW }, { ...options, dryRun: true });
+  assert.equal(report.processed[0]!.outcome, "dry_run");
+  assert.equal(report.processed[0]!.englishText, "Dry run draft.");
+  assert.equal(state.posts.p1!.status, "dry_run");
+});
+
+test("a text post is published once with the topic tag, and not again on the next run", async () => {
+  const state = startedLongAgo();
+  const { target, containers, published } = fakeTarget();
+  const { localize, calls } = localizer(english());
+  const deps = { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW };
+  const report = await runCrosspost(state, deps, { ...options, topicTag: "AI Threads" });
+  assert.equal(report.processed[0]!.outcome, "posted");
+  assert.deepEqual(containers, [{ media_type: "TEXT", text: "English version.", topic_tag: "AI Threads" }]);
+  assert.deepEqual(published, ["container-1"]);
+  assert.equal(state.posts.p1!.targetId, "en-container-1");
+
+  const again = await runCrosspost(state, deps, options);
+  assert.equal(again.processed.length, 0);
+  assert.equal(calls.length, 1);
+});
+
+test("video and carousel media are re-posted from the Korean post", async () => {
+  const state = startedLongAgo();
+  const { target, containers } = fakeTarget();
+  const posts = [
+    koPost("video", 50, { media_type: "VIDEO", media_url: "https://cdn/video.mp4" }),
+    koPost("album", 40, { media_type: "CAROUSEL_ALBUM", children: { data: [{ id: "c1" }, { id: "c2" }] } })
+  ];
+  const source = fakeSource(posts, {
+    c1: { media_type: "IMAGE", media_url: "https://cdn/1.jpg" },
+    c2: { media_type: "VIDEO", media_url: "https://cdn/2.mp4" }
+  });
+  await runCrosspost(state, { source, target, localize: localizer(english()).localize, now: () => NOW }, options);
+  assert.deepEqual(containers, [
+    { media_type: "VIDEO", video_url: "https://cdn/video.mp4", text: "English version." },
+    { media_type: "IMAGE", image_url: "https://cdn/1.jpg", is_carousel_item: true },
+    { media_type: "VIDEO", video_url: "https://cdn/2.mp4", is_carousel_item: true },
+    { media_type: "CAROUSEL", children: ["container-2", "container-3"], text: "English version." }
+  ]);
+});
+
+test("image-only posts go out without calling the model", async () => {
+  const state = startedLongAgo();
+  const { target, containers } = fakeTarget();
+  const { localize, calls } = localizer(english());
+  const post = koPost("img", 30, { media_type: "IMAGE", media_url: "https://cdn/i.jpg", text: "" });
+  await runCrosspost(state, { source: fakeSource([post]), target, localize, now: () => NOW }, options);
+  assert.equal(calls.length, 0);
+  assert.deepEqual(containers, [{ media_type: "IMAGE", image_url: "https://cdn/i.jpg" }]);
+});
+
+test("skipped posts are recorded and never published", async () => {
+  const state = startedLongAgo();
+  const { target, containers } = fakeTarget();
+  const { localize } = localizer(() => ({ decision: "skip", reason: "About Surfers recruiting." }));
+  const report = await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW }, options);
+  assert.equal(report.processed[0]!.outcome, "skipped");
+  assert.equal(containers.length, 0);
+  assert.equal(state.posts.p1!.status, "skipped");
+});
+
+test("a post that keeps failing is retried once, then given up", async () => {
+  const state = startedLongAgo();
+  const { target } = fakeTarget();
+  const { localize, calls } = localizer(() => ({ decision: "failed", reason: "Too long", lastDraft: "x", length: 600 }));
+  const deps = { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW };
+  const first = await runCrosspost(state, deps, options);
+  assert.equal(first.newFailures, 1);
+  assert.equal(state.posts.p1!.status, "failed");
+  await runCrosspost(state, deps, options);
+  assert.equal(state.posts.p1!.status, "gave_up");
+  await runCrosspost(state, deps, options);
+  assert.equal(calls.length, 2);
+});
+
+test("an interrupted publish is finished from the saved container, without re-localizing", async () => {
+  const state = startedLongAgo();
+  state.posts.p1 = { status: "publishing", containerId: "saved-container", englishLength: 120, sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  const { target, containers, published } = fakeTarget();
+  const { localize, calls } = localizer(english());
+  await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW }, options);
+  assert.equal(calls.length, 0);
+  assert.equal(containers.length, 0);
+  assert.deepEqual(published, ["saved-container"]);
+  assert.equal(state.posts.p1!.status, "posted");
+});
+
+test("a quote of an own cross-posted post quotes its English version; links become link previews", async () => {
+  const state = startedLongAgo();
+  state.posts.older = { status: "posted", targetId: "en-older", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  const { target, containers } = fakeTarget();
+  const post = koPost("q", 30, { is_quote_post: true, quoted_post: { id: "older" }, link_attachment_url: "https://example.com/a" });
+  await runCrosspost(state, { source: fakeSource([post]), target, localize: localizer(english()).localize, now: () => NOW }, options);
+  assert.deepEqual(containers, [
+    { media_type: "TEXT", text: "English version.", quote_post_id: "en-older", link_attachment: "https://example.com/a" }
+  ]);
+});
