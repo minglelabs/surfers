@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-11T17:06:37.887Z",
+  "posts": {},
+  "tokens": {
+    "ko": {
+      "seed": "a66d81dd0bcd851d",
+      "cipher": "xFFAWNEtP0DXaHapJqhsH5DZhLc7RHxvup0ih0z3/SfYXXU3ooxhcR5tNaah3rEnrUgZc4fyrgOsjuT/MAi1myBQ+ljGnUznpPC3Gbmzc7lLXX4FZX6zrVQkipirVmYy86AgxY6PXfBQqD0HAuaMf1YPzeJW4sjAokbfXECJmmzk+fOwlQxSzMamR0QUPL+gMfSJf8CKI+Y6KCY1mj109jOTTHy37qTqkkpFbkEQl8iu/OeHz0SiS2GJKWhycS8BQbH1oLgncgo9SRSP1maqIEYo/4YpAv9GHMY6/ddW+szdvb0UK8g=",
+      "refreshedAt": "2026-12-11T17:06:37.887Z"
+    },
+    "en": {
+      "seed": "7042995d0504d232",
+      "cipher": "PSjwiYoF7j0hPs+jpQ66ePgrkGBOiq+St29L0sWigkzFK+Vu1a0YLs9kHvTvAF9amTdHe+3cxqIIOzvKqN5wwOJqNIIQtt3jg0y0bziZtj7+71S8/aXCo5pE3HaljdZ6sf3NeA0MLu7EWxVXjAP/limMWk+GyqZ1/CU7/YlbZDER0Ont8zOqY5uEQjAanxCCgBQ15MCfP7772UPRziXJUe4e7llwIf5LaKI/D6WS91ztKLxZ9Hwcv3NpRESdQAZ08vlgkFvG6OFQptmzyfaezYNfX/3Vv5B849LCcvFJ7f8a2294ZA==",
+      "refreshedAt": "2026-12-11T17:06:37.887Z"
+    }
+  },
+  "lastRunAt": "2026-12-11T17:06:37.887Z"
+}
