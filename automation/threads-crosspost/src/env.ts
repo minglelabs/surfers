@@ -23,7 +23,7 @@ const envSchema = z.object({
   ANTHROPIC_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
   CROSSPOST_DRY_RUN: booleanish.default(true),
   CROSSPOST_START_AT: optionalString,
-  CROSSPOST_MIN_AGE_MINUTES: z.coerce.number().min(0).default(15),
+  CROSSPOST_MIN_AGE_MINUTES: z.coerce.number().min(0).default(1),
   CROSSPOST_MAX_AGE_HOURS: z.coerce.number().positive().default(24),
   CROSSPOST_MAX_PER_RUN: z.coerce.number().int().positive().default(3),
   CROSSPOST_MAX_ATTEMPTS: z.coerce.number().int().positive().default(2),
