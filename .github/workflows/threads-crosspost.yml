@@ -5,6 +5,10 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
+      post:
+        description: "Cross-post just this Korean post (link or id), even an older one"
+        required: false
+        default: ""
       dry_run:
         description: "Preview only, post nothing (default: repository variable THREADS_CROSSPOST_DRY_RUN)"
         type: choice
@@ -66,6 +70,7 @@ jobs:
           CROSSPOST_STATE_KEY: ${{ secrets.CROSSPOST_STATE_KEY }}
           CROSSPOST_DRY_RUN: ${{ (inputs.dry_run && inputs.dry_run != 'default') && inputs.dry_run || vars.THREADS_CROSSPOST_DRY_RUN || 'true' }}
           CROSSPOST_TOPIC_TAG: ${{ vars.THREADS_CROSSPOST_TOPIC_TAG }}
+          CROSSPOST_ONLY_POST: ${{ inputs.post }}
         run: pnpm crosspost
 
       - name: Save state

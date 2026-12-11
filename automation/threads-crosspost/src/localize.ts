@@ -17,6 +17,8 @@ export type LocalizeInput = {
   media: MediaKind;
   linkAttachment?: string | undefined;
   isQuote?: boolean | undefined;
+  /** The author asked for this post by hand, so it is always posted, never skipped. */
+  requested?: boolean | undefined;
 };
 
 export type LocalizeResult =
@@ -154,6 +156,9 @@ function buildRequest(input: LocalizeInput, targetLength: number, hardLimit: num
   }
   if (input.isQuote) {
     lines.push("The post quotes another Threads post, which stays attached.");
+  }
+  if (input.requested) {
+    lines.push('The author asked for this post to be cross-posted by hand: decide "post", whatever the skip rules say.');
   }
   lines.push(
     "",
