@@ -1,0 +1,346 @@
+import type { LocalizeInput, LocalizeResult, MediaKind } from "./localize.js";
+import type { CrosspostState, PostRecord, PostStatus } from "./state.js";
+import type { ContainerParams, ThreadsPost } from "./threads-api.js";
+import { ThreadsApiError } from "./threads-api.js";
+
+export type SourceApi = {
+  listOwnPosts(options: { since: Date }): Promise<ThreadsPost[]>;
+  getMedia<T extends object>(id: string, fields: string): Promise<T>;
+};
+
+export type TargetApi = {
+  createContainer(params: ContainerParams): Promise<string>;
+  waitForContainer(containerId: string): Promise<void>;
+  publish(containerId: string): Promise<string>;
+  getMedia<T extends object>(id: string, fields: string): Promise<T>;
+};
+
+export type CrosspostOptions = {
+  dryRun: boolean;
+  minAgeMinutes: number;
+  maxAgeHours: number;
+  maxPerRun: number;
+  maxAttempts: number;
+  topicTag?: string | undefined;
+};
+
+export type CrosspostDeps = {
+  source: SourceApi;
+  /** Required unless dryRun. */
+  target?: TargetApi | undefined;
+  localize: (input: LocalizeInput) => Promise<LocalizeResult>;
+  now?: () => Date;
+  /** Called after every state change so an interrupted run never posts twice. */
+  persist?: (state: CrosspostState) => Promise<void>;
+};
+
+export type ProcessedPost = {
+  sourceId: string;
+  sourcePermalink?: string | undefined;
+  outcome: Exclude<PostStatus, "publishing">;
+  englishText?: string | undefined;
+  englishLength?: number | undefined;
+  targetPermalink?: string | undefined;
+  reason?: string | undefined;
+};
+
+export type RunReport = {
+  processed: ProcessedPost[];
+  /** Posts that failed during this run (a non-zero count fails the CI job so someone hears about it). */
+  newFailures: number;
+  /** Posts younger than the minimum age; they are picked up by a later run. */
+  waiting: number;
+};
+
+type MediaPlan =
+  | { kind: "text" }
+  | { kind: "image"; url: string }
+  | { kind: "video"; url: string }
+  | { kind: "carousel"; items: Array<{ type: "IMAGE" | "VIDEO"; url: string }> }
+  | { kind: "unsupported"; reason: string };
+
+const RETRYABLE: ReadonlySet<PostStatus> = new Set(["failed", "publishing"]);
+
+export async function runCrosspost(
+  state: CrosspostState,
+  deps: CrosspostDeps,
+  options: CrosspostOptions
+): Promise<RunReport> {
+  if (!options.dryRun && !deps.target) {
+    throw new Error("A target account client is required when not in dry-run mode.");
+  }
+  const now = (deps.now ?? (() => new Date()))();
+  const startedAt = new Date(state.startedAt);
+  const lookback = new Date(now.getTime() - options.maxAgeHours * 60 * 60 * 1000);
+  const since = startedAt > lookback ? startedAt : lookback;
+
+  const posts = await deps.source.listOwnPosts({ since });
+  const { candidates, waiting } = selectCandidates(posts, state, options, now);
+
+  const processed: ProcessedPost[] = [];
+  let newFailures = 0;
+  for (const post of candidates) {
+    const result = await processPost(post, state, deps, options, now);
+    if (result.outcome === "failed" || result.outcome === "gave_up") {
+      newFailures++;
+    }
+    processed.push(result);
+  }
+
+  state.lastRunAt = now.toISOString();
+  await deps.persist?.(state);
+  return { processed, newFailures, waiting };
+}
+
+export function selectCandidates(
+  posts: ThreadsPost[],
+  state: CrosspostState,
+  options: Pick<CrosspostOptions, "minAgeMinutes" | "maxAgeHours" | "maxPerRun">,
+  now: Date
+): { candidates: ThreadsPost[]; waiting: number } {
+  const startedAt = new Date(state.startedAt).getTime();
+  let waiting = 0;
+  const eligible: Array<{ post: ThreadsPost; time: number }> = [];
+
+  for (const post of posts) {
+    if (post.media_product_type && post.media_product_type !== "THREADS") continue;
+    if (post.media_type === "REPOST_FACADE" || post.reposted_post) continue;
+    const time = parseThreadsTime(post.timestamp);
+    if (Number.isNaN(time) || time < startedAt) continue;
+    const ageMinutes = (now.getTime() - time) / 60_000;
+    if (ageMinutes > options.maxAgeHours * 60) continue;
+    const record = state.posts[post.id];
+    if (record && !RETRYABLE.has(record.status)) continue;
+    if (ageMinutes < options.minAgeMinutes) {
+      waiting++;
+      continue;
+    }
+    eligible.push({ post, time });
+  }
+
+  eligible.sort((a, b) => a.time - b.time);
+  return { candidates: eligible.slice(0, options.maxPerRun).map((entry) => entry.post), waiting };
+}
+
+/** Threads returns offsets like "+0000", which Date.parse does not accept everywhere. */
+export function parseThreadsTime(timestamp: string): number {
+  return Date.parse(timestamp.replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
+}
+
+async function processPost(
+  post: ThreadsPost,
+  state: CrosspostState,
+  deps: CrosspostDeps,
+  options: CrosspostOptions,
+  now: Date
+): Promise<ProcessedPost> {
+  const existing = state.posts[post.id];
+  const base = { sourceId: post.id, sourcePermalink: post.permalink };
+  const record = async (
+    status: PostStatus,
+    fields: Omit<Partial<PostRecord>, "status" | "updatedAt"> = {}
+  ): Promise<void> => {
+    state.posts[post.id] = {
+      status,
+      sourceTimestamp: new Date(parseThreadsTime(post.timestamp)).toISOString(),
+      sourcePermalink: post.permalink,
+      attempts: existing?.attempts ?? 0,
+      ...fields,
+      updatedAt: now.toISOString()
+    };
+    await deps.persist?.(state);
+  };
+
+  try {
+    // A previous run created the container but stopped before confirming the publish.
+    // Publishing the same container again returns the existing post, so this cannot duplicate.
+    if (existing?.status === "publishing" && existing.containerId && !options.dryRun && deps.target) {
+      const { containerId, englishLength } = existing;
+      const targetPermalink = await publishContainer(deps.target, containerId, async (targetId, permalink) =>
+        record("posted", { containerId, englishLength, targetId, targetPermalink: permalink })
+      );
+      return { ...base, outcome: "posted", targetPermalink, englishLength: existing.englishLength };
+    }
+
+    const plan = await planMedia(post, deps.source);
+    if (plan.kind === "unsupported") {
+      await record("skipped", { reason: plan.reason });
+      return { ...base, outcome: "skipped", reason: plan.reason };
+    }
+
+    const sourceText = post.text?.trim() ?? "";
+    let englishText = "";
+    let englishLength = 0;
+    if (sourceText !== "") {
+      const localized = await deps.localize({
+        text: sourceText,
+        media: plan.kind as MediaKind,
+        linkAttachment: post.link_attachment_url,
+        isQuote: Boolean(post.is_quote_post)
+      });
+      if (localized.decision === "skip") {
+        await record("skipped", { reason: localized.reason });
+        return { ...base, outcome: "skipped", reason: localized.reason };
+      }
+      if (localized.decision === "failed") {
+        const detail = localized.lastDraft ? ` Last draft (${localized.length} chars): ${localized.lastDraft}` : "";
+        return await recordFailure(localized.reason, detail);
+      }
+      englishText = localized.text;
+      englishLength = localized.length;
+    } else if (plan.kind === "text") {
+      await record("skipped", { reason: "The post has no text or media." });
+      return { ...base, outcome: "skipped", reason: "The post has no text or media." };
+    }
+
+    if (options.dryRun) {
+      await record("dry_run", { englishLength });
+      return { ...base, outcome: "dry_run", englishText, englishLength };
+    }
+
+    const target = deps.target!;
+    const quotePostId = resolveQuote(post, state);
+    const linkAttachment =
+      plan.kind === "text" && post.link_attachment_url && !englishText.includes(post.link_attachment_url)
+        ? post.link_attachment_url
+        : undefined;
+    let containerId: string;
+    try {
+      containerId = await createContainerFor(target, plan, englishText, {
+        quotePostId,
+        linkAttachment,
+        topicTag: options.topicTag
+      });
+    } catch (error) {
+      // A quote of a deleted or private post should not block the post itself.
+      if (!quotePostId || !(error instanceof ThreadsApiError)) throw error;
+      containerId = await createContainerFor(target, plan, englishText, {
+        linkAttachment,
+        topicTag: options.topicTag
+      });
+    }
+    await record("publishing", { containerId, englishLength });
+
+    const targetPermalink = await publishContainer(target, containerId, async (targetId, permalink) =>
+      record("posted", { containerId, englishLength, targetId, targetPermalink: permalink })
+    );
+    return { ...base, outcome: "posted", englishText, englishLength, targetPermalink };
+  } catch (error) {
+    return await recordFailure(error instanceof Error ? error.message : String(error), "");
+  }
+
+  async function recordFailure(reason: string, detail: string): Promise<ProcessedPost> {
+    const attempts = (existing?.attempts ?? 0) + 1;
+    const current = state.posts[post.id];
+    // If the container already exists, the next run should finish publishing it, not start over.
+    const resumable = current?.status === "publishing" && current.containerId ? current : undefined;
+    const status: PostStatus = attempts >= options.maxAttempts ? "gave_up" : resumable ? "publishing" : "failed";
+    await record(status, {
+      attempts,
+      reason,
+      ...(resumable ? { containerId: resumable.containerId, englishLength: resumable.englishLength } : {})
+    });
+    return { ...base, outcome: status === "gave_up" ? "gave_up" : "failed", reason: reason + detail };
+  }
+}
+
+async function publishContainer(
+  target: TargetApi,
+  containerId: string,
+  onPublished: (targetId: string, permalink: string | undefined) => Promise<void>
+): Promise<string | undefined> {
+  await target.waitForContainer(containerId);
+  const targetId = await target.publish(containerId);
+  const permalink = await target
+    .getMedia<{ permalink?: string }>(targetId, "permalink")
+    .then((media) => media.permalink)
+    .catch(() => undefined);
+  await onPublished(targetId, permalink);
+  return permalink;
+}
+
+async function planMedia(post: ThreadsPost, source: SourceApi): Promise<MediaPlan> {
+  switch (post.media_type) {
+    case "TEXT_POST":
+      return { kind: "text" };
+    case "IMAGE":
+      return post.media_url ? { kind: "image", url: post.media_url } : unsupported("The image has no media_url.");
+    case "VIDEO":
+      return post.media_url ? { kind: "video", url: post.media_url } : unsupported("The video has no media_url.");
+    case "CAROUSEL_ALBUM": {
+      const items: Array<{ type: "IMAGE" | "VIDEO"; url: string }> = [];
+      for (const child of (post.children?.data ?? []).slice(0, 20)) {
+        const media = await source.getMedia<{ media_type?: string; media_url?: string }>(child.id, "id,media_type,media_url");
+        if ((media.media_type === "IMAGE" || media.media_type === "VIDEO") && media.media_url) {
+          items.push({ type: media.media_type, url: media.media_url });
+        } else {
+          return unsupported(`Carousel item ${child.id} (${media.media_type ?? "unknown"}) cannot be re-posted.`);
+        }
+      }
+      if (items.length === 1) {
+        const [only] = items;
+        return only!.type === "IMAGE" ? { kind: "image", url: only!.url } : { kind: "video", url: only!.url };
+      }
+      return items.length > 1 ? { kind: "carousel", items } : unsupported("The carousel has no items.");
+    }
+    default:
+      return unsupported(`Media type ${post.media_type} is not supported.`);
+  }
+}
+
+function unsupported(reason: string): MediaPlan {
+  return { kind: "unsupported", reason };
+}
+
+/**
+ * When the Korean post quotes one of the account's own posts, quote its English version
+ * (or nothing, if it was never cross-posted). Posts by other accounts are quoted as they are.
+ */
+function resolveQuote(post: ThreadsPost, state: CrosspostState): string | undefined {
+  const quotedId = post.is_quote_post ? post.quoted_post?.id : undefined;
+  if (!quotedId) return undefined;
+  const own = state.posts[quotedId];
+  if (own) return own.status === "posted" ? own.targetId : undefined;
+  return quotedId;
+}
+
+async function createContainerFor(
+  target: TargetApi,
+  plan: Exclude<MediaPlan, { kind: "unsupported" }>,
+  text: string,
+  extras: { quotePostId?: string | undefined; linkAttachment?: string | undefined; topicTag?: string | undefined }
+): Promise<string> {
+  const common: Omit<ContainerParams, "media_type"> = {
+    ...(text ? { text } : {}),
+    ...(extras.quotePostId ? { quote_post_id: extras.quotePostId } : {}),
+    ...(extras.topicTag ? { topic_tag: extras.topicTag } : {})
+  };
+  switch (plan.kind) {
+    case "text":
+      return target.createContainer({
+        media_type: "TEXT",
+        ...common,
+        ...(extras.linkAttachment ? { link_attachment: extras.linkAttachment } : {})
+      });
+    case "image":
+      return target.createContainer({ media_type: "IMAGE", image_url: plan.url, ...common });
+    case "video":
+      return target.createContainer({ media_type: "VIDEO", video_url: plan.url, ...common });
+    case "carousel": {
+      const children: string[] = [];
+      for (const item of plan.items) {
+        children.push(
+          await target.createContainer(
+            item.type === "IMAGE"
+              ? { media_type: "IMAGE", image_url: item.url, is_carousel_item: true }
+              : { media_type: "VIDEO", video_url: item.url, is_carousel_item: true }
+          )
+        );
+      }
+      for (const child of children) {
+        await target.waitForContainer(child);
+      }
+      return target.createContainer({ media_type: "CAROUSEL", children, ...common });
+    }
+  }
+}
