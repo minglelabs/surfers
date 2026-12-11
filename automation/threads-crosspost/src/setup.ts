@@ -59,23 +59,9 @@ async function main(): Promise<void> {
   const repo = process.env.CROSSPOST_REPO ?? gh(["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"]);
   console.log(`저장소: ${repo}\n입력한 값은 화면에 안 보입니다. 붙여넣고 Enter 치면 됩니다.\n`);
 
-  // The dashboard's token generator already gives 60-day tokens. A 1-hour token is exchanged
-  // only when THREADS_APP_SECRET is set in the environment.
-  const appSecret = process.env.THREADS_APP_SECRET || undefined;
-
-  const ko = await askThreadsToken("1) 한국어 계정(@surfers.ai)", appSecret);
-  console.log(`  ✓ @${ko.username}`);
-  const en = await askThreadsToken("2) 영어 계정(@surfers.ai.global)", appSecret);
-  console.log(`  ✓ @${en.username}`);
-  if (ko.username === en.username) {
-    throw new Error("두 토큰이 같은 계정입니다. 한국어·영어 계정 토큰을 각각 넣어주세요.");
-  }
-  const confirm = await ask(`  @${ko.username} 글을 영어로 바꿔 @${en.username}에 올립니다. 맞나요? (y/N) `);
-  if (confirm.toLowerCase() !== "y") throw new Error("취소했습니다. 순서를 바꿔 다시 실행하세요.");
-
   let anthropicKey: string;
   for (;;) {
-    anthropicKey = await ask("3) Claude API 키 (sk-ant-...): ", { hidden: true });
+    anthropicKey = await ask("1) Claude API 키 (sk-ant-...): ", { hidden: true });
     try {
       await new Anthropic({ apiKey: anthropicKey, maxRetries: 1 }).models.list({ limit: 1 });
       console.log("  ✓ Claude 키 확인");
@@ -84,6 +70,20 @@ async function main(): Promise<void> {
       console.log(`  ✗ 키가 안 먹힙니다 (${error instanceof Anthropic.APIError ? error.status : "연결 실패"}). 다시 붙여넣어 주세요.`);
     }
   }
+
+  // The dashboard's token generator already gives 60-day tokens. A 1-hour token is exchanged
+  // only when THREADS_APP_SECRET is set in the environment.
+  const appSecret = process.env.THREADS_APP_SECRET || undefined;
+
+  const ko = await askThreadsToken("2) 한국어 계정(@surfers.ai)", appSecret);
+  console.log(`  ✓ @${ko.username}`);
+  const en = await askThreadsToken("3) 영어 계정(@surfers.ai.global)", appSecret);
+  console.log(`  ✓ @${en.username}`);
+  if (ko.username === en.username) {
+    throw new Error("두 토큰이 같은 계정입니다. 한국어·영어 계정 토큰을 각각 넣어주세요.");
+  }
+  const confirm = await ask(`  @${ko.username} 글을 영어로 바꿔 @${en.username}에 올립니다. 맞나요? (y/N) `);
+  if (confirm.toLowerCase() !== "y") throw new Error("취소했습니다. 순서를 바꿔 다시 실행하세요.");
 
   const secrets: Array<[string, string]> = [
     ["THREADS_KO_TOKEN", ko.token],
