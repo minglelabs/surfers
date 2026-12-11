@@ -16,13 +16,15 @@ const muted = new Writable({
 });
 
 async function ask(question: string, options: { hidden?: boolean } = {}): Promise<string> {
-  process.stdout.write(question);
+  // A visible prompt goes through rl.question: in terminal mode readline redraws the line and
+  // would wipe text written before it. A hidden prompt is written first, since its output is muted.
+  if (options.hidden) process.stdout.write(question);
   const rl = readline.createInterface({
     input: process.stdin,
     output: options.hidden ? muted : process.stdout,
     terminal: true
   });
-  const answer = await new Promise<string>((resolve) => rl.question("", resolve));
+  const answer = await new Promise<string>((resolve) => rl.question(options.hidden ? "" : question, resolve));
   rl.close();
   if (options.hidden) process.stdout.write("\n");
   return answer.trim();
