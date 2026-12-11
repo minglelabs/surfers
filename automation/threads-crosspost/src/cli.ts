@@ -97,7 +97,8 @@ async function run(env: CrosspostEnv): Promise<number> {
       maxAgeHours: env.maxAgeHours,
       maxPerRun: env.maxPerRun,
       maxAttempts: env.maxAttempts,
-      topicTag: env.topicTag
+      topicTag: env.topicTag,
+      onlyPost: env.onlyPost
     }
   );
   await saveState(env.stateFile, state);

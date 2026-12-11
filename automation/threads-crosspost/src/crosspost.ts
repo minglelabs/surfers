@@ -22,6 +22,8 @@ export type CrosspostOptions = {
   maxPerRun: number;
   maxAttempts: number;
   topicTag?: string | undefined;
+  /** Cross-post just this post (id or permalink), even if it predates the setup; it is never skipped. */
+  onlyPost?: string | undefined;
 };
 
 export type CrosspostDeps = {
@@ -72,10 +74,16 @@ export async function runCrosspost(
   const now = (deps.now ?? (() => new Date()))();
   const startedAt = new Date(state.startedAt);
   const lookback = new Date(now.getTime() - options.maxAgeHours * 60 * 60 * 1000);
-  const since = startedAt > lookback ? startedAt : lookback;
+  const since = options.onlyPost
+    ? new Date(now.getTime() - ONLY_POST_LOOKBACK_DAYS * 24 * 60 * 60 * 1000)
+    : startedAt > lookback
+      ? startedAt
+      : lookback;
 
   const posts = await deps.source.listOwnPosts({ since });
-  const { candidates, waiting } = selectCandidates(posts, state, options, now);
+  const { candidates, waiting } = options.onlyPost
+    ? selectRequestedPost(posts, state, options.onlyPost)
+    : selectCandidates(posts, state, options, now);
 
   const processed: ProcessedPost[] = [];
   let newFailures = 0;
@@ -90,6 +98,38 @@ export async function runCrosspost(
   state.lastRunAt = now.toISOString();
   await deps.persist?.(state);
   return { processed, newFailures, waiting };
+}
+
+const ONLY_POST_LOOKBACK_DAYS = 7;
+
+/** The post the author named by id or permalink, unless it was already cross-posted. */
+export function selectRequestedPost(
+  posts: ThreadsPost[],
+  state: CrosspostState,
+  wanted: string
+): { candidates: ThreadsPost[]; waiting: number } {
+  // Accept an id, a permalink (matched by its last path segment, the short code), or a few words of the text.
+  const key = wanted.trim().replace(/[?#].*$/, "").replace(/\/+$/, "");
+  const shortCode = key.split("/").pop() ?? key;
+  let post = posts.find(
+    (candidate) => candidate.id === key || candidate.permalink?.replace(/\/+$/, "").split("/").pop() === shortCode
+  );
+  if (!post) {
+    const byText = posts.filter((candidate) => candidate.text?.includes(wanted.trim()));
+    if (byText.length > 1) {
+      const links = byText.map((candidate) => candidate.permalink ?? candidate.id).join(", ");
+      throw new Error(`"${wanted}" matches ${byText.length} posts; use one link instead: ${links}`);
+    }
+    post = byText[0];
+  }
+  if (!post) {
+    throw new Error(`Post not found among the Korean account's posts from the last ${ONLY_POST_LOOKBACK_DAYS} days: ${wanted}`);
+  }
+  const record = state.posts[post.id];
+  if (record && (record.status === "posted" || record.status === "publishing")) {
+    return { candidates: [], waiting: 0 };
+  }
+  return { candidates: [post], waiting: 0 };
 }
 
 export function selectCandidates(
@@ -176,7 +216,8 @@ async function processPost(
         text: sourceText,
         media: plan.kind as MediaKind,
         linkAttachment: post.link_attachment_url,
-        isQuote: Boolean(post.is_quote_post)
+        isQuote: Boolean(post.is_quote_post),
+        requested: Boolean(options.onlyPost)
       });
       if (localized.decision === "skip") {
         await record("skipped", { reason: localized.reason });

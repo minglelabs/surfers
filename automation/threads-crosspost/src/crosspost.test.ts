@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseThreadsTime, runCrosspost, selectCandidates, type CrosspostOptions, type TargetApi } from "./crosspost.js";
+import { parseThreadsTime, runCrosspost, selectCandidates, selectRequestedPost, type CrosspostOptions, type TargetApi } from "./crosspost.js";
 import type { LocalizeInput, LocalizeResult } from "./localize.js";
 import { newState, type CrosspostState } from "./state.js";
 import type { ContainerParams, ThreadsPost } from "./threads-api.js";
@@ -82,6 +82,19 @@ test("selectCandidates keeps new, old-enough, unhandled posts, oldest first", ()
   const { candidates, waiting } = selectCandidates(posts, state, options, NOW);
   assert.deepEqual(candidates.map((post) => post.id), ["a", "b", "retry"]);
   assert.equal(waiting, 1);
+});
+
+test("selectRequestedPost finds an older post by link, and not one already posted", () => {
+  const state = newState(NOW);
+  state.posts.done = { status: "posted", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  const posts = [koPost("old", 600), koPost("skipped", 700), koPost("done", 800)];
+  state.posts.skipped = { status: "skipped", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  assert.deepEqual(selectRequestedPost(posts, state, "https://www.threads.com/@surfers.ai/post/old?xmt=abc").candidates.map((p) => p.id), ["old"]);
+  assert.deepEqual(selectRequestedPost(posts, state, "skipped").candidates.map((p) => p.id), ["skipped"]);
+  assert.deepEqual(selectRequestedPost(posts, state, "done").candidates, []);
+  assert.deepEqual(selectRequestedPost([koPost("car", 900, { text: "독일 자동차 유튜버" }), ...posts], state, "자동차").candidates.map((p) => p.id), ["car"]);
+  assert.throws(() => selectRequestedPost(posts, state, "한국어"), /matches 3 posts/);
+  assert.throws(() => selectRequestedPost(posts, state, "missing"), /not found/);
 });
 
 test("a dry run records drafts but never touches the English account", async () => {

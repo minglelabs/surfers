@@ -30,6 +30,7 @@ const envSchema = z.object({
   CROSSPOST_TARGET_LENGTH: z.coerce.number().int().min(100).max(500).default(450),
   CROSSPOST_MAX_REVISIONS: z.coerce.number().int().min(0).default(3),
   CROSSPOST_TOPIC_TAG: optionalString,
+  CROSSPOST_ONLY_POST: optionalString,
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
   CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
 });
@@ -51,6 +52,7 @@ export type CrosspostEnv = {
   targetLength: number;
   maxRevisions: number;
   topicTag?: string | undefined;
+  onlyPost?: string | undefined;
   stateFile: string;
   styleGuideFile: string;
 };
@@ -82,6 +84,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     targetLength: parsed.CROSSPOST_TARGET_LENGTH,
     maxRevisions: parsed.CROSSPOST_MAX_REVISIONS,
     topicTag: parsed.CROSSPOST_TOPIC_TAG,
+    onlyPost: parsed.CROSSPOST_ONLY_POST,
     stateFile: path.resolve(parsed.CROSSPOST_STATE_FILE),
     styleGuideFile: path.resolve(parsed.CROSSPOST_STYLE_GUIDE)
   };
