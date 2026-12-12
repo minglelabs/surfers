@@ -22,6 +22,10 @@ on:
         description: "Queue every older post with at least this many likes; they then go out a few a day (only fills the queue)"
         required: false
         default: ""
+      queue_global_min_likes:
+        description: "Queue the global account's own past posts with at least this many likes, to post them again a few a day (only fills the queue)"
+        required: false
+        default: ""
       dry_run:
         description: "Preview only, post nothing (default: repository variable THREADS_CROSSPOST_DRY_RUN)"
         type: choice
@@ -87,6 +91,7 @@ jobs:
           CROSSPOST_MIN_LIKES: ${{ inputs.min_likes }}
           CROSSPOST_MAX_AGE_HOURS: ${{ inputs.hours || '24' }}
           CROSSPOST_FILL_QUEUE: ${{ inputs.queue_min_likes }}
+          CROSSPOST_FILL_QUEUE_EN: ${{ inputs.queue_global_min_likes }}
           # Media that Threads cannot fetch from its CDN is copied to a release asset (media-host.ts).
           GH_TOKEN: ${{ github.token }}
           # Korean text in images is redrawn in English by the ChatGPT pool on the home Windows PC (image-text.ts).

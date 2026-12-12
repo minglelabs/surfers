@@ -43,6 +43,8 @@ export type CrosspostDeps = {
   rehostMedia?: ((url: string) => Promise<string>) | undefined;
   /** An English version of an image with Korean text in it, or undefined to keep the original. */
   translateImage?: ((url: string, englishPost: string) => Promise<string | undefined>) | undefined;
+  /** The English account read as a source, for posting its own past posts again from the queue. */
+  englishSource?: SourceApi | undefined;
   /** Called after every state change so an interrupted run never posts twice. */
   persist?: (state: CrosspostState) => Promise<void>;
 };
@@ -238,25 +240,42 @@ const QUEUE_TRIES_PER_RUN = 3;
 export async function fillQueue(
   state: CrosspostState,
   source: SourceApi,
-  minLikes: number
+  minLikes: number,
+  account: "ko" | "en" = "ko"
 ): Promise<{ added: number; total: number; scanned: number }> {
   if (!source.likeCount) throw new Error("This source cannot read like counts.");
   const queue = state.queue ?? [];
   const queued = new Set(queue.map((item) => item.id));
+  // English posts this system made are cross-posts, not the account's own past posts.
+  const ownCrossPosts = new Set(Object.values(state.posts).map((record) => record.targetId).filter(Boolean));
+  const startedAt = new Date(state.startedAt).getTime();
   const posts = await source.listOwnPosts({ since: QUEUE_SCAN_START, maxPages: QUEUE_SCAN_MAX_PAGES });
   let added = 0;
   for (const post of posts) {
     if (post.media_product_type && post.media_product_type !== "THREADS") continue;
     if (post.media_type === "REPOST_FACADE" || post.reposted_post) continue;
     if (queued.has(post.id) || alreadyCrossPosted(state, post.id)) continue;
+    if (account === "en" && (ownCrossPosts.has(post.id) || parseThreadsTime(post.timestamp) >= startedAt)) continue;
     const likes = await source.likeCount(post.id);
     if (likes < minLikes) continue;
-    queue.push({ id: post.id, likes, timestamp: post.timestamp, permalink: post.permalink });
+    queue.push({ id: post.id, account, likes, timestamp: post.timestamp, permalink: post.permalink });
     added++;
   }
-  queue.sort((a, b) => b.likes - a.likes);
-  state.queue = queue;
-  return { added, total: queue.length, scanned: posts.length };
+  state.queue = interleaveQueue(queue);
+  return { added, total: state.queue.length, scanned: posts.length };
+}
+
+/** Most liked first within each account, alternating Korean and English so neither waits behind the other. */
+export function interleaveQueue(queue: QueuedPost[]): QueuedPost[] {
+  const byLikes = (a: QueuedPost, b: QueuedPost) => b.likes - a.likes;
+  const ko = queue.filter((item) => (item.account ?? "ko") === "ko").sort(byLikes);
+  const en = queue.filter((item) => item.account === "en").sort(byLikes);
+  const result: QueuedPost[] = [];
+  for (let i = 0; i < Math.max(ko.length, en.length); i++) {
+    if (ko[i]) result.push(ko[i]!);
+    if (en[i]) result.push(en[i]!);
+  }
+  return result;
 }
 
 export function queueSlotOpen(state: CrosspostState, schedule: QueueSchedule, now: Date): boolean {
@@ -286,14 +305,18 @@ export async function releaseFromQueue(
       tries--;
       continue;
     }
+    const english = next.account === "en";
+    const source = english ? deps.englishSource : deps.source;
+    if (!source) continue;
     let post: ThreadsPost;
     try {
-      post = await deps.source.getMedia<ThreadsPost>(next.id, POST_FIELDS_FOR_QUEUE);
+      post = await source.getMedia<ThreadsPost>(next.id, POST_FIELDS_FOR_QUEUE);
     } catch {
       // Deleted or no longer readable: drop it.
       continue;
     }
-    const result = await processPost(post, state, deps, options, now, { fromQueue: true });
+    const postDeps = english ? { ...deps, source, translateImage: undefined } : deps;
+    const result = await processPost(post, state, postDeps, options, now, { fromQueue: true, alreadyEnglish: english });
     processed.push(result);
     if (result.outcome === "failed") state.queue.push(next);
     if (result.outcome === "posted" || result.outcome === "dry_run" || result.outcome === "failed") {
@@ -316,7 +339,7 @@ async function processPost(
   deps: CrosspostDeps,
   options: CrosspostOptions,
   now: Date,
-  mode: { fromQueue?: boolean } = {}
+  mode: { fromQueue?: boolean; alreadyEnglish?: boolean } = {}
 ): Promise<ProcessedPost> {
   const existing = state.posts[post.id];
   const base = { sourceId: post.id, sourcePermalink: post.permalink };
@@ -362,7 +385,8 @@ async function processPost(
         linkAttachment: post.link_attachment_url,
         isQuote: Boolean(post.is_quote_post),
         requested: Boolean(options.onlyPost) || options.minLikes !== undefined,
-        publishedAt: mode.fromQueue ? new Date(parseThreadsTime(post.timestamp)).toISOString() : undefined
+        publishedAt: mode.fromQueue ? new Date(parseThreadsTime(post.timestamp)).toISOString() : undefined,
+        alreadyEnglish: mode.alreadyEnglish
       });
       if (localized.decision === "skip") {
         await record("skipped", { reason: localized.reason });

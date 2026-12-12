@@ -37,6 +37,9 @@ const envSchema = z.object({
   CROSSPOST_FILL_QUEUE: optionalString
     .transform((value) => (value === undefined ? undefined : Number(value)))
     .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
+  CROSSPOST_FILL_QUEUE_EN: optionalString
+    .transform((value) => (value === undefined ? undefined : Number(value)))
+    .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
   CROSSPOST_QUEUE_INTERVAL_HOURS: z.coerce.number().positive().default(3),
   CROSSPOST_QUEUE_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
   CROSSPOST_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(20),
@@ -67,6 +70,7 @@ export type CrosspostEnv = {
   onlyPost?: string | undefined;
   minLikes?: number | undefined;
   fillQueue?: number | undefined;
+  fillQueueEnglish?: number | undefined;
   queue: { intervalHours: number; startHour: number; endHour: number; timeZone: string };
   chatgptPool?: { baseUrl: string; key: string } | undefined;
   stateFile: string;
@@ -103,6 +107,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     onlyPost: parsed.CROSSPOST_ONLY_POST,
     minLikes: parsed.CROSSPOST_MIN_LIKES,
     fillQueue: parsed.CROSSPOST_FILL_QUEUE,
+    fillQueueEnglish: parsed.CROSSPOST_FILL_QUEUE_EN,
     chatgptPool: parsed.CHATGPT_POOL_KEY ? { baseUrl: parsed.CHATGPT_POOL_URL, key: parsed.CHATGPT_POOL_KEY } : undefined,
     queue: {
       intervalHours: parsed.CROSSPOST_QUEUE_INTERVAL_HOURS,
