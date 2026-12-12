@@ -21,6 +21,8 @@ export type LocalizeInput = {
   requested?: boolean | undefined;
   /** For an older post from the queue: when it was first published. */
   publishedAt?: string | undefined;
+  /** A past post of the English account itself, posted again: keep its text. */
+  alreadyEnglish?: boolean | undefined;
 };
 
 export type LocalizeResult =
@@ -158,6 +160,12 @@ function buildRequest(input: LocalizeInput, targetLength: number, hardLimit: num
   }
   if (input.isQuote) {
     lines.push("The post quotes another Threads post, which stays attached.");
+  }
+  if (input.alreadyEnglish) {
+    lines.push(
+      "This post is already in English: it is a past post of the English account, posted again. " +
+        'If you post it, return its text unchanged in english_post (fix only an obvious typo).'
+    );
   }
   if (input.publishedAt) {
     lines.push(

@@ -20,6 +20,8 @@ export type PostRecord = {
 /** An older Korean post waiting to be cross-posted a few at a time (see releaseFromQueue). */
 export type QueuedPost = {
   id: string;
+  /** Whose post it is: a Korean post to translate (default), or a past English post to post again. */
+  account?: "ko" | "en" | undefined;
   likes: number;
   timestamp: string;
   permalink?: string | undefined;

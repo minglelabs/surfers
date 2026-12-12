@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   fillQueue,
+  interleaveQueue,
   parseThreadsTime,
   queueSlotOpen,
   releaseFromQueue,
@@ -335,4 +336,45 @@ test("images with Korean text in a carousel are swapped for their English versio
     containers.slice(0, 3).map((c) => c.image_url ?? c.video_url),
     ["https://github.com/i1-en.png", "https://cdn/v1.mp4", "https://cdn/i2.jpg"]
   );
+});
+
+test("the global account's own past liked posts are queued, not its cross-posts or newer posts, and take turns with Korean ones", async () => {
+  const state = newState(new Date(NOW.getTime() - 60 * 60_000));
+  state.posts.k1 = { status: "posted", targetId: "en-cross", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  state.queue = [
+    { id: "ko-a", likes: 500, timestamp: NOW.toISOString() },
+    { id: "ko-b", likes: 100, timestamp: NOW.toISOString() }
+  ];
+  const enPosts = [koPost("en-old", 9000), koPost("en-big", 8000), koPost("en-cross", 9000), koPost("en-new", 10), koPost("en-quiet", 9000)];
+  const source = queueSource(enPosts, { "en-old": 20, "en-big": 90, "en-cross": 50, "en-new": 50, "en-quiet": 3 });
+  assert.equal((await fillQueue(state, source, 10, "en")).added, 2);
+  assert.deepEqual(state.queue!.map((item) => item.id), ["ko-a", "en-big", "ko-b", "en-old"]);
+  assert.deepEqual(interleaveQueue([]), []);
+});
+
+test("a queued English post goes out again with its own text, read from the English account, without image translation", async () => {
+  const state = newState(NOW);
+  const enPost = koPost("en-old", 9000, { text: "An old English hit." });
+  state.queue = [{ id: "en-old", account: "en", likes: 20, timestamp: enPost.timestamp }];
+  const { target, containers } = fakeTarget();
+  const { localize, calls } = localizer((input) => ({ decision: "post", text: input.text, length: input.text.length, revisions: 0 }));
+  const report = await releaseFromQueue(
+    state,
+    {
+      source: queueSource([], {}),
+      englishSource: queueSource([enPost], {}),
+      target,
+      localize,
+      now: () => NOW,
+      translateImage: async () => {
+        throw new Error("not for English posts");
+      }
+    },
+    options,
+    schedule
+  );
+  assert.equal(report[0]!.outcome, "posted");
+  assert.equal(calls[0]!.alreadyEnglish, true);
+  assert.equal(containers[0]!.text, "An old English hit.");
+  assert.equal(state.posts["en-old"]!.status, "posted");
 });

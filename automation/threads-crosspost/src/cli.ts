@@ -84,15 +84,22 @@ async function run(env: CrosspostEnv): Promise<number> {
   const target = env.dryRun ? undefined : new ThreadsClient(requireValue(enToken, "THREADS_EN_TOKEN"), env.threadsApiBase);
   await saveState(env.stateFile, state);
 
-  if (env.fillQueue !== undefined) {
-    const filled = await fillQueue(state, source, env.fillQueue);
+  const englishReader = enToken ? new ThreadsClient(enToken, env.threadsApiBase) : undefined;
+  if (env.fillQueue !== undefined || env.fillQueueEnglish !== undefined) {
+    const lines = ["## Threads cross-post queue", ""];
+    if (env.fillQueue !== undefined) {
+      const filled = await fillQueue(state, source, env.fillQueue, "ko");
+      lines.push(`Korean account: scanned ${filled.scanned} posts, queued ${filled.added} with at least ${env.fillQueue} likes.`);
+    }
+    if (env.fillQueueEnglish !== undefined) {
+      const filled = await fillQueue(state, requireValue(englishReader, "THREADS_EN_TOKEN"), env.fillQueueEnglish, "en");
+      lines.push(`English account: scanned ${filled.scanned} posts, queued ${filled.added} past posts with at least ${env.fillQueueEnglish} likes to post again.`);
+    }
     await saveState(env.stateFile, state);
-    const summary = [
-      "## Threads cross-post queue",
-      "",
-      `Scanned ${filled.scanned} posts. Added ${filled.added} with at least ${env.fillQueue} likes; ${filled.total} now waiting.`,
-      `They go out one every ${env.queue.intervalHours}h between ${env.queue.startHour}:00 and ${env.queue.endHour}:00 (${env.queue.timeZone}), most liked first.`
-    ].join("\n");
+    lines.push(
+      `${state.queue?.length ?? 0} now waiting. One goes out every ${env.queue.intervalHours}h between ${env.queue.startHour}:00 and ${env.queue.endHour}:00 (${env.queue.timeZone}), Korean and English taking turns, most liked first.`
+    );
+    const summary = lines.join("\n");
     console.log(summary);
     if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
     return 0;
@@ -114,6 +121,7 @@ async function run(env: CrosspostEnv): Promise<number> {
     target,
     rehostMedia: mediaHost?.rehost,
     translateImage,
+    englishSource: englishReader,
     localize: makeLocalizer(env, styleGuide),
     now: () => now,
     persist: (next: typeof state) => saveState(env.stateFile, next)
