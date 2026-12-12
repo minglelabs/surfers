@@ -10,7 +10,11 @@ on:
         required: false
         default: ""
       min_likes:
-        description: "Cross-post every post from the last 24 hours with at least this many likes (skips ones already cross-posted)"
+        description: "Cross-post every post from the last `hours` with at least this many likes (skips ones already cross-posted)"
+        required: false
+        default: ""
+      hours:
+        description: "How far back to look, in hours (default 24)"
         required: false
         default: ""
       dry_run:
@@ -76,6 +80,7 @@ jobs:
           CROSSPOST_TOPIC_TAG: ${{ vars.THREADS_CROSSPOST_TOPIC_TAG }}
           CROSSPOST_ONLY_POST: ${{ inputs.post }}
           CROSSPOST_MIN_LIKES: ${{ inputs.min_likes }}
+          CROSSPOST_MAX_AGE_HOURS: ${{ inputs.hours || '24' }}
           # Media that Threads cannot fetch from its CDN is copied to a release asset (media-host.ts).
           GH_TOKEN: ${{ github.token }}
         run: pnpm crosspost
