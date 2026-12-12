@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { runCrosspost, type RunReport } from "./crosspost.js";
+import { fillQueue, releaseFromQueue, runCrosspost, type CrosspostOptions, type RunReport } from "./crosspost.js";
 import { loadEnv, requireValue, type CrosspostEnv } from "./env.js";
 import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } from "./localize.js";
 import { githubReleaseHost } from "./media-host.js";
@@ -83,30 +83,52 @@ async function run(env: CrosspostEnv): Promise<number> {
   const target = env.dryRun ? undefined : new ThreadsClient(requireValue(enToken, "THREADS_EN_TOKEN"), env.threadsApiBase);
   await saveState(env.stateFile, state);
 
+  if (env.fillQueue !== undefined) {
+    const filled = await fillQueue(state, source, env.fillQueue);
+    await saveState(env.stateFile, state);
+    const summary = [
+      "## Threads cross-post queue",
+      "",
+      `Scanned ${filled.scanned} posts. Added ${filled.added} with at least ${env.fillQueue} likes; ${filled.total} now waiting.`,
+      `They go out one every ${env.queue.intervalHours}h between ${env.queue.startHour}:00 and ${env.queue.endHour}:00 (${env.queue.timeZone}), most liked first.`
+    ].join("\n");
+    console.log(summary);
+    if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
+    return 0;
+  }
+
   const mediaHost = githubReleaseHost(process.env.GITHUB_REPOSITORY);
-  const report = await runCrosspost(
-    state,
-    {
-      source,
-      target,
-      rehostMedia: mediaHost?.rehost,
-      localize: makeLocalizer(env, styleGuide),
-      now: () => now,
-      persist: (next) => saveState(env.stateFile, next)
-    },
-    {
-      dryRun: env.dryRun,
-      minAgeMinutes: env.minAgeMinutes,
-      maxAgeHours: env.maxAgeHours,
-      maxPerRun: env.maxPerRun,
-      maxAttempts: env.maxAttempts,
-      topicTag: env.topicTag,
-      onlyPost: env.onlyPost,
-      minLikes: env.minLikes
+  const deps = {
+    source,
+    target,
+    rehostMedia: mediaHost?.rehost,
+    localize: makeLocalizer(env, styleGuide),
+    now: () => now,
+    persist: (next: typeof state) => saveState(env.stateFile, next)
+  };
+  const options: CrosspostOptions = {
+    dryRun: env.dryRun,
+    minAgeMinutes: env.minAgeMinutes,
+    maxAgeHours: env.maxAgeHours,
+    maxPerRun: env.maxPerRun,
+    maxAttempts: env.maxAttempts,
+    topicTag: env.topicTag,
+    onlyPost: env.onlyPost,
+    minLikes: env.minLikes
+  };
+  const report = await runCrosspost(state, deps, options);
+  // Queued older posts go out only on regular live runs, so a preview never uses them up.
+  if (!env.dryRun && !env.onlyPost && env.minLikes === undefined) {
+    for (const item of await releaseFromQueue(state, deps, options, env.queue)) {
+      report.processed.push({ ...item, reason: item.reason ? `from the queue: ${item.reason}` : "from the queue" });
+      if (item.outcome === "failed" || item.outcome === "gave_up") report.newFailures++;
     }
-  );
+  }
   await saveState(env.stateFile, state);
   await mediaHost?.cleanup();
+  if (state.queue?.length) {
+    report.queued = state.queue.length;
+  }
 
   const summary = formatReport(report, env.dryRun);
   console.log(summary);
@@ -131,6 +153,9 @@ function formatReport(report: RunReport, dryRun: boolean): string {
   }
   if (report.waiting > 0) {
     lines.push(`${report.waiting} newer post(s) are waiting for the minimum age before cross-posting.`);
+  }
+  if (report.queued) {
+    lines.push(`${report.queued} older post(s) are queued to go out on schedule.`);
   }
   return lines.join("\n");
 }

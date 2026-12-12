@@ -1,10 +1,10 @@
 import type { LocalizeInput, LocalizeResult, MediaKind } from "./localize.js";
-import type { CrosspostState, PostRecord, PostStatus } from "./state.js";
+import type { CrosspostState, PostRecord, PostStatus, QueuedPost } from "./state.js";
 import type { ContainerParams, ThreadsPost } from "./threads-api.js";
-import { ThreadsApiError } from "./threads-api.js";
+import { POST_FIELDS as POST_FIELDS_FOR_QUEUE, ThreadsApiError } from "./threads-api.js";
 
 export type SourceApi = {
-  listOwnPosts(options: { since: Date }): Promise<ThreadsPost[]>;
+  listOwnPosts(options: { since: Date; maxPages?: number }): Promise<ThreadsPost[]>;
   getMedia<T extends object>(id: string, fields: string): Promise<T>;
   /** Lifetime likes of one post (Threads insights). */
   likeCount?(id: string): Promise<number>;
@@ -61,6 +61,8 @@ export type RunReport = {
   newFailures: number;
   /** Posts younger than the minimum age; they are picked up by a later run. */
   waiting: number;
+  /** Older posts still in the queue. */
+  queued?: number | undefined;
 };
 
 type MediaPlan =
@@ -211,6 +213,94 @@ export function selectCandidates(
   return { candidates: eligible.slice(0, options.maxPerRun).map((entry) => entry.post), waiting };
 }
 
+export type QueueSchedule = {
+  /** Hours between two posts from the queue. */
+  intervalHours: number;
+  /** Local hours [startHour, endHour) in timeZone when queued posts may go out. */
+  startHour: number;
+  endHour: number;
+  timeZone: string;
+};
+
+/** Earliest post we look at when filling the queue (Threads launched in July 2023). */
+const QUEUE_SCAN_START = new Date("2023-07-01T00:00:00Z");
+const QUEUE_SCAN_MAX_PAGES = 100;
+/** Cron runs drift by a few minutes; this keeps a 3-hour interval from slipping to 3h10m. */
+const QUEUE_SLACK_MS = 15 * 60_000;
+/** Posts the model skips as out of date do not use up the slot; this many are tried per run. */
+const QUEUE_TRIES_PER_RUN = 3;
+
+/** Adds every post with at least `minLikes` likes that is not cross-posted or queued yet. */
+export async function fillQueue(
+  state: CrosspostState,
+  source: SourceApi,
+  minLikes: number
+): Promise<{ added: number; total: number; scanned: number }> {
+  if (!source.likeCount) throw new Error("This source cannot read like counts.");
+  const queue = state.queue ?? [];
+  const queued = new Set(queue.map((item) => item.id));
+  const posts = await source.listOwnPosts({ since: QUEUE_SCAN_START, maxPages: QUEUE_SCAN_MAX_PAGES });
+  let added = 0;
+  for (const post of posts) {
+    if (post.media_product_type && post.media_product_type !== "THREADS") continue;
+    if (post.media_type === "REPOST_FACADE" || post.reposted_post) continue;
+    if (queued.has(post.id) || alreadyCrossPosted(state, post.id)) continue;
+    const likes = await source.likeCount(post.id);
+    if (likes < minLikes) continue;
+    queue.push({ id: post.id, likes, timestamp: post.timestamp, permalink: post.permalink });
+    added++;
+  }
+  queue.sort((a, b) => b.likes - a.likes);
+  state.queue = queue;
+  return { added, total: queue.length, scanned: posts.length };
+}
+
+export function queueSlotOpen(state: CrosspostState, schedule: QueueSchedule, now: Date): boolean {
+  if (!state.queue?.length) return false;
+  const hour = Number(
+    new Intl.DateTimeFormat("en-US", { timeZone: schedule.timeZone, hour: "numeric", hourCycle: "h23" }).format(now)
+  );
+  if (hour < schedule.startHour || hour >= schedule.endHour) return false;
+  if (!state.lastQueuedPostAt) return true;
+  const elapsed = now.getTime() - new Date(state.lastQueuedPostAt).getTime();
+  return elapsed >= schedule.intervalHours * 3600_000 - QUEUE_SLACK_MS;
+}
+
+/** Cross-posts the next post from the queue if its slot is open. */
+export async function releaseFromQueue(
+  state: CrosspostState,
+  deps: CrosspostDeps,
+  options: CrosspostOptions,
+  schedule: QueueSchedule
+): Promise<ProcessedPost[]> {
+  const now = (deps.now ?? (() => new Date()))();
+  if (!queueSlotOpen(state, schedule, now)) return [];
+  const processed: ProcessedPost[] = [];
+  for (let tries = 0; tries < QUEUE_TRIES_PER_RUN && state.queue?.length; tries++) {
+    const next = state.queue.shift() as QueuedPost;
+    if (alreadyCrossPosted(state, next.id)) {
+      tries--;
+      continue;
+    }
+    let post: ThreadsPost;
+    try {
+      post = await deps.source.getMedia<ThreadsPost>(next.id, POST_FIELDS_FOR_QUEUE);
+    } catch {
+      // Deleted or no longer readable: drop it.
+      continue;
+    }
+    const result = await processPost(post, state, deps, options, now, { fromQueue: true });
+    processed.push(result);
+    if (result.outcome === "failed") state.queue.push(next);
+    if (result.outcome === "posted" || result.outcome === "dry_run" || result.outcome === "failed") {
+      state.lastQueuedPostAt = now.toISOString();
+      break;
+    }
+  }
+  await deps.persist?.(state);
+  return processed;
+}
+
 /** Threads returns offsets like "+0000", which Date.parse does not accept everywhere. */
 export function parseThreadsTime(timestamp: string): number {
   return Date.parse(timestamp.replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
@@ -221,7 +311,8 @@ async function processPost(
   state: CrosspostState,
   deps: CrosspostDeps,
   options: CrosspostOptions,
-  now: Date
+  now: Date,
+  mode: { fromQueue?: boolean } = {}
 ): Promise<ProcessedPost> {
   const existing = state.posts[post.id];
   const base = { sourceId: post.id, sourcePermalink: post.permalink };
@@ -266,7 +357,8 @@ async function processPost(
         media: plan.kind as MediaKind,
         linkAttachment: post.link_attachment_url,
         isQuote: Boolean(post.is_quote_post),
-        requested: Boolean(options.onlyPost) || options.minLikes !== undefined
+        requested: Boolean(options.onlyPost) || options.minLikes !== undefined,
+        publishedAt: mode.fromQueue ? new Date(parseThreadsTime(post.timestamp)).toISOString() : undefined
       });
       if (localized.decision === "skip") {
         await record("skipped", { reason: localized.reason });

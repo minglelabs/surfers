@@ -1,8 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseThreadsTime, runCrosspost, selectCandidates, selectRequestedPost, type CrosspostOptions, type TargetApi } from "./crosspost.js";
+import {
+  fillQueue,
+  parseThreadsTime,
+  queueSlotOpen,
+  releaseFromQueue,
+  runCrosspost,
+  selectCandidates,
+  selectRequestedPost,
+  type CrosspostOptions,
+  type QueueSchedule,
+  type TargetApi
+} from "./crosspost.js";
 import type { LocalizeInput, LocalizeResult } from "./localize.js";
-import { newState, type CrosspostState } from "./state.js";
+import { newState, pruneState, type CrosspostState } from "./state.js";
 import type { ContainerParams, ThreadsPost } from "./threads-api.js";
 
 const NOW = new Date("2026-12-12T12:00:00Z");
@@ -240,4 +251,61 @@ test("min likes picks liked posts from before setup, skips cross-posted ones, an
   assert.deepEqual(report.processed.map((p) => p.sourceId), ["popular"]);
   assert.equal(calls[0]!.requested, true);
   assert.equal(published.length, 1);
+});
+
+const schedule: QueueSchedule = { intervalHours: 3, startHour: 9, endHour: 20, timeZone: "UTC" };
+
+function queueSource(posts: ThreadsPost[], likes: Record<string, number>) {
+  return {
+    async listOwnPosts() {
+      return posts;
+    },
+    async getMedia<T extends object>(id: string): Promise<T> {
+      const post = posts.find((candidate) => candidate.id === id);
+      if (!post) throw new Error("gone");
+      return post as T;
+    },
+    likeCount: async (id: string) => likes[id] ?? 0
+  };
+}
+
+test("fillQueue queues liked older posts, most liked first, without cross-posted or queued ones", async () => {
+  const state = newState(NOW);
+  state.posts.done = { status: "posted", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  const posts = [koPost("a", 9000), koPost("b", 8000), koPost("quiet", 7000), koPost("done", 6000)];
+  const source = queueSource(posts, { a: 12, b: 300, quiet: 2, done: 999 });
+  assert.deepEqual(await fillQueue(state, source, 10), { added: 2, total: 2, scanned: 4 });
+  assert.deepEqual(state.queue!.map((item) => item.id), ["b", "a"]);
+  assert.equal((await fillQueue(state, source, 10)).added, 0);
+});
+
+test("the queue releases one post per slot, inside the hours, and skips stale ones without losing the slot", async () => {
+  const state = newState(NOW);
+  const posts = [koPost("stale", 9000), koPost("fresh", 8000), koPost("later", 7000)];
+  state.queue = posts.map((post) => ({ id: post.id, likes: 10, timestamp: post.timestamp }));
+  const { target, published } = fakeTarget();
+  const { localize, calls } = localizer((input) =>
+    input.text.includes("stale") ? { decision: "skip", reason: "Old news." } : english()()
+  );
+  const deps = { source: queueSource(posts, {}), target, localize, now: () => NOW };
+
+  const first = await releaseFromQueue(state, deps, options, schedule);
+  assert.deepEqual(first.map((item) => item.outcome), ["skipped", "posted"]);
+  assert.ok(calls[0]!.publishedAt);
+  assert.equal(published.length, 1);
+  assert.deepEqual(state.queue.map((item) => item.id), ["later"]);
+
+  assert.deepEqual(await releaseFromQueue(state, deps, options, schedule), [], "the next slot is 3 hours away");
+  const later = new Date(NOW.getTime() + 3 * 3600_000);
+  assert.equal(queueSlotOpen(state, schedule, later), true);
+  assert.equal(queueSlotOpen(state, schedule, new Date("2026-12-12T21:00:00Z")), false, "outside the hours");
+});
+
+test("pruning keeps posted records for good, so old posts are never cross-posted twice", () => {
+  const state = newState(NOW);
+  const old = "2026-01-01T00:00:00.000Z";
+  state.posts.posted = { status: "posted", sourceTimestamp: old, attempts: 0, updatedAt: old };
+  state.posts.skipped = { status: "skipped", sourceTimestamp: old, attempts: 0, updatedAt: old };
+  state.posts.recent = { status: "skipped", sourceTimestamp: old, attempts: 0, updatedAt: NOW.toISOString() };
+  assert.deepEqual(Object.keys(pruneState(state, NOW).posts).sort(), ["posted", "recent"]);
 });

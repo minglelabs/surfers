@@ -19,6 +19,8 @@ export type LocalizeInput = {
   isQuote?: boolean | undefined;
   /** The author asked for this post by hand, so it is always posted, never skipped. */
   requested?: boolean | undefined;
+  /** For an older post from the queue: when it was first published. */
+  publishedAt?: string | undefined;
 };
 
 export type LocalizeResult =
@@ -156,6 +158,13 @@ function buildRequest(input: LocalizeInput, targetLength: number, hardLimit: num
   }
   if (input.isQuote) {
     lines.push("The post quotes another Threads post, which stays attached.");
+  }
+  if (input.publishedAt) {
+    lines.push(
+      `This post was published on ${input.publishedAt.slice(0, 10)}, so it goes out late. ` +
+        'Decide "skip" if it is time-sensitive (news, a rumor, a launch, a reaction to something of the moment) and no longer current; ' +
+        "post it if it still reads well today. Do not add dates or say it is old."
+    );
   }
   if (input.requested) {
     lines.push('The author asked for this post to be cross-posted by hand: decide "post", whatever the skip rules say.');
