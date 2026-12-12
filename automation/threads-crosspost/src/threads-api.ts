@@ -115,6 +115,15 @@ export class ThreadsClient {
     return this.get<T>(`/${encodeURIComponent(id)}`, { fields });
   }
 
+  async likeCount(id: string): Promise<number> {
+    const result = await this.get<{ data: Array<{ name: string; values?: Array<{ value: number }>; total_value?: { value: number } }> }>(
+      `/${encodeURIComponent(id)}/insights`,
+      { metric: "likes" }
+    );
+    const likes = result.data.find((metric) => metric.name === "likes");
+    return likes?.total_value?.value ?? likes?.values?.[0]?.value ?? 0;
+  }
+
   async createContainer(params: ContainerParams): Promise<string> {
     const body: Record<string, string> = { media_type: params.media_type };
     if (params.text) body.text = params.text;

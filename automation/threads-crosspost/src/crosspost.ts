@@ -6,6 +6,8 @@ import { ThreadsApiError } from "./threads-api.js";
 export type SourceApi = {
   listOwnPosts(options: { since: Date }): Promise<ThreadsPost[]>;
   getMedia<T extends object>(id: string, fields: string): Promise<T>;
+  /** Lifetime likes of one post (Threads insights). */
+  likeCount?(id: string): Promise<number>;
 };
 
 export type TargetApi = {
@@ -24,6 +26,8 @@ export type CrosspostOptions = {
   topicTag?: string | undefined;
   /** Cross-post just this post (id or permalink), even if it predates the setup; it is never skipped. */
   onlyPost?: string | undefined;
+  /** Cross-post every post from the last maxAgeHours with at least this many likes, even ones before setup. */
+  minLikes?: number | undefined;
 };
 
 export type CrosspostDeps = {
@@ -32,6 +36,11 @@ export type CrosspostDeps = {
   target?: TargetApi | undefined;
   localize: (input: LocalizeInput) => Promise<LocalizeResult>;
   now?: () => Date;
+  /**
+   * Copies a media file to a public URL Threads accepts. Threads rejects its own CDN URLs for
+   * video (container status ERROR), so a media post that fails is retried once with copies.
+   */
+  rehostMedia?: ((url: string) => Promise<string>) | undefined;
   /** Called after every state change so an interrupted run never posts twice. */
   persist?: (state: CrosspostState) => Promise<void>;
 };
@@ -74,16 +83,19 @@ export async function runCrosspost(
   const now = (deps.now ?? (() => new Date()))();
   const startedAt = new Date(state.startedAt);
   const lookback = new Date(now.getTime() - options.maxAgeHours * 60 * 60 * 1000);
+  const requested = Boolean(options.onlyPost) || options.minLikes !== undefined;
   const since = options.onlyPost
     ? new Date(now.getTime() - ONLY_POST_LOOKBACK_DAYS * 24 * 60 * 60 * 1000)
-    : startedAt > lookback
-      ? startedAt
-      : lookback;
+    : requested || startedAt < lookback
+      ? lookback
+      : startedAt;
 
   const posts = await deps.source.listOwnPosts({ since });
   const { candidates, waiting } = options.onlyPost
-    ? selectRequestedPost(posts, state, options.onlyPost)
-    : selectCandidates(posts, state, options, now);
+    ? selectRequestedPosts(posts, state, options.onlyPost)
+    : options.minLikes !== undefined
+      ? await selectLikedPosts(posts, state, options.minLikes, deps.source)
+      : selectCandidates(posts, state, options, now);
 
   const processed: ProcessedPost[] = [];
   let newFailures = 0;
@@ -101,6 +113,46 @@ export async function runCrosspost(
 }
 
 const ONLY_POST_LOOKBACK_DAYS = 7;
+
+function alreadyCrossPosted(state: CrosspostState, id: string): boolean {
+  const status = state.posts[id]?.status;
+  return status === "posted" || status === "publishing";
+}
+
+/** Several requests separated by commas or new lines; each is a link, an id or a few words. */
+export function selectRequestedPosts(
+  posts: ThreadsPost[],
+  state: CrosspostState,
+  wanted: string
+): { candidates: ThreadsPost[]; waiting: number } {
+  const found = new Map<string, ThreadsPost>();
+  for (const one of wanted.split(/[,\n]/).map((part) => part.trim()).filter(Boolean)) {
+    for (const post of selectRequestedPost(posts, state, one).candidates) found.set(post.id, post);
+  }
+  return { candidates: [...found.values()].sort(byTime), waiting: 0 };
+}
+
+/** Posts with at least `minLikes` likes that were not cross-posted yet, oldest first. */
+export async function selectLikedPosts(
+  posts: ThreadsPost[],
+  state: CrosspostState,
+  minLikes: number,
+  source: SourceApi
+): Promise<{ candidates: ThreadsPost[]; waiting: number }> {
+  if (!source.likeCount) throw new Error("This source cannot read like counts.");
+  const candidates: ThreadsPost[] = [];
+  for (const post of posts) {
+    if (post.media_product_type && post.media_product_type !== "THREADS") continue;
+    if (post.media_type === "REPOST_FACADE" || post.reposted_post) continue;
+    if (alreadyCrossPosted(state, post.id)) continue;
+    if ((await source.likeCount(post.id)) >= minLikes) candidates.push(post);
+  }
+  return { candidates: candidates.sort(byTime), waiting: 0 };
+}
+
+function byTime(a: ThreadsPost, b: ThreadsPost): number {
+  return parseThreadsTime(a.timestamp) - parseThreadsTime(b.timestamp);
+}
 
 /** The post the author named by id or permalink, unless it was already cross-posted. */
 export function selectRequestedPost(
@@ -125,10 +177,7 @@ export function selectRequestedPost(
   if (!post) {
     throw new Error(`Post not found among the Korean account's posts from the last ${ONLY_POST_LOOKBACK_DAYS} days: ${wanted}`);
   }
-  const record = state.posts[post.id];
-  if (record && (record.status === "posted" || record.status === "publishing")) {
-    return { candidates: [], waiting: 0 };
-  }
+  if (alreadyCrossPosted(state, post.id)) return { candidates: [], waiting: 0 };
   return { candidates: [post], waiting: 0 };
 }
 
@@ -217,7 +266,7 @@ async function processPost(
         media: plan.kind as MediaKind,
         linkAttachment: post.link_attachment_url,
         isQuote: Boolean(post.is_quote_post),
-        requested: Boolean(options.onlyPost)
+        requested: Boolean(options.onlyPost) || options.minLikes !== undefined
       });
       if (localized.decision === "skip") {
         await record("skipped", { reason: localized.reason });
@@ -245,20 +294,21 @@ async function processPost(
       plan.kind === "text" && post.link_attachment_url && !englishText.includes(post.link_attachment_url)
         ? post.link_attachment_url
         : undefined;
+    const extras = { quotePostId, linkAttachment, topicTag: options.topicTag };
     let containerId: string;
     try {
-      containerId = await createContainerFor(target, plan, englishText, {
-        quotePostId,
-        linkAttachment,
-        topicTag: options.topicTag
-      });
+      containerId = await buildContainer(target, plan, englishText, extras);
     } catch (error) {
-      // A quote of a deleted or private post should not block the post itself.
-      if (!quotePostId || !(error instanceof ThreadsApiError)) throw error;
-      containerId = await createContainerFor(target, plan, englishText, {
-        linkAttachment,
-        topicTag: options.topicTag
-      });
+      if (plan.kind !== "text" && deps.rehostMedia) {
+        // Threads could not fetch the original media; give it copies at URLs it accepts.
+        const copy = await rehostPlan(plan, deps.rehostMedia);
+        containerId = await buildContainer(target, copy, englishText, extras);
+      } else if (quotePostId && error instanceof ThreadsApiError) {
+        // A quote of a deleted or private post should not block the post itself.
+        containerId = await buildContainer(target, plan, englishText, { ...extras, quotePostId: undefined });
+      } else {
+        throw error;
+      }
     }
     await record("publishing", { containerId, englishLength });
 
@@ -343,6 +393,30 @@ function resolveQuote(post: ThreadsPost, state: CrosspostState): string | undefi
   const own = state.posts[quotedId];
   if (own) return own.status === "posted" ? own.targetId : undefined;
   return quotedId;
+}
+
+/** Creates the container and waits until Threads has fetched and processed its media. */
+async function buildContainer(
+  target: TargetApi,
+  plan: Exclude<MediaPlan, { kind: "unsupported" }>,
+  text: string,
+  extras: { quotePostId?: string | undefined; linkAttachment?: string | undefined; topicTag?: string | undefined }
+): Promise<string> {
+  const containerId = await createContainerFor(target, plan, text, extras);
+  await target.waitForContainer(containerId);
+  return containerId;
+}
+
+async function rehostPlan(
+  plan: Exclude<MediaPlan, { kind: "unsupported" | "text" }>,
+  rehost: (url: string) => Promise<string>
+): Promise<Exclude<MediaPlan, { kind: "unsupported" | "text" }>> {
+  if (plan.kind === "carousel") {
+    const items = [];
+    for (const item of plan.items) items.push({ ...item, url: await rehost(item.url) });
+    return { kind: "carousel", items };
+  }
+  return { ...plan, url: await rehost(plan.url) };
 }
 
 async function createContainerFor(

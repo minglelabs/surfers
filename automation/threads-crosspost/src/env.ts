@@ -31,6 +31,9 @@ const envSchema = z.object({
   CROSSPOST_MAX_REVISIONS: z.coerce.number().int().min(0).default(3),
   CROSSPOST_TOPIC_TAG: optionalString,
   CROSSPOST_ONLY_POST: optionalString,
+  CROSSPOST_MIN_LIKES: optionalString
+    .transform((value) => (value === undefined ? undefined : Number(value)))
+    .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
   CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
 });
@@ -53,6 +56,7 @@ export type CrosspostEnv = {
   maxRevisions: number;
   topicTag?: string | undefined;
   onlyPost?: string | undefined;
+  minLikes?: number | undefined;
   stateFile: string;
   styleGuideFile: string;
 };
@@ -85,6 +89,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     maxRevisions: parsed.CROSSPOST_MAX_REVISIONS,
     topicTag: parsed.CROSSPOST_TOPIC_TAG,
     onlyPost: parsed.CROSSPOST_ONLY_POST,
+    minLikes: parsed.CROSSPOST_MIN_LIKES,
     stateFile: path.resolve(parsed.CROSSPOST_STATE_FILE),
     styleGuideFile: path.resolve(parsed.CROSSPOST_STYLE_GUIDE)
   };
