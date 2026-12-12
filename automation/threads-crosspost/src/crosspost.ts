@@ -222,8 +222,8 @@ export type QueueSchedule = {
   timeZone: string;
 };
 
-/** Earliest post we look at when filling the queue (Threads launched in July 2023). */
-const QUEUE_SCAN_START = new Date("2023-07-01T00:00:00Z");
+/** Earliest post we look at when filling the queue: the API refuses `since` before 2023-07-05 07:00 UTC. */
+const QUEUE_SCAN_START = new Date("2023-07-06T00:00:00Z");
 const QUEUE_SCAN_MAX_PAGES = 100;
 /** Cron runs drift by a few minutes; this keeps a 3-hour interval from slipping to 3h10m. */
 const QUEUE_SLACK_MS = 15 * 60_000;
