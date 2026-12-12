@@ -41,6 +41,8 @@ export type CrosspostDeps = {
    * video (container status ERROR), so a media post that fails is retried once with copies.
    */
   rehostMedia?: ((url: string) => Promise<string>) | undefined;
+  /** An English version of an image with Korean text in it, or undefined to keep the original. */
+  translateImage?: ((url: string, englishPost: string) => Promise<string | undefined>) | undefined;
   /** Called after every state change so an interrupted run never posts twice. */
   persist?: (state: CrosspostState) => Promise<void>;
 };
@@ -53,6 +55,8 @@ export type ProcessedPost = {
   englishLength?: number | undefined;
   targetPermalink?: string | undefined;
   reason?: string | undefined;
+  /** Images whose Korean text was replaced with English. */
+  imagesTranslated?: number | undefined;
 };
 
 export type RunReport = {
@@ -387,17 +391,19 @@ async function processPost(
         ? post.link_attachment_url
         : undefined;
     const extras = { quotePostId, linkAttachment, topicTag: options.topicTag };
+    const translated = deps.translateImage ? await translateImages(plan, englishText, deps.translateImage) : undefined;
+    const finalPlan = translated?.plan ?? plan;
     let containerId: string;
     try {
-      containerId = await buildContainer(target, plan, englishText, extras);
+      containerId = await buildContainer(target, finalPlan, englishText, extras);
     } catch (error) {
-      if (plan.kind !== "text" && deps.rehostMedia) {
+      if (finalPlan.kind !== "text" && deps.rehostMedia) {
         // Threads could not fetch the original media; give it copies at URLs it accepts.
-        const copy = await rehostPlan(plan, deps.rehostMedia);
+        const copy = await rehostPlan(finalPlan, deps.rehostMedia);
         containerId = await buildContainer(target, copy, englishText, extras);
       } else if (quotePostId && error instanceof ThreadsApiError) {
         // A quote of a deleted or private post should not block the post itself.
-        containerId = await buildContainer(target, plan, englishText, { ...extras, quotePostId: undefined });
+        containerId = await buildContainer(target, finalPlan, englishText, { ...extras, quotePostId: undefined });
       } else {
         throw error;
       }
@@ -407,7 +413,7 @@ async function processPost(
     const targetPermalink = await publishContainer(target, containerId, async (targetId, permalink) =>
       record("posted", { containerId, englishLength, targetId, targetPermalink: permalink })
     );
-    return { ...base, outcome: "posted", englishText, englishLength, targetPermalink };
+    return { ...base, outcome: "posted", englishText, englishLength, targetPermalink, imagesTranslated: translated?.count };
   } catch (error) {
     return await recordFailure(error instanceof Error ? error.message : String(error), "");
   }
@@ -497,6 +503,26 @@ async function buildContainer(
   const containerId = await createContainerFor(target, plan, text, extras);
   await target.waitForContainer(containerId);
   return containerId;
+}
+
+async function translateImages(
+  plan: Exclude<MediaPlan, { kind: "unsupported" }>,
+  englishText: string,
+  translate: (url: string, englishPost: string) => Promise<string | undefined>
+): Promise<{ plan: Exclude<MediaPlan, { kind: "unsupported" }>; count: number } | undefined> {
+  if (plan.kind === "image") {
+    const url = await translate(plan.url, englishText);
+    return url ? { plan: { kind: "image", url }, count: 1 } : undefined;
+  }
+  if (plan.kind !== "carousel") return undefined;
+  let count = 0;
+  const items = [];
+  for (const item of plan.items) {
+    const url = item.type === "IMAGE" ? await translate(item.url, englishText) : undefined;
+    if (url) count++;
+    items.push(url ? { ...item, url } : item);
+  }
+  return count > 0 ? { plan: { kind: "carousel", items }, count } : undefined;
 }
 
 async function rehostPlan(

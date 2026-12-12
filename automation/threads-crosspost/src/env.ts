@@ -41,6 +41,8 @@ const envSchema = z.object({
   CROSSPOST_QUEUE_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
   CROSSPOST_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(20),
   CROSSPOST_QUEUE_TIME_ZONE: z.string().default("America/New_York"),
+  CHATGPT_POOL_URL: z.string().url().default("https://chatgpt-pool.minglelabs.app"),
+  CHATGPT_POOL_KEY: optionalString,
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
   CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
 });
@@ -66,6 +68,7 @@ export type CrosspostEnv = {
   minLikes?: number | undefined;
   fillQueue?: number | undefined;
   queue: { intervalHours: number; startHour: number; endHour: number; timeZone: string };
+  chatgptPool?: { baseUrl: string; key: string } | undefined;
   stateFile: string;
   styleGuideFile: string;
 };
@@ -100,6 +103,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     onlyPost: parsed.CROSSPOST_ONLY_POST,
     minLikes: parsed.CROSSPOST_MIN_LIKES,
     fillQueue: parsed.CROSSPOST_FILL_QUEUE,
+    chatgptPool: parsed.CHATGPT_POOL_KEY ? { baseUrl: parsed.CHATGPT_POOL_URL, key: parsed.CHATGPT_POOL_KEY } : undefined,
     queue: {
       intervalHours: parsed.CROSSPOST_QUEUE_INTERVAL_HOURS,
       startHour: parsed.CROSSPOST_QUEUE_START_HOUR,

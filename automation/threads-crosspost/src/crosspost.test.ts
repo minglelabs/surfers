@@ -309,3 +309,30 @@ test("pruning keeps posted records for good, so old posts are never cross-posted
   state.posts.recent = { status: "skipped", sourceTimestamp: old, attempts: 0, updatedAt: NOW.toISOString() };
   assert.deepEqual(Object.keys(pruneState(state, NOW).posts).sort(), ["posted", "recent"]);
 });
+
+test("images with Korean text in a carousel are swapped for their English versions, videos are left alone", async () => {
+  const state = startedLongAgo();
+  const { target, containers } = fakeTarget();
+  const post = koPost("c", 30, { media_type: "CAROUSEL_ALBUM", children: { data: [{ id: "i1" }, { id: "v1" }, { id: "i2" }] } });
+  const source = fakeSource([post], {
+    i1: { media_type: "IMAGE", media_url: "https://cdn/i1.jpg" },
+    v1: { media_type: "VIDEO", media_url: "https://cdn/v1.mp4" },
+    i2: { media_type: "IMAGE", media_url: "https://cdn/i2.jpg" }
+  });
+  const report = await runCrosspost(
+    state,
+    {
+      source,
+      target,
+      localize: localizer(english()).localize,
+      now: () => NOW,
+      translateImage: async (url) => (url.endsWith("i1.jpg") ? "https://github.com/i1-en.png" : undefined)
+    },
+    options
+  );
+  assert.equal(report.processed[0]!.imagesTranslated, 1);
+  assert.deepEqual(
+    containers.slice(0, 3).map((c) => c.image_url ?? c.video_url),
+    ["https://github.com/i1-en.png", "https://cdn/v1.mp4", "https://cdn/i2.jpg"]
+  );
+});
