@@ -1,0 +1,43 @@
+name: Threads crosspost ticker
+
+# GitHub's cron never fired for threads-crosspost.yml, so this keeps the
+# 10-minute rhythm itself: one long job starts a crosspost run every 10
+# minutes, and before the 6-hour job limit it starts the next ticker.
+# Runs started with GITHUB_TOKEN through workflow_dispatch do trigger.
+on:
+  workflow_dispatch:
+  schedule:
+    # Restarts the chain if it ever breaks, should GitHub's cron come back.
+    - cron: "37 */3 * * *"
+
+permissions:
+  actions: write
+
+concurrency:
+  group: threads-crosspost-ticker
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start a crosspost run every 10 minutes
+        run: |
+          end=$(( $(date +%s) + 340 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            gh workflow run threads-crosspost.yml --ref main || echo "::warning::dispatch failed, trying again next tick"
+            sleep 600
+          done
+      - name: Hand over to the next ticker
+        # Not after a cancel, so cancelling a ticker run stops the chain.
+        if: ${{ !cancelled() }}
+        run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run threads-crosspost-ticker.yml --ref main && exit 0
+            sleep 20
+          done
+          exit 1
