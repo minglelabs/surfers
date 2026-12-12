@@ -134,7 +134,8 @@ async function run(env: CrosspostEnv): Promise<number> {
     maxAttempts: env.maxAttempts,
     topicTag: env.topicTag,
     onlyPost: env.onlyPost,
-    minLikes: env.minLikes
+    minLikes: env.minLikes,
+    postHours: env.holdNewPosts ? env.queue : undefined
   };
   const report = await runCrosspost(state, deps, options);
   // Queued older posts go out only on regular live runs, so a preview never uses them up.
@@ -161,7 +162,7 @@ async function run(env: CrosspostEnv): Promise<number> {
 function formatReport(report: RunReport, dryRun: boolean): string {
   const lines = [`## Threads cross-post${dryRun ? " (dry run: nothing was posted)" : ""}`, ""];
   if (report.processed.length === 0) {
-    lines.push("No new Korean posts to cross-post.");
+    lines.push(report.held ? "No posts went out: outside the posting hours." : "No new Korean posts to cross-post.");
   }
   for (const item of report.processed) {
     lines.push(`### ${item.outcome}: ${item.sourcePermalink ?? item.sourceId}`);
@@ -174,6 +175,9 @@ function formatReport(report: RunReport, dryRun: boolean): string {
   }
   if (report.waiting > 0) {
     lines.push(`${report.waiting} newer post(s) are waiting for the minimum age before cross-posting.`);
+  }
+  if (report.held) {
+    lines.push(`${report.held} new post(s) are held until the posting hours open.`);
   }
   if (report.queued) {
     lines.push(`${report.queued} older post(s) are queued to go out on schedule.`);
