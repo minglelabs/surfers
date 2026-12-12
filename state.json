@@ -193,16 +193,16 @@
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "QZVsz2Vw0FHkdGh30n87SJuA7Dd8h6ggifG7CZMDLTGKOCgY9+pQ6ElKPXJI4aUplvRSph7lxPI5t03xbRikld55eqjvmGSP93GsiPC1VQGrDEoyrdHiamwu+9Cm4cUO2PvpoERcUVgLdNQKyH5XSfZ0KOLnVOjO3H0396fY4c//bDTwqVWka3vGnw/jqTjlXF+Wb637Y5cIsDw3M8fdsXVUpXuMuqJ9Jb6ZkWlr+RyhWVW9mO+CF7lSo+yteSdC4DsziFXSoRk004rzOKBRwP/a+i19XH7s2XQWgXXwog1UWshajgw=",
+      "cipher": "i98hmAEfYrh9bZA4oJRpd3MfGP8SFKfuOfsbH9MR0Pa/C5CH50MQld4HWlqbe+zTgwtb1GncdQHfWfA/iTCp6pHXhFE+xzzpWIUD+3WaCmkAUWLDXQ/FtkfFfd2aD/9fcdqF17lJvRPRnCYHD2i5fDMu29Gc4Iwko331OGGXyfUhGhE/yoX94EjA63ySgtkuc2R4Ryk87CSaJCwTadpEAUNtxU9pbz4wr5q9lHnM+vJeQg+VezONpwnz0pf3CBnjGCeIF+WS3U1EXi6vewxoIT38Pf6C078UDqStoTcjyL5se0R4m30=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "Mn4BygyO7NXKdbf7qi8Kel0pVcy3JPfIIC3jQ8muLklVuPDuKzRwdWniTSag1zW7i49FNlyG4/YMI9182SML5uDu9Gr4mQhazh1+kTMNqxxBvgTwOElRgFWEyAI54uz+emtEc3juSS9ykwlc8ybnHgobHKE30zA6RgBZNiPbTYy/UjKzY9U56zI0vYlKjhU1d1IJ/vHeNpaJxgnJ6EmnEGK7Kq5adRq+VU+0G2LiAmVNvWjvWD4f4yUCYcANEDJrfsTbR7blkXIoIZofMw4Zfu9J1CGix7HXq9I63xxx4kwgsU7neg==",
+      "cipher": "OIz7YqtH7wvleTxaZ8Pse9EQnIdBUYXHf2XTbcvSJJTe7wZ3NC4CHRiPDzBXl/QMHwgR0xtAJMSauBoPlx2ONJlJbzHRQ/hkCMEd6pJYSd+YOiSpYqbJbw5QDxJVqqR2pBuUM9god8/oDMH8glurFWQ7PaFQd2ZB0qBWCtJ9oBjtDBxMs1295WLFL6n260eDyFK1b2B/6RCazDGLVBYbKWjp2ClYtCt918MYBFoI0+AgopItyamdhHz7sV/RvHfv045dzbw/fZFEpNhsnCfC1hyCrTUci1tRj4d4+ZdXBj9lyUfgQQ==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-12T06:08:36.164Z",
+  "lastRunAt": "2026-12-12T06:18:38.615Z",
   "queue": [
     {
       "id": "18102382169423595",
