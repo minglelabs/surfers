@@ -88,6 +88,8 @@ jobs:
           CROSSPOST_FILL_QUEUE: ${{ inputs.queue_min_likes }}
           # Media that Threads cannot fetch from its CDN is copied to a release asset (media-host.ts).
           GH_TOKEN: ${{ github.token }}
+          # Korean text in images is redrawn in English by the ChatGPT pool on the home Windows PC (image-text.ts).
+          CHATGPT_POOL_KEY: ${{ secrets.CHATGPT_POOL_KEY }}
         run: pnpm crosspost
 
       - name: Save state
