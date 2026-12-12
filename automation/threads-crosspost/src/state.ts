@@ -17,6 +17,14 @@ export type PostRecord = {
   updatedAt: string;
 };
 
+/** An older Korean post waiting to be cross-posted a few at a time (see releaseFromQueue). */
+export type QueuedPost = {
+  id: string;
+  likes: number;
+  timestamp: string;
+  permalink?: string | undefined;
+};
+
 export type CrosspostState = {
   version: 1;
   /** Korean posts published before this moment are never cross-posted. */
@@ -25,9 +33,16 @@ export type CrosspostState = {
   posts: Record<string, PostRecord>;
   /** Refreshed Threads tokens, encrypted (see tokens.ts). */
   tokens?: Partial<Record<"ko" | "en", StoredToken>> | undefined;
+  /** Older posts to cross-post on a schedule, most liked first. */
+  queue?: QueuedPost[] | undefined;
+  /** When the last post from the queue went out. */
+  lastQueuedPostAt?: string | undefined;
 };
 
-/** Records are kept this long so quote posts can still find their English counterpart. */
+/**
+ * Records are kept this long after they were last updated. Posted records are kept for good:
+ * they are what stops an older post from being cross-posted twice.
+ */
 const RETENTION_DAYS = 60;
 
 export async function loadState(file: string): Promise<CrosspostState | undefined> {
@@ -64,7 +79,9 @@ export function newState(startedAt: Date): CrosspostState {
 export function pruneState(state: CrosspostState, now: Date): CrosspostState {
   const cutoff = now.getTime() - RETENTION_DAYS * 24 * 60 * 60 * 1000;
   const posts = Object.fromEntries(
-    Object.entries(state.posts).filter(([, record]) => new Date(record.sourceTimestamp).getTime() >= cutoff)
+    Object.entries(state.posts).filter(
+      ([, record]) => record.status === "posted" || new Date(record.updatedAt).getTime() >= cutoff
+    )
   );
   return { ...state, posts };
 }

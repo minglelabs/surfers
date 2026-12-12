@@ -34,6 +34,13 @@ const envSchema = z.object({
   CROSSPOST_MIN_LIKES: optionalString
     .transform((value) => (value === undefined ? undefined : Number(value)))
     .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
+  CROSSPOST_FILL_QUEUE: optionalString
+    .transform((value) => (value === undefined ? undefined : Number(value)))
+    .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
+  CROSSPOST_QUEUE_INTERVAL_HOURS: z.coerce.number().positive().default(3),
+  CROSSPOST_QUEUE_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
+  CROSSPOST_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(20),
+  CROSSPOST_QUEUE_TIME_ZONE: z.string().default("America/New_York"),
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
   CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
 });
@@ -57,6 +64,8 @@ export type CrosspostEnv = {
   topicTag?: string | undefined;
   onlyPost?: string | undefined;
   minLikes?: number | undefined;
+  fillQueue?: number | undefined;
+  queue: { intervalHours: number; startHour: number; endHour: number; timeZone: string };
   stateFile: string;
   styleGuideFile: string;
 };
@@ -90,6 +99,13 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     topicTag: parsed.CROSSPOST_TOPIC_TAG,
     onlyPost: parsed.CROSSPOST_ONLY_POST,
     minLikes: parsed.CROSSPOST_MIN_LIKES,
+    fillQueue: parsed.CROSSPOST_FILL_QUEUE,
+    queue: {
+      intervalHours: parsed.CROSSPOST_QUEUE_INTERVAL_HOURS,
+      startHour: parsed.CROSSPOST_QUEUE_START_HOUR,
+      endHour: parsed.CROSSPOST_QUEUE_END_HOUR,
+      timeZone: parsed.CROSSPOST_QUEUE_TIME_ZONE
+    },
     stateFile: path.resolve(parsed.CROSSPOST_STATE_FILE),
     styleGuideFile: path.resolve(parsed.CROSSPOST_STYLE_GUIDE)
   };
