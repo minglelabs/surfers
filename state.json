@@ -14,13 +14,11 @@
       "updatedAt": "2026-12-11T17:28:13.727Z"
     },
     "18130210906681316": {
-      "status": "publishing",
+      "status": "failed",
       "sourceTimestamp": "2026-12-11T09:45:39.000Z",
       "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgzZ5p2DVKr",
       "attempts": 1,
       "reason": "Container 17919074313558478 is ERROR: UNKNOWN",
-      "containerId": "17919074313558478",
-      "englishLength": 406,
       "updatedAt": "2026-12-11T17:32:50.451Z"
     },
     "18103328384445479": {
