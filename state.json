@@ -14,12 +14,15 @@
       "updatedAt": "2026-12-11T17:28:13.727Z"
     },
     "18130210906681316": {
-      "status": "failed",
+      "status": "posted",
       "sourceTimestamp": "2026-12-11T09:45:39.000Z",
       "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgzZ5p2DVKr",
       "attempts": 1,
-      "reason": "Container 17919074313558478 is ERROR: UNKNOWN",
-      "updatedAt": "2026-12-11T17:32:50.451Z"
+      "containerId": "17919134679558478",
+      "englishLength": 406,
+      "targetId": "18018370298992977",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg1PfjoJ2Gk",
+      "updatedAt": "2026-12-12T02:34:11.358Z"
     },
     "18103328384445479": {
       "status": "posted",
@@ -80,14 +83,14 @@
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "28l4bDwGlEz9DsPfV2RVHj9JDsi1tpes80irVAeZPum3zGnXx+j8cbLnmLtt5kvk8U5t13yo5NH2TaM1eqjO0hdx4rxw+mUg7F5KvRvDSLtg4RI6tFeRzlXEZqMmvBbloS8PsqTmk5hJ9CDvVJmIVW99e/Cf0by0uiY3KddgScS1nXsjcZl5/N1sr2l3qm8vjBFZBmSuOAKWkcgBEME7bxd7ghwPfYCoillXq2aEPwc9bC/Zylrn8CJuqXPfXzkYG+UvGSPweTmJtFWYRg+sA13vWP1Zv7hXXiP/shKPtebpOBdBBnA=",
+      "cipher": "XTpf1jfVOVHWxSDPrSJCmvfQ4FnZbJxe5590lRm+N8CZZtA/RvZ8noMHeGPEyl+UwqXjG7sT3YAhBIN40dSXdXozH5WI8zZ8hSeT/uWKwPOY/ZIQ2uwMxV2vo1iZa7XOWi3iaazgpDKd0jtVjecgVgEqGCcx0yMydnBCrKkVZGxBiSUfmr+JohlVs5n5pPo7+FqpirBPzRpsTXqjtcnz7GCGLcx7q5/Yrz84oDV8r0HvvK46llGkoIrRl7wU3PeRFXoSo0E1O9Fzvk2zhPmfIOoBJyD5eHwFqtKDQC8ajuHwRT2DjWo=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "qx0Y59gM+NGViq7NGOyqcg56pFRuirspgD6iIJ+zWzLAXmFE91EV6XnJZHy0CiQdo/dlqJJXR7/d5jnJM656SbsITw60DplkL4o1zBWlc/SN2rNI94ITGfJgnOozkuoz0qTiPTwzkj1MHWBLEjvE9Qsd0aKAW2nkNHNq7qdJRhiKZGnJnbOzrxVvF1CUcn0hfoXTDdPIGYFmzRTKYkMq7pdTWBFl1IToWGXBtDZ0jUdrQZnxp72RYL9J0/zTOn2Kcnby7M3FUSov5lnbcY0eVKgf461N4cd9urTJykEOWrS4BKPR3A==",
+      "cipher": "fs6zOfFfuIUD1p+9zbhwxhpXagTDMI2yjrFcnOCxgnlOFJkJAwKd44D0tih69NUTruCkK0QwGc9+YvPr2x47VxPrQASVlsnhWTtngChrR9ds8aSp0ZEaH7yL+B1s08POi0qXlpDuiGrT5jDk9retcp2vU5VjWxTAQhFRqJ1kvyatK62umRqXB5BY+w6qm+VZ3KmXiUmCOvAxDTBcOG8YCgPhkZ8e6nmFiUSMS8Tp/NqDFg9Mm2JBn0CKl96UhQfv11o5x0Y6ivraneBrhomMtNazW3tL5owAv+8q60QzwzwSKFRnqg==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-12T02:29:52.757Z"
+  "lastRunAt": "2026-12-12T02:34:11.358Z"
 }
