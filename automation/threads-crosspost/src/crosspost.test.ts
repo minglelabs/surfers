@@ -96,6 +96,34 @@ test("selectCandidates keeps new, old-enough, unhandled posts, oldest first", ()
   assert.equal(waiting, 1);
 });
 
+test("new posts outside the posting hours are held, and go out once the hours open", async () => {
+  const hours = { startHour: 9, endHour: 20, timeZone: "America/New_York" };
+  // NOW is 07:00 in New York: a post from 18:00 Korean time waits.
+  const state = startedLongAgo();
+  const posts = [koPost("evening-kst", 60), koPost("young", 5)];
+  const held = selectCandidates(posts, state, { ...options, postHours: hours }, NOW);
+  assert.deepEqual(held.candidates, []);
+  assert.equal(held.held, 1);
+  assert.equal(held.waiting, 1);
+
+  const { target, published } = fakeTarget();
+  const early = await runCrosspost(state, { source: fakeSource(posts), target, localize: localizer(english()).localize, now: () => NOW }, { ...options, postHours: hours });
+  assert.equal(early.processed.length, 0);
+  assert.equal(early.held, 1);
+  assert.equal(published.length, 0);
+
+  const nineAm = new Date("2026-12-12T14:05:00Z");
+  const later = await runCrosspost(state, { source: fakeSource(posts), target, localize: localizer(english()).localize, now: () => nineAm }, { ...options, postHours: hours });
+  assert.deepEqual(later.processed.map((item) => item.sourceId), ["evening-kst", "young"]);
+  assert.equal(published.length, 2);
+});
+
+test("without posting hours, new posts go out at any time", () => {
+  const { candidates, held } = selectCandidates([koPost("a", 60)], startedLongAgo(), options, NOW);
+  assert.deepEqual(candidates.map((post) => post.id), ["a"]);
+  assert.equal(held, undefined);
+});
+
 test("selectRequestedPost finds an older post by link, and not one already posted", () => {
   const state = newState(NOW);
   state.posts.done = { status: "posted", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };

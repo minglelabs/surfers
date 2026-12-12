@@ -28,7 +28,19 @@ export type CrosspostOptions = {
   onlyPost?: string | undefined;
   /** Cross-post every post from the last maxAgeHours with at least this many likes, even ones before setup. */
   minLikes?: number | undefined;
+  /** New posts go out only inside these local hours; ones published outside wait for the next opening. */
+  postHours?: PostHours | undefined;
 };
+
+/** Local hours [startHour, endHour) in timeZone. */
+export type PostHours = { startHour: number; endHour: number; timeZone: string };
+
+export function insideHours(hours: PostHours, now: Date): boolean {
+  const hour = Number(
+    new Intl.DateTimeFormat("en-US", { timeZone: hours.timeZone, hour: "numeric", hourCycle: "h23" }).format(now)
+  );
+  return hour >= hours.startHour && hour < hours.endHour;
+}
 
 export type CrosspostDeps = {
   source: SourceApi;
@@ -67,6 +79,8 @@ export type RunReport = {
   newFailures: number;
   /** Posts younger than the minimum age; they are picked up by a later run. */
   waiting: number;
+  /** New posts held until the posting hours open (US daytime by default). */
+  held?: number | undefined;
   /** Older posts still in the queue. */
   queued?: number | undefined;
 };
@@ -99,7 +113,7 @@ export async function runCrosspost(
       : startedAt;
 
   const posts = await deps.source.listOwnPosts({ since });
-  const { candidates, waiting } = options.onlyPost
+  const { candidates, waiting, held }: { candidates: ThreadsPost[]; waiting: number; held?: number } = options.onlyPost
     ? selectRequestedPosts(posts, state, options.onlyPost)
     : options.minLikes !== undefined
       ? await selectLikedPosts(posts, state, options.minLikes, deps.source)
@@ -117,7 +131,7 @@ export async function runCrosspost(
 
   state.lastRunAt = now.toISOString();
   await deps.persist?.(state);
-  return { processed, newFailures, waiting };
+  return { processed, newFailures, waiting, held };
 }
 
 const ONLY_POST_LOOKBACK_DAYS = 7;
@@ -192,9 +206,9 @@ export function selectRequestedPost(
 export function selectCandidates(
   posts: ThreadsPost[],
   state: CrosspostState,
-  options: Pick<CrosspostOptions, "minAgeMinutes" | "maxAgeHours" | "maxPerRun">,
+  options: Pick<CrosspostOptions, "minAgeMinutes" | "maxAgeHours" | "maxPerRun" | "postHours">,
   now: Date
-): { candidates: ThreadsPost[]; waiting: number } {
+): { candidates: ThreadsPost[]; waiting: number; held?: number } {
   const startedAt = new Date(state.startedAt).getTime();
   let waiting = 0;
   const eligible: Array<{ post: ThreadsPost; time: number }> = [];
@@ -215,6 +229,9 @@ export function selectCandidates(
     eligible.push({ post, time });
   }
 
+  if (options.postHours && eligible.length && !insideHours(options.postHours, now)) {
+    return { candidates: [], waiting, held: eligible.length };
+  }
   eligible.sort((a, b) => a.time - b.time);
   return { candidates: eligible.slice(0, options.maxPerRun).map((entry) => entry.post), waiting };
 }
@@ -280,10 +297,7 @@ export function interleaveQueue(queue: QueuedPost[]): QueuedPost[] {
 
 export function queueSlotOpen(state: CrosspostState, schedule: QueueSchedule, now: Date): boolean {
   if (!state.queue?.length) return false;
-  const hour = Number(
-    new Intl.DateTimeFormat("en-US", { timeZone: schedule.timeZone, hour: "numeric", hourCycle: "h23" }).format(now)
-  );
-  if (hour < schedule.startHour || hour >= schedule.endHour) return false;
+  if (!insideHours(schedule, now)) return false;
   if (!state.lastQueuedPostAt) return true;
   const elapsed = now.getTime() - new Date(state.lastQueuedPostAt).getTime();
   return elapsed >= schedule.intervalHours * 3600_000 - QUEUE_SLACK_MS;
