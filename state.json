@@ -309,35 +309,41 @@
       "targetId": "18122082715807606",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg2xcmzG3mH",
       "updatedAt": "2026-12-12T16:50:20.363Z"
+    },
+    "18339590920160540": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-20T14:26:15.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNlIL7oTSuw",
+      "attempts": 0,
+      "reason": "Time-sensitive product update news (new Grok companion outfits from Aug 2025) that is no longer current.",
+      "updatedAt": "2026-12-12T17:00:24.826Z"
+    },
+    "17918096223589230": {
+      "status": "posted",
+      "sourceTimestamp": "2026-11-30T08:21:06.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgW8rZqjWeF",
+      "attempts": 0,
+      "containerId": "17919300243558478",
+      "englishLength": 151,
+      "targetId": "18119990969119880",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg2yoQahQf9",
+      "updatedAt": "2026-12-12T17:00:24.826Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "3+MzZT50dF2A1bM0uMgEEiUYn1iBMCixSgPfS50Uhcyy7EculAvIay+RDjf61eekZO+zO9aj0SpE7WMmYQQ55UVa/hJ09VzcfNH29mjudox/Js1D2K1g8xyFaxjJqpH0r1LqlhPjQ+PdX8O/OVwwqAqXUZsUg2vjsdUD3JuQ37vIiZ6vig7SGVWgr3Jgeg38aGDw5k8n+xmZHMs5l8iI/CWoeqKvgzKyHVBZmLp5pwoRWeWbVYBE47xWVkxmGsFFCBOV410yikUeEdkPjtB+aBJawFm/mt8Dtz4RfPoEGmgQmK6+dPU=",
+      "cipher": "ZgsJywLZGwFZNgNU5D7WY8E923iFQoyd3ojAez9NvvOAnfT1bDyNUIPM7/kGJielT9FiVTifNpnki32FUrJI7u/D1q/quih3VsmPbTx72Ln1LgwJ7f+i3LDMl8TEgzj1QHcRdmDXfUZFsiucxzRGhsYPFVB6OZX1RbQpQJmGC4RA+XEUZJXovBBgzSpAU5h2NiG4ILrKX3xN5JUv6abE05z7zNy59NDD/TypBKZT0knJ0gY/wQq+6B3CTxlrj/WiYOBidA3qCdeGjBVwQxEHWhGWDQ9XbQGAwTz+SmQ2JY5S6XxjzLs=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "rbi6CNfS25orF4K6QTtTt56+g/pspt2xX/DS8NLSnP2C3KGVuCfLQSAfjx1lc3S+t6x+LSgQaApEt5mB+D7xNaaKvzeUCZoSnlABK4RT2zOjQDn33RSJ5b7CtDQUs4MaqPSDsZRStnZJ6wIhjU4N2kXQ1Jp8Eu2zETg3w/kiZXDqNhpUN1NHgRZy0rLHfPh+n9wysAfdxyJoo+7qsTfygk+MV1BdMLvHysHU+bLRmTcSjDXeGClAaX0EgzTc81PmMMWXTJA599oi9D933JelKdiONZJdi/UR/c/64T+PvYr0F3d1jg==",
+      "cipher": "W1r4+X868nV0wJ/UD+Xzpp0JtUKgJov6vO1P9mfRU9Yk3HosaivPk8xcOxm02tTjarLZqok5WfHLi1724rE/tPQSheddzmJbooTGGallzdpz3ryz7rTjFRFzFa/HbPWIDdiMayZzFVn18XjKIvopmLL6UYLc1s8UN9NLCSgkWwG/m+w5yT+ZKXOa1P7omeOgupA0uQNVj0P3UImWL2ilvYsAFpCkmXh1zT+4/alqeOQ1QzIaTkH7Dr7+Hrq+W7jgGEgfrfBx0FxBwzJrOCMm+A4YmaMOv0OqnmuPxhLRlHvt7007jw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-12T16:50:20.363Z",
+  "lastRunAt": "2026-12-12T17:00:24.826Z",
   "queue": [
-    {
-      "id": "18339590920160540",
-      "account": "en",
-      "likes": 931,
-      "timestamp": "2025-08-20T14:26:15+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNlIL7oTSuw"
-    },
-    {
-      "id": "17918096223589230",
-      "likes": 1351,
-      "timestamp": "2026-11-30T08:21:06+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgW8rZqjWeF"
-    },
     {
       "id": "18100066294610237",
       "account": "en",
@@ -1514,5 +1520,5 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-12T14:09:54.995Z"
+  "lastQueuedPostAt": "2026-12-12T17:00:24.826Z"
 }
