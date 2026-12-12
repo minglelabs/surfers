@@ -5,6 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { runCrosspost, type RunReport } from "./crosspost.js";
 import { loadEnv, requireValue, type CrosspostEnv } from "./env.js";
 import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } from "./localize.js";
+import { githubReleaseHost } from "./media-host.js";
 import { loadState, newState, pruneState, saveState } from "./state.js";
 import { threadsLength } from "./text.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
@@ -82,11 +83,13 @@ async function run(env: CrosspostEnv): Promise<number> {
   const target = env.dryRun ? undefined : new ThreadsClient(requireValue(enToken, "THREADS_EN_TOKEN"), env.threadsApiBase);
   await saveState(env.stateFile, state);
 
+  const mediaHost = githubReleaseHost(process.env.GITHUB_REPOSITORY);
   const report = await runCrosspost(
     state,
     {
       source,
       target,
+      rehostMedia: mediaHost?.rehost,
       localize: makeLocalizer(env, styleGuide),
       now: () => now,
       persist: (next) => saveState(env.stateFile, next)
@@ -98,10 +101,12 @@ async function run(env: CrosspostEnv): Promise<number> {
       maxPerRun: env.maxPerRun,
       maxAttempts: env.maxAttempts,
       topicTag: env.topicTag,
-      onlyPost: env.onlyPost
+      onlyPost: env.onlyPost,
+      minLikes: env.minLikes
     }
   );
   await saveState(env.stateFile, state);
+  await mediaHost?.cleanup();
 
   const summary = formatReport(report, env.dryRun);
   console.log(summary);

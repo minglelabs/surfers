@@ -198,3 +198,46 @@ test("a quote of an own cross-posted post quotes its English version; links beco
     { media_type: "TEXT", text: "English version.", quote_post_id: "en-older", link_attachment: "https://example.com/a" }
   ]);
 });
+
+test("a video Threads cannot fetch is retried once with a re-hosted copy", async () => {
+  const state = startedLongAgo();
+  const { target, containers, published } = fakeTarget();
+  target.waitForContainer = async (id) => {
+    if (id === "container-1") throw new Error("Container container-1 is ERROR: UNKNOWN");
+  };
+  const rehosted: string[] = [];
+  const report = await runCrosspost(
+    state,
+    {
+      source: fakeSource([koPost("v", 30, { media_type: "VIDEO", media_url: "https://cdn.example/v.mp4" })]),
+      target,
+      localize: localizer(english()).localize,
+      now: () => NOW,
+      rehostMedia: async (url) => {
+        rehosted.push(url);
+        return "https://github.com/copy.mp4";
+      }
+    },
+    options
+  );
+  assert.equal(report.processed[0]!.outcome, "posted");
+  assert.deepEqual(rehosted, ["https://cdn.example/v.mp4"]);
+  assert.equal(containers[1]!.video_url, "https://github.com/copy.mp4");
+  assert.deepEqual(published, ["container-2"]);
+});
+
+test("min likes picks liked posts from before setup, skips cross-posted ones, and never skips by rule", async () => {
+  const state = newState(NOW);
+  state.posts.done = { status: "posted", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
+  const likes: Record<string, number> = { popular: 50, quiet: 3, done: 99 };
+  const source = {
+    ...fakeSource([koPost("popular", 300), koPost("quiet", 200), koPost("done", 100)]),
+    likeCount: async (id: string) => likes[id] ?? 0
+  };
+  const { target, published } = fakeTarget();
+  const { localize, calls } = localizer(english());
+  const report = await runCrosspost(state, { source, target, localize, now: () => NOW }, { ...options, minLikes: 10 });
+  assert.deepEqual(report.processed.map((p) => p.sourceId), ["popular"]);
+  assert.equal(calls[0]!.requested, true);
+  assert.equal(published.length, 1);
+});

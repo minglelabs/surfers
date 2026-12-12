@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       post:
-        description: "Cross-post just this Korean post (link or id), even an older one"
+        description: "Cross-post just these Korean posts (links, ids or a few words; comma-separated), even older ones"
+        required: false
+        default: ""
+      min_likes:
+        description: "Cross-post every post from the last 24 hours with at least this many likes (skips ones already cross-posted)"
         required: false
         default: ""
       dry_run:
@@ -71,6 +75,9 @@ jobs:
           CROSSPOST_DRY_RUN: ${{ (inputs.dry_run && inputs.dry_run != 'default') && inputs.dry_run || vars.THREADS_CROSSPOST_DRY_RUN || 'true' }}
           CROSSPOST_TOPIC_TAG: ${{ vars.THREADS_CROSSPOST_TOPIC_TAG }}
           CROSSPOST_ONLY_POST: ${{ inputs.post }}
+          CROSSPOST_MIN_LIKES: ${{ inputs.min_likes }}
+          # Media that Threads cannot fetch from its CDN is copied to a release asset (media-host.ts).
+          GH_TOKEN: ${{ github.token }}
         run: pnpm crosspost
 
       - name: Save state
