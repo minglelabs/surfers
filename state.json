@@ -424,28 +424,66 @@
       "targetId": "18000532581100379",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg59tuuJ-GI",
       "updatedAt": "2026-12-13T22:35:04.200Z"
+    },
+    "17948845593383305": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-14T03:00:12.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg6cCCkEtzJ",
+      "attempts": 0,
+      "containerId": "17919885375558478",
+      "englishLength": 431,
+      "targetId": "18003780465047670",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg7odjnB2-B",
+      "updatedAt": "2026-12-14T14:07:43.119Z"
+    },
+    "18108820847017018": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-14T07:43:27.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg68cjsBOgU",
+      "attempts": 0,
+      "containerId": "17919885537558478",
+      "englishLength": 171,
+      "targetId": "17910566166604565",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg7oirmIInj",
+      "updatedAt": "2026-12-14T14:07:43.119Z"
+    },
+    "18001306446060363": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-14T09:00:00.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg7FNO8kQlJ",
+      "attempts": 0,
+      "containerId": "17919885546558478",
+      "englishLength": 461,
+      "targetId": "17960183058032003",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg7olkZToIs",
+      "updatedAt": "2026-12-14T14:07:43.119Z"
+    },
+    "18027521252876893": {
+      "status": "posted",
+      "sourceTimestamp": "2026-11-10T06:34:47.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DfjRhZ3DTht",
+      "attempts": 0,
+      "containerId": "17919885603558478",
+      "englishLength": 443,
+      "targetId": "18169313980494772",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg7otKsqUPF",
+      "updatedAt": "2026-12-14T14:07:43.119Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "g+88HiMs3OJrtn0J1MVXtEcg0F0RJw9ekmgqDH/3+Auuz9nqh4VETcnEZw/9DbFWxcw5z19Kcq+I+fy4bQF0zdGrHdvzgZ5FyoSWlcKUzj1QZE25SQsf3aycqxG5PYD55LBUMVT7zjtf/IWQI6YX8hnr7EpSANqv0nzKW81ToBJV5QNZDiQencbhLm0cK/KOqdileUoV62xdf5Ylv/CGOCEOcstb5nlab7mrEE1FjMaDYFhIHRJFk7SUeY3rKl9WKLjzu3NEGbV0My/UoF0Dj/aqRz6aoMWVUydjs53x9uep5TNubFs=",
+      "cipher": "n9PFmwty0rTWGrDfZUwYpIV58TAa2O/NKEmUKoEHX39M5/LZgmsA9iF0yCyn7uAAox4ywx938744+N1OEPErvqCejCqrqDpFH/pcpw1DS1os7hzRA428dMq+484LtXQRbNBxRRb712fnlb6YPkSG9FJqrGFPF5jeDIot4hcfF9Q/bZ62sZIXpSNPFGVrIlombJfwiSm+4MeR0Nt+Md3Q6r2q9MMQrTzc8NQcMP+66nmIlcVlfgnKQeakmyGUtzKQdZpvo4zRp9z7z7KeZwhCBc0LzbiVAbxnuPusbCv/Kp06+TlNM+s=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "WoZ6oegv5O2Gtg7qF6USQx2knyTvhWxb7P27dfS05/tYS9O0fnPJfQtxgDokXLftSW+8CCNvqiqAQBWTNLIw01raS7ff3q5HiUtPF0l0R4pXeNA7sDR+/V0JYZK+2nkUmIfXIuZl9sPhBF2R4Ax3tWbTcD64AyrfhU30OYcPU2KmEGduhPPfEyOFoqkNk41fMhSPmaealmunBsXlKq/IayToyynWW1LATENTTxh6ZkE7b+TpQYizwRoUUhi2ktEYiMAwOp/WuekebcXeaRcbHoVI0gUQ0yOEsdoyaw4avbGxOGQvUw==",
+      "cipher": "yOGQ+LN23es4xb3VIsz92edPwiZ3tdlpXsOAlR6hivAgsFSYAHGWdHAIpsNU5dqpb1eeINowDTPx9Ldp72so4qdveRO2P5zvm7IrwF3RsyQ4zFqlPdZ4pRX9zVCabq5Mrh5dxrKd0W5NRI7lU9L4ncEIZ6WMAGmWDmzDCyUpCAZHdVJwoFSHGUh4OZrhTHwG9uA50voRebECo4yCnMzO0GSKT1/pfgxu8/aZ0j0QgemRd3Ir1GJP9fOo/PPo9ox1qlOTht5um+Z+Q/0DDpOFs7JN73IzB9czxtHVHZdw8SMoC2wSOQ==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-14T13:57:42.544Z",
+  "lastRunAt": "2026-12-14T14:07:43.119Z",
   "queue": [
-    {
-      "id": "18027521252876893",
-      "likes": 655,
-      "timestamp": "2026-11-10T06:34:47+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DfjRhZ3DTht"
-    },
     {
       "id": "18111846455113559",
       "account": "en",
@@ -1570,5 +1608,5 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-13T22:35:04.200Z"
+  "lastQueuedPostAt": "2026-12-14T14:07:43.119Z"
 }
