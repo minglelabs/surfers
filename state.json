@@ -534,42 +534,46 @@
       "targetId": "18347607082260247",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg761sSTauw",
       "updatedAt": "2026-12-14T16:48:18.853Z"
+    },
+    "18111846455113559": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-30T02:23:45.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/Dd5QPYLk8NT",
+      "attempts": 0,
+      "reason": "Time-sensitive rumor about a Gemini 4 Pro launch on October 1; posting it late makes it stale.",
+      "updatedAt": "2026-12-14T16:58:20.617Z"
+    },
+    "17957783892038863": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-23T02:22:01.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgES96xksRT",
+      "attempts": 0,
+      "reason": "A time-sensitive rumor about OpenAI's mood in one specific week, tied to that week's launches and reviews, so it is no longer current.",
+      "updatedAt": "2026-12-14T16:58:20.617Z"
+    },
+    "17917179489154017": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-19T04:14:06.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNhdUPiNR5N",
+      "attempts": 0,
+      "reason": "Time-sensitive news hook (BrowserBase 'just raised' $40M, a 'battle to watch') that is no longer current.",
+      "updatedAt": "2026-12-14T16:58:20.617Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "3CmbONyldA93hf5n9KPTeuApMrN1vqZUh2I+w2Jb7nXVqGTppPMP88Fr8NJk4HyQnARipXu23y8jRUwgIWBWiHRqyDDg6mB6Amm8/EKKGn90JsIbU1w5ZhKkokzmUELHZL35cYQvzi20wc5cqpqrqnEngNE998g8VbRgIcPaYHb0ZDDHDB30CDdBXLIM34xPR22n/Q8xPyu44CGFwpHgck+5yqxx2c5Jq5K0hygKfCiBkVwOxxotqZALJKKgqEgEmJE2hlxq21hbdYRoFV6/TRRQTJiQwo0ThKg2Jk3hbraA96Rjw60=",
+      "cipher": "kx95o3QRZ6s9E/lVxM2dKgNrio+AuC7YSQ9SjoSDDAkBDH8d1lvwkjZki0YQsIc6RzkN99Ar4N0emqUbkegKe4tMGwp3pynAZjzx2owdhOCjpkwSytI67J5dYqHJuENm4SDEyFxRGM8WRqiGVEDvW9vg/4Cps3gNb1JUqQVnilxYiR8Y3UE+w6F14piZBGBKtg6Q9kPrSkjE2dj3Pef/OA8Ks91MCtZipMXyImEBKMdRo77qhy7ck+qMDSMVNQNTEsJmgQ1pw5LiWxRdCQq+WMb8u6hvb5bMOpufGPb3VMK8ZiOjph0=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "Yjqu3G2U4rFddwbzVcdyADfK1BT2heCWgBng+cYgjWTfBVYEoTDddbncxPcXIjivcvyO3jpessewYbAcqjIQQBPrYv1LVRbrzpuyg+6AVeMd98stT5jpSwC65qGcVU8QAQ/zImQD8l/sKARgLE3+ldBjiASHkafDMKBIegJl3rJjjiIJEJcm6x7cJCF7Hiw7nXfR9QKZr+udNcTMseeyJhOEFZiSkzlnialrYppVO70yHIQ7Kr5v+nOp1mzUJqQ+MoxVag3fKMH3vnmPHm0qU233MMZgIfy9ZeF76qlOs4kU3szl3g==",
+      "cipher": "Vb3BlwStJvF8cFTTOqHDF2J7N9ZlBCKDMVU2oLGg/8EokY11XE9z3srUDLJBqHNzChzhisywrOgD4kc/WuY/aFxi+ayeqC/4mHOO8IwzeXSdD7sWt5AESd+QosqoSYzaFcnlgzr2XnePj94fzVJd64qy4fRHwiCOAduwYgucSdckSgOS1019RJ3PZqA79KhLH+LIPLCy6KcueYD2e94+ZRzfteYsaog7vjgvrXzxA+WukjBZLO/SrISULW2O19j5egbYDdcZRwjgeG22Pj84CAll0BHXF/cJF0shFRxY3/TtJgLJHw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-14T16:48:18.853Z",
+  "lastRunAt": "2026-12-14T16:58:20.617Z",
   "queue": [
-    {
-      "id": "18111846455113559",
-      "account": "en",
-      "likes": 153,
-      "timestamp": "2026-09-30T02:23:45+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/Dd5QPYLk8NT"
-    },
-    {
-      "id": "17957783892038863",
-      "likes": 518,
-      "timestamp": "2026-11-23T02:22:01+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgES96xksRT"
-    },
-    {
-      "id": "17917179489154017",
-      "account": "en",
-      "likes": 78,
-      "timestamp": "2025-08-19T04:14:06+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNhdUPiNR5N"
-    },
     {
       "id": "18151214521533479",
       "likes": 477,
