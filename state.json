@@ -558,28 +558,44 @@
       "attempts": 0,
       "reason": "Time-sensitive news hook (BrowserBase 'just raised' $40M, a 'battle to watch') that is no longer current.",
       "updatedAt": "2026-12-14T16:58:20.617Z"
+    },
+    "17879931381587089": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-14T17:00:39.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg78No4DoQV",
+      "attempts": 0,
+      "containerId": "17919947364558478",
+      "englishLength": 323,
+      "targetId": "18020324126968598",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg79NKJicnB",
+      "updatedAt": "2026-12-14T17:08:26.952Z"
+    },
+    "18151214521533479": {
+      "status": "posted",
+      "sourceTimestamp": "2026-09-18T05:29:05.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DdarbFNDU4V",
+      "attempts": 0,
+      "containerId": "17919947421558478",
+      "englishLength": 194,
+      "targetId": "17913170967328747",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg79QyrBXDQ",
+      "updatedAt": "2026-12-14T17:08:26.952Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "kx95o3QRZ6s9E/lVxM2dKgNrio+AuC7YSQ9SjoSDDAkBDH8d1lvwkjZki0YQsIc6RzkN99Ar4N0emqUbkegKe4tMGwp3pynAZjzx2owdhOCjpkwSytI67J5dYqHJuENm4SDEyFxRGM8WRqiGVEDvW9vg/4Cps3gNb1JUqQVnilxYiR8Y3UE+w6F14piZBGBKtg6Q9kPrSkjE2dj3Pef/OA8Ks91MCtZipMXyImEBKMdRo77qhy7ck+qMDSMVNQNTEsJmgQ1pw5LiWxRdCQq+WMb8u6hvb5bMOpufGPb3VMK8ZiOjph0=",
+      "cipher": "WpHT/hIzSb5rb/IitSGHAoUE5BeC5MeiYenVImNtRSdHZIt2CjfKSXv3e32quAAc+jBM5V6EdjhkPi1M5DmlHORtHra53TbNUswce/DeIPWyiawW9Z1ToKWWq/GJFzZqcbP7WRa4lSrNZE7jrezD6WRpZzWeDXmY38jnrnigQTw06U7TNdiTF/2s30kbVTcEMsajF7XUvG6/eRl2PtE/9JegrYomFYZ1va1TY8Y8bJwskWcI0VbxagkvPvYypH3FjaFgPHpffQKy3CfxjHkqPlCn45JXQYlOsB8754KTUkONoFVgBCI=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "Vb3BlwStJvF8cFTTOqHDF2J7N9ZlBCKDMVU2oLGg/8EokY11XE9z3srUDLJBqHNzChzhisywrOgD4kc/WuY/aFxi+ayeqC/4mHOO8IwzeXSdD7sWt5AESd+QosqoSYzaFcnlgzr2XnePj94fzVJd64qy4fRHwiCOAduwYgucSdckSgOS1019RJ3PZqA79KhLH+LIPLCy6KcueYD2e94+ZRzfteYsaog7vjgvrXzxA+WukjBZLO/SrISULW2O19j5egbYDdcZRwjgeG22Pj84CAll0BHXF/cJF0shFRxY3/TtJgLJHw==",
+      "cipher": "HDYjYBJvhvvbdkuHPLOcnCS9AI/U3oUSDTxjRjurCr17rYZeGqG7wHs1pWbCMcCda4DT34lfJdJLh3Y9WLN49yMgcXT4nQWfCO96q7hdTKMqK1S3UKY94DRtHSIOawJyMbwxllYcXlNhau4u2fCv2jIqumTeKf6ssf5xdEc4opJxEwCtXEwOeB9c4KswTRnGueQmwuMLuj61AuK/Zr01DtqZy5x/ZKdlYzbuxaBJxePiu+9vsqiYBBP9kG4kjKnmOxZ561rNm63qtCYm3cgB3RabtfmR8nVsxGOuYNGi/9szvwqDXw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-14T16:58:20.617Z",
+  "lastRunAt": "2026-12-14T17:08:26.952Z",
   "queue": [
-    {
-      "id": "18151214521533479",
-      "likes": 477,
-      "timestamp": "2026-09-18T05:29:05+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DdarbFNDU4V"
-    },
     {
       "id": "17912749149534596",
       "account": "en",
@@ -1678,5 +1694,5 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-14T14:07:43.119Z"
+  "lastQueuedPostAt": "2026-12-14T17:08:26.952Z"
 }
