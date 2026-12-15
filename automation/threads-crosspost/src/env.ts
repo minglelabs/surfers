@@ -44,8 +44,8 @@ const envSchema = z.object({
   CROSSPOST_QUEUE_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
   CROSSPOST_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(20),
   CROSSPOST_QUEUE_TIME_ZONE: z.string().default("America/New_York"),
-  /** New posts also wait for the queue's hours, so the English version goes out in US daytime. */
-  CROSSPOST_HOLD_NEW_POSTS: booleanish.default(true),
+  /** Set true to hold new posts until the queue's hours (US daytime). Off: they go out as soon as the Korean post does. */
+  CROSSPOST_HOLD_NEW_POSTS: booleanish.default(false),
   CHATGPT_POOL_URL: z.string().url().default("https://chatgpt-pool.minglelabs.app"),
   CHATGPT_POOL_KEY: optionalString,
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
