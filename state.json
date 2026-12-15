@@ -1162,42 +1162,46 @@
       "targetId": "18099802367176066",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg-zo7YgTKM",
       "updatedAt": "2026-12-15T19:43:10.819Z"
+    },
+    "18092714678451059": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-10-03T18:00:38.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DeCp1_Ak41K",
+      "attempts": 0,
+      "reason": "Time-sensitive news about a model version upgrade in Antigravity that is no longer current when it would go out.",
+      "updatedAt": "2026-12-15T22:33:41.065Z"
+    },
+    "18105665954266284": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-05T04:15:09.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dc5FHapEltN",
+      "attempts": 0,
+      "reason": "An of-the-moment reaction to the GPT Astra launch beating Anthropic's coding models. Going out late, it would read as stale.",
+      "updatedAt": "2026-12-15T22:33:41.065Z"
+    },
+    "18166423336466058": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-10-03T14:49:56.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DeCUBN_k1eR",
+      "attempts": 0,
+      "reason": "Time-sensitive reaction to a report about Meta's Muse passing a ChatGPT record; it is no longer current when reposted late.",
+      "updatedAt": "2026-12-15T22:33:41.065Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "zFGc4PXC52wMSVuSQVlszLXVweyZxZyWRDZgJpiNOXngmgHcPVMhr028Btwjm3Wdp0DNK6cB677Hd6KOr2H4l4g00QGkCQSslY52rkn7GZmRh7v/Hug5qarAG7NA5gLqYBFYEKaqybJk/mzr38lrWwe7LRY4ZUdGzP60q0RBHzzWGYd6pjoF94rOLy3+gw2WCDx6VyQLHTt7BCXndN6yE4X6TPesYw/hhlLwLGeKMF5nGIKBSZmDqJqpBHdse8gbnJzGBmQ3hk0lx81QzSL7XpLaG3as3PQ0B0lNqLBNCvlcnDwtNrI=",
+      "cipher": "nGhEaHjZyNi9nB6joAgKw3cIxeEawqq63NPr536aznrQmgDesl/pmfZV6l2bjqZTgLNHLc8YSr8JsK8KEUoqwnk9K0Y9b/5DhlCAE2b8zTBAy7dhZTwv/mio1IZnEiK/HnzEOC9tZVzEEGJdhKaCUVz2PgjUHfi9mfeViyR+fNl7XpMuuo3uTED5v2JTZnu5ILa9FBODTJH4ZvFSoTVODHf7E33dP88uMlbXQQ/gzabt2c9/uBjKQmlwkdJzTR60Gzd+jDb+a7dJCEvQwgH8s21KWQEqsSGsDgaMbj0fk+rZ62oD8wY=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "Q6afOuIsRGkeMmXcX1n0zvPYarc62ke1PSLSlmTNvYUyfUllR0ITDM8K4XMuIrHZKAIKX9AMQWNQzfJTn3/rrZoc8tQ7nv4PoeH5uuS9AFOvXh4pTPjhEAiIRJkCGiXjWn73QzFYSa1sbpog95jiPL5Ixtmx5aTazrJB5NGBQDpMysMqKoZ22bNeYBlBw2WA1ND/zdnOxu5sJIYrCtq92rC/R2K/kJ5qrod+rwc4knTLvOyy2hgG8K55T/S4bm33cHXtuHfLPhufAEr2qCWiH7NIUM8hJ8jLCiUKUAwi1+VNnhbAVw==",
+      "cipher": "HvaciiQN1WGVe3eZyoaM/2f//VDzp/B/TRC2LY80+YU15djsAb7YXZ2Yxr7zvLLf6DPHsfq/jKcLHZsDlpsNUZRA8MgfTrrcZ7ZDHfIJAl9y8r10+BhU/MIQogo+q73w8UR+yRMVNet0bgQE7tSPfYe4gqPNXy8tUkOPGT1XTiTFINvYhQo7JFJVv0/qjEcMR5GNz1Dezl5p++3l6zXwv6glsOtOuLfiXqwyg0VKjsfXVD0UBKIFKerY+65s/zey9aklSgqCiyO4xcGWO/cgJfrIqvq8f62maW8fI2QzYrp71tvtPw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-15T22:23:41.304Z",
+  "lastRunAt": "2026-12-15T22:33:41.065Z",
   "queue": [
-    {
-      "id": "18092714678451059",
-      "account": "en",
-      "likes": 42,
-      "timestamp": "2026-10-03T18:00:38+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DeCp1_Ak41K"
-    },
-    {
-      "id": "18105665954266284",
-      "likes": 235,
-      "timestamp": "2026-09-05T04:15:09+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Dc5FHapEltN"
-    },
-    {
-      "id": "18166423336466058",
-      "account": "en",
-      "likes": 42,
-      "timestamp": "2026-10-03T14:49:56+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DeCUBN_k1eR"
-    },
     {
       "id": "18139826431726779",
       "likes": 230,
