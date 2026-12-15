@@ -1186,28 +1186,33 @@
       "attempts": 0,
       "reason": "Time-sensitive reaction to a report about Meta's Muse passing a ChatGPT record; it is no longer current when reposted late.",
       "updatedAt": "2026-12-15T22:33:41.065Z"
+    },
+    "18139826431726779": {
+      "status": "posted",
+      "sourceTimestamp": "2026-11-09T11:16:55.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DfhNDa7kqha",
+      "attempts": 0,
+      "containerId": "17920225950558478",
+      "englishLength": 464,
+      "targetId": "18109910870571556",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg_ISGKDEiT",
+      "updatedAt": "2026-12-15T22:43:38.304Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "nGhEaHjZyNi9nB6joAgKw3cIxeEawqq63NPr536aznrQmgDesl/pmfZV6l2bjqZTgLNHLc8YSr8JsK8KEUoqwnk9K0Y9b/5DhlCAE2b8zTBAy7dhZTwv/mio1IZnEiK/HnzEOC9tZVzEEGJdhKaCUVz2PgjUHfi9mfeViyR+fNl7XpMuuo3uTED5v2JTZnu5ILa9FBODTJH4ZvFSoTVODHf7E33dP88uMlbXQQ/gzabt2c9/uBjKQmlwkdJzTR60Gzd+jDb+a7dJCEvQwgH8s21KWQEqsSGsDgaMbj0fk+rZ62oD8wY=",
+      "cipher": "twTst0WA8ba91fjwNH5HIC2ajgHC5LFwdosr6Q2P9d2usvGrnJcctvGzGuBtUzowh83TmDEOFm/oYRi+NRvfgE7B9+0iZF1B5MVFDQPINSTJDKWz5AO6WcY1QlL6AgLcLzA2QdDGwNUtnYUQL33njMO9NGECRsbMpYhPipnn6allxg3qBAodmoIGNX4NpO0YAzw8LZuVFC5yNYHqL1vG1ZTCuD1pk9z1tIymFIsb5Act+1r0Cw41HVFgJi+z+z8E3pPb5uFOiTsGQ7pTwRbiFrbZKsunW9HUWcnHtyDWOrdsv148osE=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "HvaciiQN1WGVe3eZyoaM/2f//VDzp/B/TRC2LY80+YU15djsAb7YXZ2Yxr7zvLLf6DPHsfq/jKcLHZsDlpsNUZRA8MgfTrrcZ7ZDHfIJAl9y8r10+BhU/MIQogo+q73w8UR+yRMVNet0bgQE7tSPfYe4gqPNXy8tUkOPGT1XTiTFINvYhQo7JFJVv0/qjEcMR5GNz1Dezl5p++3l6zXwv6glsOtOuLfiXqwyg0VKjsfXVD0UBKIFKerY+65s/zey9aklSgqCiyO4xcGWO/cgJfrIqvq8f62maW8fI2QzYrp71tvtPw==",
+      "cipher": "5h4h9mjkYlTDeD8pihQrMBqSO2P8Qx/avzRBsUo+jzLFgoPdNlcdHj9zoxi3AcHdPGltnxDR/FgR9WTIxW+UJGwxo1ahbxGyB8CR6aPdt4oHx6Y1gv+PMT/3Kkb9r8zQBPcKVjZky74W1bDEaw9WVwJw3D/foUFgvkZa5PoiBL+s1IbBdCPJtKADECLe7YxF0OKf+B1EI47O5Vm7y+SoZXfQjo+mQ3+FUOJ6y7folKWRlQQeN8W4T/cZTmWgIhUG/r6n82dmlBP67/sWb23DaGU/zBltbcEkeTRAp82+ms9Wq/U6Aw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-15T22:33:41.065Z",
+  "lastRunAt": "2026-12-15T22:43:38.304Z",
   "queue": [
-    {
-      "id": "18139826431726779",
-      "likes": 230,
-      "timestamp": "2026-11-09T11:16:55+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DfhNDa7kqha"
-    },
     {
       "id": "18076369406493585",
       "account": "en",
@@ -2228,5 +2233,5 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-15T19:43:10.819Z"
+  "lastQueuedPostAt": "2026-12-15T22:43:38.304Z"
 }
