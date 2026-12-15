@@ -1020,21 +1020,29 @@
       "targetId": "18349563211261316",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg-DcVVlD0z",
       "updatedAt": "2026-12-15T12:41:49.160Z"
+    },
+    "18105653672551474": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-12-15T12:44:55.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dg-DvhmktsJ",
+      "attempts": 0,
+      "reason": "A Korean meme-phrase joke with a profane Korean punchline; the humor doesn't survive in English.",
+      "updatedAt": "2026-12-15T12:51:53.251Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "R2AN71ZOCcfJMe9oZCYpaXmITBgxeHUy5wGqlidTekWg1Z3cCS3luno1e5pHKhSun0t8ieuvfv6TfpwzaNISWaTORPg/GHl6lo/a87IRWvAE9CBEjQzxsVUu2N04n4pelkyx788ErrEu2Oq+B46Wd0DPqVhNn0p0YBLEGKFBRlBI4ZRkgN2Bdk2oTDBFYRRPFY7eIJ2qOSwTJDjBcgGGG7hc/li9GueYJZmbmHjpB8GDTrer+UN1/JN0fkwFoTV49ses1muRELEzDmmyrjI0+dMk1LblE/aewFl077Os3usp+X4zkog=",
+      "cipher": "ZNlxiF7hRJCZ08jTvKUYuV0KWt3BJYxSPDh/hLo6NFbaebce112n2MuVrlYZodQyiZ57H76UbE10lyzze6Svv8wxinR2r0vq1V74HOrsg41oVUXsPWiQSl1jXhpFP06X/S+frRVwtlel4+j6qBRYw/iPpLL5sIaQgV9bda1/TIB02Fw9tVT7MXbyEHQ5tPVIys6Eis7LylgxBwM0BnZXXieMGrCRhC/l1NfyBUxnb8KdQCBmfbgKskcAJOaChyTi37vuGFMDIZpUqKdFXo55izTJ8U1rc+p0M1tGewQCyYbA3hZm3FY=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "9z9b9mgbhGJlSLy+r1Gf1miA34PYgcZfn3rVUQ45NDDdxZKrw1VbbKQe8363/leE5bybsKj6SRM4nOqeIoDc281Cf4d7zveIo7ZKLoPwT/Eojvl+y1pfem/apyP2z9fT686Q2AZp9NCenqvbiX63wcodpMhqoK1SZg+hXPSppFTojFx742VS1Icd6/PSsc674V7+bMo5QUQaGEJFsVfMDF6PgP2PQHHSatPzNnFykVTQWEuQMkJaY5EcJsdvjcAZnwbP70Q2AJPUyDGxXMkByDTULmN7SHmxp3BiJJgzsiwD46l5Eg==",
+      "cipher": "FUFUOFrO3tl5ZiPdMD66mChLZTNtkjyLS51Q3m8PruOBGj1lsyjH0f44qujJr95OdAN/fGu0PmPQF3AKigC/OK8Mf6oEZe3FkWLMep6ftzm1wno1sGNEInDQO5fslcmo18Lt2X93zwkQ1d3O0p0FI82/n2EWDfUYzpv06ko866xqDRsSIWVargF5ucsvdiZ59pCA4iVj2GNEaW3V+6tpfwqc/tF56MsqXJiwiDfarVeu8DrQR4yt1KCKx9NoOG1T+C1dTc8xTt6KtMCr5DOc8FRC4IqUwV3RwBK/rDTtVvCKWcwzRg==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-15T12:41:49.160Z",
+  "lastRunAt": "2026-12-15T12:51:53.251Z",
   "queue": [
     {
       "id": "18122051887473551",
