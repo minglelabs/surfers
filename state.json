@@ -1028,35 +1028,41 @@
       "attempts": 0,
       "reason": "A Korean meme-phrase joke with a profane Korean punchline; the humor doesn't survive in English.",
       "updatedAt": "2026-12-15T12:51:53.251Z"
+    },
+    "18122051887473551": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-20T06:41:41.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNkS7yRtiO4",
+      "attempts": 0,
+      "reason": "A launch-era reaction to a GPT-5 demo that is no longer current.",
+      "updatedAt": "2026-12-15T14:02:05.655Z"
+    },
+    "17935107198389462": {
+      "status": "posted",
+      "sourceTimestamp": "2026-09-27T13:36:01.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddyuym_Epo5",
+      "attempts": 0,
+      "containerId": "17920153614558478",
+      "englishLength": 191,
+      "targetId": "18104225579410519",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/Dg-MrKjllWa",
+      "updatedAt": "2026-12-15T14:02:05.655Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "YuSSsbuaaQsedU6pitYlJtN0feGaIyyGkOZLE2BTSC1tXzorU7Bq3FURYUmMJBwXGXlnqaKTHwjGFdM7iAo3kEshJVKqApQa5Xs3oQGD3oY/SYNraK+MmDmZUm7RHYP8tZAj+LU7DZ0jptDV7eqIlSr7Sx4tF/hnjzGUPqh7qTPMAH0ete/roP9jnaKF2A1DKRX+gPO6ywa/RVfoWwM39Dmn758wqfrxD8kQVeqqs8n5Buj2RgfZiLvvHjQBNRgjx8RGJy/EmYLfNNoQa3E5h7xPpUNWOzWlol9nEEhssyFSzL2qp8o=",
+      "cipher": "97YaosHFY0w6k2tgmnzjbaGLOndiiMDXmGL3+xeL9UzAoGLlMA5vdSiRcHxxbhUIhciOuXVov94MWsfovTmjDv84lB++87KeOCD95nxxIs94Pm5jEgvDEkBjhFns+UUYqWg+0QcolIwrIHnQ0aN8puEuAQ8z+W0xNVACPuMPOM2FvXWAORGdOGTwd0DLu9bt3aGQXEUVH8kXHbeEIygFXSCnHKMLNBST4mnEaUxjM67S4RE0yuREBepYFL766qDAjEjIHqDLAkjrF1V0rOlYIl+N0b+4JqaD4Nil3S8BPpqvONy8DQ0=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "LkOL52CoFTTZakGlYNm6cl54Y+Tx5+9WNdt377IijKEgVloVBfCeAiMNRB3yKGww9xMwk79o7UE33xhWkLADtOkkOKTRP8EvWhyeOqHrC7p/hnjTjuj9s0KiVnQOk+T9wOD1Sa0IPpFJpF6tPF+wAAt/3Co4WB5qRrEc5wmrfL3hceXWKbbji1aCHIJtmapUhR3EsuWEM1ees9NdYW9TLQeWW6qgfJA9khilfTAKZ/G6NPIOnNN9QR8FRshG3fEOcRTrQndwClwBbzhNMWCXmkvqa7aUEYFz3agWVTQOaHDEH7d/LA==",
+      "cipher": "PPJkaK3CkDPehr9Exrr59Vn571fuyFUm7QNuVLUhrMCNiKhgafHX7W8wouDEv3HrC01KabguzDE/gDUXzsap0KIyupXCKnsiEKPeqlBwJK3+xWClDr+f5+4T7hcNhbcptALcLdKb8DEgVDMXfxCjRRs7AWA4UFG3JFbz1lDf1dQIfs4nJaIJ2LaTk+MD48FDLVuIYkL2gWd4MbADxyQVWGM9MqzUnqlggZWykJgiO63PAm04D+qXb1TbJ3KcK2BSvBtRDxxT/bwMoPYH4sGwGNtUCIoWdtOFK06aawhL/hfjRRmVuQ==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-15T13:52:09.180Z",
+  "lastRunAt": "2026-12-15T14:02:05.655Z",
   "queue": [
-    {
-      "id": "18122051887473551",
-      "account": "en",
-      "likes": 59,
-      "timestamp": "2025-08-20T06:41:41+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNkS7yRtiO4"
-    },
-    {
-      "id": "17935107198389462",
-      "likes": 281,
-      "timestamp": "2026-09-27T13:36:01+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Ddyuym_Epo5"
-    },
     {
       "id": "18116276971507118",
       "account": "en",
@@ -2129,5 +2135,5 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-14T22:49:24.053Z"
+  "lastQueuedPostAt": "2026-12-15T14:02:05.655Z"
 }
