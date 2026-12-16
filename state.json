@@ -1642,21 +1642,43 @@
       "attempts": 0,
       "reason": "A one-line reaction to unseen context about a Korea-specific AI project ('모두의 AI') that wouldn't make sense to English readers.",
       "updatedAt": "2026-12-16T10:25:30.729Z"
+    },
+    "18116238071220295": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-16T10:26:57.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhAYv1FhoU1",
+      "attempts": 0,
+      "containerId": "17920303458558478",
+      "englishLength": 139,
+      "targetId": "18129249652721463",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhAZvxFkX3g",
+      "updatedAt": "2026-12-16T10:35:36.880Z"
+    },
+    "17949501075379290": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-16T10:31:56.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhAZUWVhita",
+      "attempts": 0,
+      "containerId": "17920303464558478",
+      "englishLength": 239,
+      "targetId": "17918244633286607",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhAZxw1kbbw",
+      "updatedAt": "2026-12-16T10:35:36.880Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "G6stVOpFZjv8e7I7awtWUwnhpZQrj1cRMK7Xavozg5y8GI+GtpYBZzzFsGJgTI5ayinnHXytf0eF3lys7iHru2c9rHZdpO7zu+K94qge+PsgS9V+9EVhMcK6uopqXl+mJFw7n81qavf4GuUlkTusGa+zuJ+ouEUYnDYjGQwlkCUActWM0138UFX/MNvjl2JbVgehSkaEx2HprSU80LNDnDilx2lmJMXzdGBR4Y8zS3ek1QNrBRfoCq3P9T3xB2x1z0J/K5dcYdiC3OSwcJdXLJO07hFca8jte71MW2De1Rjr9eTkf64=",
+      "cipher": "31GBIPGqZFajDNLd5qWbYcB5YsznBdnjLhP4WN/1Jhd+9UDsY7ZXJKYOKHBqomLBSlkHZITV8SJRcDeiLy8JR/AwOTzIHRe+u1XHOB1UxMT70Rl74TDyB2l54T4s58XeBnXHAdpQAFd40/mKkEUwT7FlD5ZnXc0UzGg/MC7VBawlp/CjDPZxjXk+DLPM/X8UjIxIe9WtW0MgOdD6NJ9GZDu8XrbV9zMSLeUZllaEk2BK37B5vZzdXe7CXQgbUzEVh08hP1vJYDj99MzseepZss87lURc5p1YeHfW1hJrvDNqzSWmhcs=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "tVBbKJnwXH+4W4I1fJfLhYztXvg19ueeM88QGWRb9M4qgJuStj+6hDjr5ZvkxnPt5J97RJg9OfyS7MyNwVlH4FrKXsexmVwuEgdvXo6HHX3ARqCsjLidkJFTJNZyg8HM06cHUfL2BYZles3/tPewi1TL53Hmw3oJd/lA96JxWWgqMYjiJ1x+v35H/YFIXbVl6ILlwSVOC/Paqv8JGOdaX7y4MpNxzn3XW0dxIyd9hfkE6+CpVCnbUWxtu5EZhaHsj7IThwoqC9oXmJMKNB7U6cmt/Xx/BgYmBiYZKHKYrt5kvw7tag==",
+      "cipher": "YrWogaTFHpUUF3E4q30OxdR5owM1jFTHIRzAjtuG6VWib2DR3MdC9P3zUyPdHuUK6v9XQ4vSi57UYN70T6f1qCBpbiXKX0CYn/QKTFnSlLxp1H9ov22oM/mhUCkRzyk3YCr9kdf9p3KWMiLORd/aFeilmjBP0rZ/gmppdzIvTFokQYTjJl7DAJtUHVqHI0DIzdpdaBM8awoVYDnmCDCb9+BkOoEHB3SAts1Q+9qTJV44Ta2sYLD8HuyWgLcPdsmd8zMBV0U+FUBQYXx6+2RyR/FhooycAUvxyJbmi4aVqssa7x5snQ==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-16T10:25:30.729Z",
+  "lastRunAt": "2026-12-16T10:35:36.880Z",
   "queue": [
     {
       "id": "18076369406493585",
