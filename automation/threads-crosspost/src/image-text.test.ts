@@ -58,6 +58,33 @@ test("no Korean text, or any failure, keeps the original image", async () => {
   });
 });
 
+test("a screen is rebuilt instead of painted over, and a failed rebuild falls back to the overlay", async () => {
+  const used: string[] = [];
+  const deps: ImageTextDeps = {
+    findKoreanText: async () => [breaking],
+    recreateScreen: async () => ({ bytes: Buffer.from("shot"), mediaType: "image/png" }),
+    redraw: async () => {
+      used.push("overlay");
+      return { bytes: Buffer.from("jpg"), mediaType: "image/jpeg" };
+    },
+    upload: async (image) => {
+      used.push(image.mediaType);
+      return "https://github.com/copy";
+    }
+  };
+  await withFetch(jpeg, async () => {
+    await createImageTranslator(deps)("https://cdn/x.jpg", "Post");
+    await createImageTranslator({ ...deps, recreateScreen: async () => undefined })("https://cdn/x.jpg", "Post");
+    await createImageTranslator({
+      ...deps,
+      recreateScreen: async () => {
+        throw new Error("no chrome");
+      }
+    })("https://cdn/x.jpg", "Post");
+  });
+  assert.deepEqual(used, ["image/png", "overlay", "image/jpeg", "overlay", "image/jpeg"]);
+});
+
 test("boxes in thousandths become pixel rectangles inside the image, corners in any order", () => {
   assert.deepEqual(boxToPixels({ x0: 0, y0: 0, x1: 1000, y1: 1000 }, 200, 100), { left: 0, top: 0, width: 200, height: 100 });
   assert.deepEqual(boxToPixels({ x0: 600, y0: 500, x1: 400, y1: 400 }, 1000, 1000), { left: 400, top: 400, width: 200, height: 100 });

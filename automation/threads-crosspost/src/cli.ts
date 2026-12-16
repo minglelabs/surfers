@@ -6,6 +6,7 @@ import { fillQueue, releaseFromQueue, runCrosspost, type CrosspostOptions, type 
 import { loadEnv, requireValue, type CrosspostEnv } from "./env.js";
 import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } from "./localize.js";
 import { claudeKoreanTextFinder, createImageTranslator, overlayRedraw } from "./image-text.js";
+import { claudeScreenRecreator, renderScreen } from "./screen-recreate.js";
 import { githubReleaseHost } from "./media-host.js";
 import { loadState, newState, pruneState, saveState } from "./state.js";
 import { threadsLength } from "./text.js";
@@ -106,11 +107,17 @@ async function run(env: CrosspostEnv): Promise<number> {
   }
 
   const mediaHost = githubReleaseHost(process.env.GITHUB_REPOSITORY);
-  // Korean text in images is painted over in English on the original pixels (no AI redraw).
+  // Korean text in images: screens are rebuilt as English screenshots, the rest painted over (no AI redraw).
+  const anthropic = new Anthropic();
+  const rebuildScreen = claudeScreenRecreator(anthropic, env.model);
   const translateImage =
     mediaHost
       ? createImageTranslator({
-          findKoreanText: claudeKoreanTextFinder(new Anthropic(), env.model),
+          findKoreanText: claudeKoreanTextFinder(anthropic, env.model),
+          recreateScreen: async (image, englishPost) => {
+            const screen = await rebuildScreen(image, englishPost);
+            return screen ? renderScreen(screen) : undefined;
+          },
           redraw: overlayRedraw,
           upload: (image) => mediaHost.upload(image.bytes, image.mediaType),
           log: console.log
