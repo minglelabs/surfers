@@ -1944,41 +1944,57 @@
       "targetId": "18123771626326875",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhBDQC-B7GA",
       "updatedAt": "2026-12-16T16:36:45.119Z"
+    },
+    "18125143906960588": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-16T16:48:30.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhBEaa0BT76",
+      "attempts": 0,
+      "containerId": "17920365543558478",
+      "englishLength": 78,
+      "targetId": "18108650345635742",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhBFX7Wlcb7",
+      "updatedAt": "2026-12-16T16:56:49.985Z"
+    },
+    "18038133689854677": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-21T15:50:15.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgAl39IEoKH",
+      "attempts": 0,
+      "reason": "A quick reaction to a new Google model ('Cobalt') dropping, so it's tied to that moment and is no longer current.",
+      "updatedAt": "2026-12-16T16:56:49.985Z"
+    },
+    "18051624017548238": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-17T13:59:23.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNdWtoPNSnB",
+      "attempts": 0,
+      "reason": "Time-sensitive launch news from August 2025 framed as a fresh release, so it's no longer current.",
+      "updatedAt": "2026-12-16T16:56:49.985Z"
+    },
+    "18093998603227374": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-16T01:35:28.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DfyME8HEsSy",
+      "attempts": 0,
+      "reason": "Time-sensitive Silicon Valley rumors about unreleased Gemini models that are likely stale by the time this goes out, and the source is truncated (promises four rumors, lists two).",
+      "updatedAt": "2026-12-16T16:56:49.985Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "oubUip2ILUtDbcxIse6lmERkFlzl/NgyrkKeKBKSZP+1DAD9zTh32MTXO6TfL8+JWYttexiyS1InkzyhHJlc0fYbsuUFlZyDxXOCTWz+f38q8hAWdpbD0+5Fe8Ddoz/QMuxecRiIJURqsvYoHL0ATNVeXZGkQQKxlTx902KVk5Vpx/K9b8vx8jWLhcsTY2dea8U8Ki+RKVp1+ZQ0f4NpKjwN5uTWBc1T+3ujbLeieB2laXkWe2eaut2PytWJwkbyfu00tvCw9in6Em1hgBu0CAYBmHP1+FnCk1DFMuTLMVDwNcCG214=",
+      "cipher": "diIY215Z+l9JhZLd/2M8AnzOfRCwMr03DMDMJeiVgAJ1/ksdLt9Iime934ZsVrvJWfWkzrYSj296SLcW4aDFVGiU9LamDRRElCWcXyxtEQ1/Qt8isuqPPvAyZ14A4150ICt0BYyJE/lHtNVFHc7X+SLCVkmwBdWmqn6YM4qNT4jidjSIc370DwYTrHJbfRy+zXkVxKJxLBnyLDwZZx4tzrp5DFuQdLwIm6JEhcPatsw5707s6mKdhLukVrRjlq9NLXby6/1VSqSvMJ4ROCB91mzX13C1i+WA7kUJ1tzT8S7f1kWgd44=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "7/52mh6/THzX7sycN/3c9AuNUr1lM9DyYzDtZUZj2w+7y69IPZtUgV0Dr72Vedd/MFOUNQbWbuCNaML4H9fn2mTdhKg6bQM2ozkc+NJUVCakMJTH50AluXMB7gTodvcJ2z5D+xlSZAzjaaZq3owdmnGD7whuL9qkqVbe2Rnde+c1pU5cLOxAl0zd/ib5PQ8ML7tkfibBk4gLGokmylP/XSZjvvtCM3zCq8eZ1Hu03jNklSf1f5OzZS28GljmRIL1iXhR2Yx1u3EyhGGWSq1DI4RzjkFOdvJR0gEUSyl5K14F0X968A==",
+      "cipher": "89v4Vlh4C/K47pO+rvwkjV0F0P8Vly8kC8+Sb4vss9Um1XeEylfMTJcj8nxZohZZY8Mojqtfn24P4MHOig9wL1dAzoRLLlqFQIf3mIoss2wD4/GVVN4EbSuCCN+cfK/mmwWpEgJSnXu3yUOtAned7ZHGg+KXhuZDEfrD2x7XD+vAZmN73J5vcgnMacV6XI8C7VRY8QAgaYdII6FT9EL6PjiSBsvpBN0rjsGkRxTm+sN08PpG9akhraP1IHeRYMgbuzNz45hFMRbl3+tSzSRuYEZoesOwbfZWno3gzOclurY2aseopg==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-16T16:46:57.195Z",
+  "lastRunAt": "2026-12-16T16:56:49.985Z",
   "queue": [
-    {
-      "id": "18038133689854677",
-      "likes": 220,
-      "timestamp": "2026-11-21T15:50:15+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgAl39IEoKH"
-    },
-    {
-      "id": "18051624017548238",
-      "account": "en",
-      "likes": 34,
-      "timestamp": "2025-08-17T13:59:23+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNdWtoPNSnB"
-    },
-    {
-      "id": "18093998603227374",
-      "likes": 205,
-      "timestamp": "2026-11-16T01:35:28+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DfyME8HEsSy"
-    },
     {
       "id": "17913550671468242",
       "account": "en",
