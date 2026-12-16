@@ -1845,21 +1845,43 @@
       "attempts": 0,
       "reason": "A bare Korean slang/in-joke ('버복치 ㅋㅋ') with no context; its meaning disappears in English and there's nothing to rebuild without inventing facts.",
       "updatedAt": "2026-12-16T14:16:24.228Z"
+    },
+    "17979287492942900": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-16T14:51:39.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhA3CmXEnhW",
+      "attempts": 0,
+      "containerId": "17920349754558478",
+      "englishLength": 169,
+      "targetId": "18103912865659194",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhA3m7rkcHM",
+      "updatedAt": "2026-12-16T14:56:30.771Z"
+    },
+    "17966358801255037": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-16T14:52:07.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhA3F96kqKe",
+      "attempts": 0,
+      "containerId": "17920349817558478",
+      "englishLength": 370,
+      "targetId": "17936387256161609",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhA3otQkfd_",
+      "updatedAt": "2026-12-16T14:56:30.771Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "knDhGWjnnUuWvgnkLLOLNFN5wLRNtHvpBBztir3NAx6BZh867PlbIsli+ZrZA0GdKc0il9DfscSu18+to4tDdfQe69rsiQPB9OTzo65rjZqX5CrLOznqqo0VdRZ4zWS91uyx8Xhinzrz7pnEl9rxcaRm7uKJ+g2prWZXfWl4nIWch5n7EcfSEX/P+jn5G87tPRiPI0UwMBCyEqaaO63lMVTLbCeN5VN8xe1nSZXrbSjT4qmt6fP4Tr+hhssn4UUbrtmDdyrp+GTLZq406M/6y0nAXycScO+sU+k7sjNrjiosANfh5p8=",
+      "cipher": "my7yFTLq+PUGmA0YmpgZnemukQIVe8sjPKTSaA+VAaRQrLXh0OAZO+lra+RuFeG95zabqDf70W2K/su0Grbl/brESMNoihtsYTvlHpHI9oUMr6g0s132VXmrpGbSRCj7/qlsqSRXDZd2+79qwWysCcfsv9PmSs8MnqWNEQD9Y54BOK9CRTg9+xJ2oOFrId1p43JYzpAdcNXSR7CdCU7goMFZlxUkjWhcj142qQQpS7ihjd8OBmZAmOQ+aGKI01zEecMcOD/nAKzTkVtColXzfxsPzHVBcmzcL152d+w1/+bKIfDXQxI=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "L3I88BWbra5p2JqDoKIfPlVR4niG9KC41C+5wbEM/HiTsIkk7GKjdPWZUZ7Ib3ZiB0Lr1TJdbDjx0UqkCKKqOoFvkCrtnAbJRXfnSRLbSfriLb94fHdMJc7MV+sGP+MIEM/2da5V6YNxtbV0wy6eAx97D8FuAAc5j8vr5IPpf5TkHv4C/WMqXgzZRxhLEOs7BP56jiqmX9Jokw6a4fN56k5RztcpbXDuelEUy+fryO62oyJgexfE3Hpi3sbhI7IwriYAUxMXVj7pzRsxlnnRgv40OZZUCvjv9qtBGHUNmESOGZZtKQ==",
+      "cipher": "Va9Du433h9qWyHH9/GXgMCMmkXg9/9wWUjWtnrld3TUzhyTBXXWDXuWFOMiGfJxyyFnlMfkm9jc6ff7S/JUA0BIfyuXFh79PSLPy+cWOycQhQZBUF30jo7E14O9T9Rzr7C8Lh7IdCzKg76Mxq6DxlsZCnImYnSPO8KaHZxC/ArZVFVp0PtoLlcFuWL+NSiIJjlddnqPNWiB/Ja65vae3P336NHDL1M145OnNHRJCVmA91QrdLtIysLU4PGAWDeyH744Xy32+johkLBGIP8rjPqll9RGpUUydVNhLPEsgTQPG0JLwZQ==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-16T14:46:26.399Z",
+  "lastRunAt": "2026-12-16T14:56:30.771Z",
   "queue": [
     {
       "id": "18038133689854677",
