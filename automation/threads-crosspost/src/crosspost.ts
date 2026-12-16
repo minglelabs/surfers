@@ -85,7 +85,7 @@ export type RunReport = {
   queued?: number | undefined;
 };
 
-type MediaPlan =
+export type MediaPlan =
   | { kind: "text" }
   | { kind: "image"; url: string }
   | { kind: "video"; url: string }
@@ -246,10 +246,10 @@ export type QueueSchedule = {
 };
 
 /** Earliest post we look at when filling the queue: the API refuses `since` before 2023-07-05 07:00 UTC. */
-const QUEUE_SCAN_START = new Date("2023-07-06T00:00:00Z");
-const QUEUE_SCAN_MAX_PAGES = 100;
+export const QUEUE_SCAN_START = new Date("2023-07-06T00:00:00Z");
+export const QUEUE_SCAN_MAX_PAGES = 100;
 /** Cron runs drift by a few minutes; this keeps a 3-hour interval from slipping to 3h10m. */
-const QUEUE_SLACK_MS = 15 * 60_000;
+export const QUEUE_SLACK_MS = 15 * 60_000;
 /** Posts the model skips as out of date do not use up the slot; this many are tried per run. */
 const QUEUE_TRIES_PER_RUN = 3;
 
@@ -486,7 +486,7 @@ async function publishContainer(
   return permalink;
 }
 
-async function planMedia(post: ThreadsPost, source: SourceApi): Promise<MediaPlan> {
+export async function planMedia(post: ThreadsPost, source: SourceApi): Promise<MediaPlan> {
   switch (post.media_type) {
     case "TEXT_POST":
       return { kind: "text" };

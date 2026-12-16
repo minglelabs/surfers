@@ -3,7 +3,7 @@
 // the repository secrets never need to be rewritten.
 
 import crypto from "node:crypto";
-import type { CrosspostState } from "./state.js";
+import type { CrosspostState, TokenAccount } from "./state.js";
 
 const REFRESH_EVERY_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -45,7 +45,7 @@ export function parseStateKey(value: string): Buffer {
  * Without a key, the repository secret is used as is and nothing is stored.
  */
 export async function resolveToken(options: {
-  account: "ko" | "en";
+  account: TokenAccount;
   secretToken: string;
   state: CrosspostState;
   key: Buffer | undefined;

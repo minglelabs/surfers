@@ -17,6 +17,38 @@
 - **사진·영상.** Threads가 원본 미디어 주소를 거부하면, 이 저장소의 임시 릴리스(`threads-crosspost-media`)에 복사해 다시 올리고 실행이 끝나면 지웁니다.
 - **타이밍.** 올린 지 1분 지난 글부터 가져갑니다. 10분마다 실행되니 보통 10분 안팎 뒤에 영어 글이 올라갑니다. GitHub 자체 스케줄(cron)이 이 저장소에서 한 번도 돌지 않아서, `Threads crosspost ticker` 워크플로가 계속 켜진 채 10분마다 실행을 걸고 6시간마다 다음 ticker에게 넘깁니다. 멈추려면 Actions에서 ticker 워크플로를 Disable 하고 실행 중인 것을 취소하세요. 다시 켜려면 Enable 후 Run workflow.
 
+## 인스타그램 자동 게시
+
+Threads 글 중 **사진·영상이 있는 글**은 같은 캡션으로 인스타그램에도 올립니다. 글만 있는 글은 올리지 않습니다.
+
+- **한국어**: @surfers.ai Threads → @surfers.ai 인스타그램(한국어 캡션 그대로). 시크릿 `INSTAGRAM_KO_TOKEN`이 있을 때만 돕니다.
+- **영어**: 영어 Threads 계정 → 영어 인스타그램(영어 캡션, 한글을 영어로 바꾼 사진 그대로). 시크릿 `INSTAGRAM_EN_TOKEN`이 있을 때만 돕니다. 계정 정지가 풀리면 시크릿만 추가하면 됩니다.
+- 영상 → 릴스, 사진 1장 → 사진 게시물, 여러 장 → 캐러셀. 인스타가 받지 않는 비율(세로로 긴 캡처 등)은 잘라내지 않고 위아래·양옆을 채워 4:5~1.91:1로 맞춥니다.
+- **새 글**: 토큰을 넣은 뒤 올라온 글부터, 실행마다 계정당 최대 1개씩 올립니다. 그 전 글은 아래 대기열로만 올라갑니다.
+- **과거 인기 글**: Run workflow의 `instagram_queue_min_likes`에 숫자(예: `10`)를 넣으면 좋아요가 그 이상이고 사진·영상이 있는 과거 글을 대기열에 넣습니다. 몰아서 올리면 봇으로 막힐 수 있어서 **5시간에 하나씩, 오전 9시~오후 10시에만**(한국어는 한국 시간, 영어는 미국 동부; 하루 3개) 올립니다. 새 글이 올라가면 대기열은 그 뒤로 5시간을 다시 기다립니다.
+- **미리보기**: Threads가 미리보기 모드면 인스타도 미리보기입니다. Threads는 실제 게시하면서 인스타만 미리보려면 저장소 변수 `INSTAGRAM_DRY_RUN`을 `true`로 두세요. 미리보기 때 확인한 글은 나중에 실제 모드로 바꿔도 올라가지 않습니다.
+- 올린 기록은 같은 `state.json`에 남아 두 번 올라가지 않습니다. 인스타 토큰이 잘못돼도 Threads 크로스포스트는 그대로 돌고, 실행 요약에 경고만 남습니다.
+
+### 인스타그램 토큰 만들기 (계정마다 한 번)
+
+인스타그램 계정은 **프로페셔널 계정**(비즈니스 또는 크리에이터)이어야 하고, 공개 계정이어야 합니다.
+
+1. [developers.facebook.com/apps](https://developers.facebook.com/apps) → **앱 만들기**. 사용 사례는 **기타(Other)**, 앱 유형은 **비즈니스(Business)**를 고릅니다. 기존 Threads 앱(Surfers Crosspost)은 유형이 달라 인스타 제품을 못 붙일 수 있으니 새 앱을 만드는 편이 확실합니다.
+2. 앱 대시보드의 제품 목록에서 **Instagram → 설정(Set up)**. **API setup with Instagram login**(인스타그램 로그인을 통한 API 설정)이 추가됩니다.
+3. 권한(App Review → 권한 및 기능)에 `instagram_business_basic`, `instagram_business_content_publish`가 있는지 확인합니다. 우리 계정에만 올리므로 앱 검수는 필요 없습니다(개발 모드 그대로).
+4. **Instagram → API setup with Instagram login → 2. Generate access tokens → Add account**로 @surfers.ai에 로그인합니다. 테스터 초대가 뜨면 인스타그램 앱/웹의 **설정 → 앱 및 웹사이트 → 테스터 초대**에서 수락합니다.
+5. 추가된 계정 옆 **Generate token**을 눌러 인스타그램에 로그인·허용하면 토큰이 나옵니다(60일짜리). 복사만 하고 어디에도 붙여 두지 마세요.
+6. 저장소 시크릿으로 넣습니다. 명령을 실행하면 값을 붙여넣으라고 나오고, 입력한 값은 화면에 안 보입니다.
+
+   ```bash
+   gh secret set INSTAGRAM_KO_TOKEN --repo minglelabs/surfers
+   ```
+
+   영어 계정은 정지가 풀린 뒤 같은 방법으로 `INSTAGRAM_EN_TOKEN`에 넣습니다(GitHub 웹: Settings → Secrets and variables → Actions → New repository secret도 같습니다).
+7. 다음 실행(10분 이내)부터 새 글이 인스타에도 올라갑니다. 과거 인기 글을 올리려면 Actions → Threads crosspost → Run workflow에서 `instagram_queue_min_likes`에 `10`을 넣고 실행합니다.
+
+토큰은 Threads 토큰처럼 일주일마다 자동으로 60일씩 연장되어 `state.json`에 암호화돼 보관됩니다(`CROSSPOST_STATE_KEY` 필요). 토큰이 맞는 계정인지는 로컬 `.env`에 `INSTAGRAM_KO_TOKEN`을 넣고 `pnpm token:check`로 확인할 수 있습니다.
+
 말투나 기준은 [`prompts/style-guide.md`](prompts/style-guide.md)에서 바꿉니다. 예시를 바꾸거나 추가하는 게 가장 효과가 큽니다. 영어 예시는 450자 이하로 써야 하며, 테스트가 이를 검사합니다.
 
 ## 처음 설정 (한 번만)

@@ -1,0 +1,297 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import sharp from "sharp";
+import {
+  fillInstagramQueue,
+  instagramSlotOpen,
+  mirrorNewPosts,
+  releaseInstagramQueue,
+  type InstagramOptions,
+  type InstagramTarget
+} from "./instagram.js";
+import { InstagramClient, refreshInstagramToken } from "./instagram-api.js";
+import { fitForInstagram } from "./instagram-media.js";
+import { newState, pruneState, type CrosspostState } from "./state.js";
+import type { InstagramContainerParams } from "./instagram-api.js";
+import type { ThreadsPost } from "./threads-api.js";
+
+const NOW = new Date("2026-12-16T03:00:00Z"); // 12:00 in Seoul
+const options: InstagramOptions = { dryRun: false, minAgeMinutes: 1, maxAgeHours: 24, maxPerRun: 1, maxAttempts: 2 };
+const schedule = { intervalHours: 5, startHour: 9, endHour: 22, timeZone: "Asia/Seoul" };
+
+function minutesAgo(minutes: number): string {
+  return new Date(NOW.getTime() - minutes * 60_000).toISOString().replace(/\.\d{3}Z$/, "+0000");
+}
+
+function post(id: string, minutes: number, { noMedia, ...extra }: Partial<ThreadsPost> & { noMedia?: boolean } = {}): ThreadsPost {
+  const made: ThreadsPost = {
+    id,
+    media_type: "IMAGE",
+    media_product_type: "THREADS",
+    media_url: `https://cdn.threads/${id}.jpg`,
+    text: `한국어 캡션 ${id}`,
+    timestamp: minutesAgo(minutes),
+    permalink: `https://www.threads.com/@surfers.ai/post/${id}`,
+    ...extra
+  };
+  if (noMedia) delete made.media_url;
+  return made;
+}
+
+function fakeSource(posts: ThreadsPost[], children: Record<string, { media_type: string; media_url: string }> = {}, likes: Record<string, number> = {}) {
+  return {
+    async listOwnPosts() {
+      return posts;
+    },
+    async getMedia<T extends object>(id: string): Promise<T> {
+      return (children[id] ?? posts.find((p) => p.id === id)) as T;
+    },
+    async likeCount(id: string) {
+      return likes[id] ?? 0;
+    }
+  };
+}
+
+function fakeInstagram(options: { failUrl?: (url: string) => boolean; status?: string } = {}) {
+  const containers: InstagramContainerParams[] = [];
+  const published: string[] = [];
+  const target: InstagramTarget = {
+    async createContainer(params) {
+      const url = params.image_url ?? params.video_url;
+      if (url && options.failUrl?.(url)) throw new Error("Media could not be fetched");
+      containers.push(params);
+      return `c${containers.length}`;
+    },
+    async waitForContainer() {},
+    async containerStatus() {
+      return { status_code: options.status ?? "FINISHED" };
+    },
+    async publish(containerId) {
+      published.push(containerId);
+      return `ig-${containerId}`;
+    },
+    async getMedia<T extends object>(id: string): Promise<T> {
+      return { permalink: `https://www.instagram.com/p/${id}/` } as T;
+    }
+  };
+  return { target, containers, published };
+}
+
+/** A state whose Instagram step was turned on two hours ago. */
+function stateStartedEarlier(): CrosspostState {
+  const state = newState(new Date(NOW.getTime() - 48 * 3600_000));
+  state.instagram = { ko: { startedAt: new Date(NOW.getTime() - 2 * 3600_000).toISOString(), posts: {} } };
+  return state;
+}
+
+test("an image post goes out as an image with the same caption; text-only posts are left out", async () => {
+  const state = stateStartedEarlier();
+  const { target, containers, published } = fakeInstagram();
+  const source = fakeSource([post("text", 30, { media_type: "TEXT_POST", noMedia: true }), post("img", 20)]);
+  const result = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.deepEqual(result.map((r) => [r.sourceId, r.outcome, r.kind]), [["img", "posted", "image"]]);
+  assert.deepEqual(containers, [{ image_url: "https://cdn.threads/img.jpg", caption: "한국어 캡션 img" }]);
+  assert.deepEqual(published, ["c1"]);
+  assert.equal(state.instagram!.ko!.posts.img!.status, "posted");
+  assert.equal(state.instagram!.ko!.posts.img!.permalink, "https://www.instagram.com/p/ig-c1/");
+  assert.equal(state.instagram!.ko!.posts.text, undefined);
+  assert.equal(state.instagram!.ko!.lastPostAt, NOW.toISOString());
+
+  // Nothing posts twice.
+  const again = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.equal(again.length, 0);
+  assert.equal(published.length, 1);
+});
+
+test("a video becomes a Reel and several images a carousel", async () => {
+  const state = stateStartedEarlier();
+  const { target, containers } = fakeInstagram();
+  const source = fakeSource(
+    [post("vid", 50, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" }), post("car", 40, { media_type: "CAROUSEL_ALBUM", noMedia: true, children: { data: [{ id: "k1" }, { id: "k2" }] } })],
+    { k1: { media_type: "IMAGE", media_url: "https://cdn.threads/k1.jpg" }, k2: { media_type: "VIDEO", media_url: "https://cdn.threads/k2.mp4" } }
+  );
+  const result = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, { ...options, maxPerRun: 2 });
+  assert.deepEqual(result.map((r) => r.kind), ["reel", "carousel"]);
+  assert.deepEqual(containers, [
+    { media_type: "REELS", video_url: "https://cdn.threads/v.mp4", caption: "한국어 캡션 vid" },
+    { image_url: "https://cdn.threads/k1.jpg", is_carousel_item: true },
+    { media_type: "VIDEO", video_url: "https://cdn.threads/k2.mp4", is_carousel_item: true },
+    { media_type: "CAROUSEL", children: ["c2", "c3"], caption: "한국어 캡션 car" }
+  ]);
+});
+
+test("posts from before the Instagram step was turned on, and more than maxPerRun, wait", async () => {
+  const state = stateStartedEarlier();
+  const { target, published } = fakeInstagram();
+  const source = fakeSource([post("old", 180), post("a", 30), post("b", 20)]);
+  const result = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.deepEqual(result.map((r) => r.sourceId), ["a"]);
+  assert.equal(published.length, 1);
+});
+
+test("the first run only marks the start; nothing older goes out", async () => {
+  const state = newState(new Date(NOW.getTime() - 48 * 3600_000));
+  const { target, published } = fakeInstagram();
+  const result = await mirrorNewPosts(state, "ko", { source: fakeSource([post("a", 30)]), target, now: () => NOW }, options);
+  assert.equal(result.length, 0);
+  assert.equal(published.length, 0);
+  assert.equal(state.instagram!.ko!.startedAt, NOW.toISOString());
+});
+
+test("a dry run records the post without calling Instagram, so it never goes out later", async () => {
+  const state = stateStartedEarlier();
+  const source = fakeSource([post("a", 30)]);
+  const result = await mirrorNewPosts(state, "ko", { source, now: () => NOW }, { ...options, dryRun: true });
+  assert.deepEqual(result.map((r) => r.outcome), ["dry_run"]);
+  const { target, published } = fakeInstagram();
+  await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.equal(published.length, 0);
+});
+
+test("images are fitted first, and media Instagram cannot fetch is retried from copies", async () => {
+  const state = stateStartedEarlier();
+  const { target, containers } = fakeInstagram({ failUrl: (url) => url.startsWith("https://cdn.threads/") && url.endsWith(".mp4") });
+  const source = fakeSource([post("img", 30), post("vid", 20, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" })]);
+  const rehosted: string[] = [];
+  const deps = {
+    source,
+    target,
+    now: () => NOW,
+    fitImage: async (url: string) => (url.endsWith("img.jpg") ? "https://github.com/fitted.jpg" : undefined),
+    rehostMedia: async (url: string, type: "IMAGE" | "VIDEO") => {
+      rehosted.push(`${type} ${url}`);
+      return "https://github.com/copy.mp4";
+    }
+  };
+  const result = await mirrorNewPosts(state, "ko", deps, { ...options, maxPerRun: 2 });
+  assert.deepEqual(result.map((r) => r.outcome), ["posted", "posted"]);
+  assert.equal(containers[0]!.image_url, "https://github.com/fitted.jpg");
+  assert.deepEqual(rehosted, ["VIDEO https://cdn.threads/v.mp4"]);
+  assert.equal(containers[1]!.video_url, "https://github.com/copy.mp4");
+});
+
+test("a failure is retried once, then given up", async () => {
+  const state = stateStartedEarlier();
+  const { target } = fakeInstagram({ failUrl: () => true });
+  const source = fakeSource([post("a", 30)]);
+  const first = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.equal(first[0]!.outcome, "failed");
+  const second = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.equal(second[0]!.outcome, "gave_up");
+  const third = await mirrorNewPosts(state, "ko", { source, target, now: () => NOW }, options);
+  assert.equal(third.length, 0);
+});
+
+test("an interrupted publish is finished from its container, or recorded if it already went out", async () => {
+  for (const [status, publishes] of [["FINISHED", 1], ["PUBLISHED", 0]] as const) {
+    const state = stateStartedEarlier();
+    state.instagram!.ko!.posts.a = { status: "publishing", containerId: "c9", attempts: 0, sourceTimestamp: NOW.toISOString(), updatedAt: NOW.toISOString() };
+    const { target, containers, published } = fakeInstagram({ status });
+    const result = await mirrorNewPosts(state, "ko", { source: fakeSource([post("a", 30)]), target, now: () => NOW }, options);
+    assert.equal(result[0]!.outcome, "posted");
+    assert.equal(containers.length, 0);
+    assert.equal(published.length, publishes);
+    assert.equal(state.instagram!.ko!.posts.a!.status, "posted");
+  }
+});
+
+test("the queue takes liked older posts with media only, and releases one per slot", async () => {
+  const state = stateStartedEarlier();
+  const posts = [
+    post("liked", 60 * 24 * 30),
+    post("more", 60 * 24 * 20),
+    post("few", 60 * 24 * 10),
+    post("text", 60 * 24 * 5, { media_type: "TEXT_POST", noMedia: true }),
+    post("new", 30)
+  ];
+  const source = fakeSource(posts, {}, { liked: 12, more: 40, few: 3, text: 99, new: 50 });
+  const filled = await fillInstagramQueue(state, "ko", source, 10, NOW);
+  assert.equal(filled.added, 2);
+  assert.deepEqual(state.instagram!.ko!.queue!.map((q) => q.id), ["more", "liked"]);
+
+  const { target, published } = fakeInstagram();
+  const deps = { source, target, now: () => NOW };
+  const first = await releaseInstagramQueue(state, "ko", deps, options, schedule);
+  assert.deepEqual(first.map((r) => [r.sourceId, r.outcome, r.fromQueue]), [["more", "posted", true]]);
+  // The next one waits for the interval.
+  assert.equal((await releaseInstagramQueue(state, "ko", deps, options, schedule)).length, 0);
+  assert.equal(published.length, 1);
+  // Filling again does not queue what is already posted or queued.
+  assert.equal((await fillInstagramQueue(state, "ko", source, 10, NOW)).added, 0);
+});
+
+test("the queue keeps its distance from a new post and stays inside the hours", () => {
+  const state = stateStartedEarlier();
+  const bucket = state.instagram!.ko!;
+  bucket.queue = [{ id: "x", likes: 10, timestamp: minutesAgo(99999) }];
+  assert.equal(instagramSlotOpen(bucket, schedule, NOW), true);
+  bucket.lastPostAt = new Date(NOW.getTime() - 3600_000).toISOString();
+  assert.equal(instagramSlotOpen(bucket, schedule, NOW), false);
+  bucket.lastPostAt = undefined;
+  assert.equal(instagramSlotOpen(bucket, schedule, new Date("2026-12-16T15:00:00Z")), false); // midnight in Seoul
+});
+
+test("pruning keeps posted Instagram records and drops old other ones", () => {
+  const state = stateStartedEarlier();
+  const old = new Date(NOW.getTime() - 90 * 24 * 3600_000).toISOString();
+  state.instagram!.ko!.posts = {
+    p: { status: "posted", attempts: 0, sourceTimestamp: old, updatedAt: old },
+    s: { status: "skipped", attempts: 0, sourceTimestamp: old, updatedAt: old }
+  };
+  assert.deepEqual(Object.keys(pruneState(state, NOW).instagram!.ko!.posts), ["p"]);
+});
+
+test("the Instagram client sends the token as a header, never in the URL, and polls status_code", async () => {
+  const seen: Array<{ url: URL; init: RequestInit }> = [];
+  const replies: unknown[] = [{ user_id: "1784", username: "surfers.ai" }, { id: "c1" }, { status_code: "IN_PROGRESS" }, { status_code: "FINISHED" }, { id: "m1" }];
+  const fetchImpl = (async (input: URL | string, init?: RequestInit) => {
+    seen.push({ url: new URL(String(input)), init: init ?? {} });
+    return new Response(JSON.stringify(replies.shift()));
+  }) as typeof fetch;
+  const client = new InstagramClient("secret-ig", "https://graph.instagram.com/v27.0", fetchImpl, async () => {});
+  const id = await client.createContainer({ media_type: "REELS", video_url: "https://x/v.mp4", caption: "안녕" });
+  await client.waitForContainer(id);
+  assert.equal(await client.publish(id), "m1");
+  assert.equal(seen[0]!.url.pathname, "/v27.0/me");
+  assert.equal(seen[1]!.url.pathname, "/v27.0/1784/media");
+  assert.equal((seen[1]!.init.body as URLSearchParams).get("media_type"), "REELS");
+  assert.equal(seen[2]!.url.searchParams.get("fields"), "status_code,status");
+  assert.equal(seen[4]!.url.pathname, "/v27.0/1784/media_publish");
+  assert.equal((seen[4]!.init.body as URLSearchParams).get("creation_id"), "c1");
+  for (const { url, init } of seen) {
+    assert.doesNotMatch(url.toString(), /secret-ig/);
+    assert.equal((init.headers as Record<string, string>).authorization, "Bearer secret-ig");
+  }
+});
+
+test("Instagram errors do not leak the token, and refresh uses ig_refresh_token", async () => {
+  const fetchImpl = (async (input: URL | string) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/refresh_access_token") {
+      assert.equal(url.searchParams.get("grant_type"), "ig_refresh_token");
+      return new Response(JSON.stringify({ access_token: "new", expires_in: 5184000 }));
+    }
+    return new Response(JSON.stringify({ error: { message: "Invalid OAuth access token", code: 190 } }), { status: 400 });
+  }) as typeof fetch;
+  const client = new InstagramClient("secret-ig", undefined, fetchImpl);
+  await assert.rejects(client.me(), (error: Error) => !error.message.includes("secret-ig") && /Invalid OAuth/.test(error.message));
+  assert.equal((await refreshInstagramToken("secret-ig", undefined, fetchImpl)).access_token, "new");
+});
+
+test("tall screenshots and PNGs are padded into a JPEG Instagram accepts; fitting JPEGs are left alone", async () => {
+  const tall = await sharp({ create: { width: 600, height: 1300, channels: 3, background: "#123456" } }).png().toBuffer();
+  const out = await fitForInstagram(tall);
+  assert.equal(out.changed, true);
+  const meta = await sharp(out.bytes).metadata();
+  assert.equal(meta.format, "jpeg");
+  assert.ok(Math.abs(meta.width! / meta.height! - 0.8) < 0.01);
+  assert.equal(meta.height, 1300);
+
+  const wide = await sharp({ create: { width: 2000, height: 500, channels: 3, background: "#ffffff" } }).jpeg().toBuffer();
+  const wideOut = await sharp((await fitForInstagram(wide)).bytes).metadata();
+  assert.equal(wideOut.width, 1440);
+  assert.ok(Math.abs(wideOut.width! / wideOut.height! - 1.91) < 0.01);
+
+  const fine = await sharp({ create: { width: 1080, height: 1350, channels: 3, background: "#ffffff" } }).jpeg().toBuffer();
+  assert.equal((await fitForInstagram(fine)).changed, false);
+});
