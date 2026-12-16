@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chatgptPoolRedraw, createImageTranslator, redrawPrompt, type ImageTextDeps } from "./image-text.js";
+import sharp from "sharp";
+import { boxToPixels, createImageTranslator, layoutText, overlayRedraw, type ImageTextDeps, type TextReplacement } from "./image-text.js";
 
 function withFetch(handler: (url: string, init?: RequestInit) => Response, body: () => Promise<void>): Promise<void> {
   const original = globalThis.fetch;
@@ -12,23 +13,31 @@ function withFetch(handler: (url: string, init?: RequestInit) => Response, body:
 
 const jpeg = () => new Response(Buffer.from("jpeg-bytes"), { headers: { "content-type": "image/jpeg" } });
 
-test("an image with Korean text is redrawn by the pool and uploaded", async () => {
+const breaking: TextReplacement = {
+  korean: "속보",
+  english: "Breaking",
+  box: { x0: 250, y0: 400, x1: 750, y1: 600 },
+  textColor: "#000000",
+  bold: true
+};
+
+test("an image with Korean text is redrawn with its replacements and uploaded", async () => {
   const uploads: string[] = [];
   const deps: ImageTextDeps = {
-    findKoreanText: async () => [{ korean: "속보", english: "Breaking" }],
-    redraw: async (_image, prompt) => {
-      assert.match(prompt, /"속보" -> "Breaking"/);
-      return { bytes: Buffer.from("png"), mediaType: "image/png" };
+    findKoreanText: async () => [breaking],
+    redraw: async (_image, replacements) => {
+      assert.deepEqual(replacements, [breaking]);
+      return { bytes: Buffer.from("jpg"), mediaType: "image/jpeg" };
     },
     upload: async (image) => {
       uploads.push(image.mediaType);
-      return "https://github.com/copy.png";
+      return "https://github.com/copy.jpg";
     }
   };
   await withFetch(jpeg, async () => {
-    assert.equal(await createImageTranslator(deps)("https://cdn/x.jpg", "Post"), "https://github.com/copy.png");
+    assert.equal(await createImageTranslator(deps)("https://cdn/x.jpg", "Post"), "https://github.com/copy.jpg");
   });
-  assert.deepEqual(uploads, ["image/png"]);
+  assert.deepEqual(uploads, ["image/jpeg"]);
 });
 
 test("no Korean text, or any failure, keeps the original image", async () => {
@@ -37,36 +46,54 @@ test("no Korean text, or any failure, keeps the original image", async () => {
     findKoreanText: async () => [],
     redraw: async () => {
       calls.push("redraw");
-      throw new Error("pool down");
+      throw new Error("bad image");
     },
     upload: async () => "never"
   };
   await withFetch(jpeg, async () => {
     assert.equal(await createImageTranslator(base)("https://cdn/x.jpg", "Post"), undefined);
     assert.deepEqual(calls, [], "nothing to redraw");
-    const failing = { ...base, findKoreanText: async () => [{ korean: "가", english: "A" }] };
+    const failing = { ...base, findKoreanText: async () => [breaking] };
     assert.equal(await createImageTranslator(failing)("https://cdn/x.jpg", "Post"), undefined);
   });
 });
 
-test("the pool is called as an async job and polled until the image is done", async () => {
-  const seen: string[] = [];
-  await withFetch(
-    (url, init) => {
-      seen.push(`${init?.method ?? "GET"} ${url}`);
-      if (url.endsWith("/v1/images/generations")) {
-        const body = JSON.parse(String(init?.body)) as { async: boolean; reference: string };
-        assert.equal(body.async, true);
-        assert.match(body.reference, /^data:image\/jpeg;base64,/);
-        return Response.json({ id: "job_1" }, { status: 202 });
-      }
-      return Response.json({ status: "done", result: { data: [{ b64_json: Buffer.from("png").toString("base64") }] } });
-    },
-    async () => {
-      const redraw = chatgptPoolRedraw({ baseUrl: "https://pool", key: "k" });
-      const image = await redraw({ bytes: Buffer.from("jpeg"), mediaType: "image/jpeg" }, redrawPrompt([]));
-      assert.equal(image.bytes.toString(), "png");
-    }
-  );
-  assert.deepEqual(seen, ["POST https://pool/v1/images/generations", "GET https://pool/v1/jobs/job_1"]);
+test("boxes in thousandths become pixel rectangles inside the image, corners in any order", () => {
+  assert.deepEqual(boxToPixels({ x0: 0, y0: 0, x1: 1000, y1: 1000 }, 200, 100), { left: 0, top: 0, width: 200, height: 100 });
+  assert.deepEqual(boxToPixels({ x0: 600, y0: 500, x1: 400, y1: 400 }, 1000, 1000), { left: 400, top: 400, width: 200, height: 100 });
+});
+
+test("English matches the Korean letters' height and only shrinks or wraps when there is no room", () => {
+  const roomy = layoutText("Build succeeded", 40, 1000, true);
+  assert.deepEqual(roomy.lines, ["Build succeeded"]);
+  assert.equal(roomy.fontSize, 34);
+  const tight = layoutText("Can you code without bugs?", 40, 300, true);
+  assert.equal(tight.lines.length, 2);
+  assert.ok(tight.width <= 300);
+  const word = layoutText("Supercalifragilistic", 40, 200, false);
+  assert.deepEqual(word.lines, ["Supercalifragilistic"]);
+  assert.ok(word.width <= 200);
+});
+
+test("the overlay keeps the size and the pixels outside the boxes, and paints over the text", async () => {
+  const width = 200;
+  const height = 100;
+  // A blue picture with a white label in the middle where the Korean was.
+  const source = await sharp({ create: { width, height, channels: 3, background: "#2050c0" } })
+    .composite([{ input: { create: { width: 100, height: 20, channels: 3, background: "#ffffff" } }, left: 50, top: 40 }])
+    .jpeg()
+    .withMetadata({ exif: { IFD0: { Software: "source app" } } })
+    .toBuffer();
+  const out = await overlayRedraw({ bytes: source, mediaType: "image/jpeg" }, [
+    { korean: "속보", english: "Hi", box: { x0: 300, y0: 430, x1: 700, y1: 570 }, textColor: "#000000", bold: false }
+  ]);
+  assert.equal(out.mediaType, "image/jpeg");
+  const meta = await sharp(out.bytes).metadata();
+  assert.equal(meta.width, width);
+  assert.equal(meta.height, height);
+  assert.equal(meta.exif, undefined, "the copy carries no metadata from the source");
+  const { data } = await sharp(out.bytes).raw().toBuffer({ resolveWithObject: true });
+  const pixel = (x: number, y: number) => [...data.subarray((y * width + x) * 3, (y * width + x) * 3 + 3)];
+  const corner = pixel(5, 5);
+  assert.ok(corner[2]! > 150 && corner[0]! < 80, "outside the box is untouched");
 });
