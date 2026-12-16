@@ -1837,21 +1837,29 @@
       "targetId": "17957601924319698",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhAx-KHpToJ",
       "updatedAt": "2026-12-16T14:06:43.707Z"
+    },
+    "18151618885568071": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-12-16T14:11:17.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhAya7lB51Y",
+      "attempts": 0,
+      "reason": "A bare Korean slang/in-joke ('버복치 ㅋㅋ') with no context; its meaning disappears in English and there's nothing to rebuild without inventing facts.",
+      "updatedAt": "2026-12-16T14:16:24.228Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "RvrYpbnmIuk7o6vd4rBATAvKM/oQ5Lld6WGBkYNJn0TwvVyiScxjEXX7tU3RgRBd8bNvdaWAMOwNkpP5GxmSPPLFd6ul8HgyB+iIHN32i8gXU1W5pYIQtOsNWalE3YppDZeqy3IXrDSieiNnDzPI8QDyYWuES1vJ6Motsl1okAtfwfnxA/MoWgQ0wWUIqLwHdhTaPl2ccI9qFO2rogQ5MBYqL3+up9780FCbBJRufISmsG9CKtljADl5afdFX0eiKdarb3zjC515eaZGzh4W7YeURQrDwm1nBB29I4piYRMxFfl/KYw=",
+      "cipher": "M9xpQ33nPM+Tm/ILfr9VIlxhEcBfBNxPmQQYxQtycT2QvOPIuftYEklAz2RPb3h8I/tI7nzbUZSFIqEb/sVS9oFWSpppn9aclvphPcU9P0cNBf1I/1xuWJCDlqM4K8ZTOIy5bY/fKeLV464ih+61ThgsVLGd6sa8X3KnBG2THfoaJeGXrFIY1Dhx4vQHv6l6sB7zYO7wkaLNpZUwb6lwbTGad5CZW4Gv4N4nKLdaTDJm/hgIcYK3WnpzolTkolk0NEC8Ud84pbARVkIhtskSSSmL1eOTJK6tUkTOk1vWttKtX1KguE4=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "aKDMYZeZOrCUOFZljrciyIAdtcUXW0ejVOeEPBmRqBv8owK+C7Ad3j/HPnXSquufcRoQ8WfPNi3izaI8w6bWEI6fCwXETPtDwpRwX2vEhFONVfLwkDFj0eovOVDsNNJUM0+92paEH32y74YCU/HTlqot3+9cSfgI1uib2G1AObly3t3pdC0Yi7gfq17VvFOSMW13hxpRzBV5WBxdrI4EpUsRUEuO7ys8IZxjawTUiU2zk3FUUW1RzzCW3vDpPUmR3iNgerBNtVxx94fWtkUsQ03x/jakruPRof0X8oW2BEDFvM95DQ==",
+      "cipher": "nkzDb/13MGMgpmFNwD6s0wKZ5do85piNmPy2X70Z92ruw80Im+EZ+3pQ9yGkTXAlBt4CV0KAqkwDOHiFKyUxSAo6yAAlGW8kYZ6OBaA9ndD7FAdgMxQFUwAqal598wzPumaAMt/KTmv56nSa33+Y3Sr7J7TuO1aMPS1gjEhnk/9SONVqXsCEfIIJ1KuWTxDORJ6hkAbvzNpzhRTj0yrCaCiDS8F3xKzkm9b78fpDHHWXfLnn/MsBSENEQawpV/sjClZcDuF9Osm6KitNlTl0CiJhS5ShcbWBUzHTRmaxV5ioFa0MIw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-16T14:06:43.707Z",
+  "lastRunAt": "2026-12-16T14:16:24.228Z",
   "queue": [
     {
       "id": "18038133689854677",
