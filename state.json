@@ -1634,21 +1634,29 @@
       "targetId": "17980844339938469",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhAWVerlcCH",
       "updatedAt": "2026-12-16T10:05:30.753Z"
+    },
+    "18135608329704250": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-12-16T10:24:18.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhAYcazB0qj",
+      "attempts": 0,
+      "reason": "A one-line reaction to unseen context about a Korea-specific AI project ('모두의 AI') that wouldn't make sense to English readers.",
+      "updatedAt": "2026-12-16T10:25:30.729Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "x1o89/92Fe1LPRo03WFAwAMTmO/05wO3SWr5FdG/uOC75fHOy92A/2Z+0D6YX2kxCkhj4ktRYpqaFkqVXAcynBOHAWpfFL33uBAkkzZcnWTuYQKA+laIhcaNMcRhVo5rQ2TUy2OmAjIJCha+l1957f/HLzyUttdS0JetontRCxdqSu3pIRrRVy+OLQRW8gEsIH53hPzk571BmMTvdSnC1TAL/Vxu88jgma+pbNQHkwaPxDzd5RmYeNy8/gbxxru4E4fUhjg2vxLub72zuFBzhNMhMVHM2em0NH2jwbfoTJQyK900p9U=",
+      "cipher": "G6stVOpFZjv8e7I7awtWUwnhpZQrj1cRMK7Xavozg5y8GI+GtpYBZzzFsGJgTI5ayinnHXytf0eF3lys7iHru2c9rHZdpO7zu+K94qge+PsgS9V+9EVhMcK6uopqXl+mJFw7n81qavf4GuUlkTusGa+zuJ+ouEUYnDYjGQwlkCUActWM0138UFX/MNvjl2JbVgehSkaEx2HprSU80LNDnDilx2lmJMXzdGBR4Y8zS3ek1QNrBRfoCq3P9T3xB2x1z0J/K5dcYdiC3OSwcJdXLJO07hFca8jte71MW2De1Rjr9eTkf64=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "8Q35jOR04PvKOGA/M8A2LOI6HJ0KlU45tD31qpEkCaNMnJsVjdUq0bVbx/MngMWsFAzj2PyCcaEuq6NpMM3RT3Yp+yiudW+rd5XPZalP4Soc1OtOhqPl0ibSGU4HogPF1e9PvYRgs4K6RFDnPT0rpun8LxwXJmbdMEP3M8oIF8+ErI/Lf2hILgyuXEmkxN8ViFwkBYpwbX0XWJuk748xYbldnSxmS7KLJp7oGbyd2V9+yR9algFZit2A4ZlMb8L0TlEJekg6l72x95lz70cKGlQU8tpzY/fnbs+9SRfEADgzzUBDPQ==",
+      "cipher": "tVBbKJnwXH+4W4I1fJfLhYztXvg19ueeM88QGWRb9M4qgJuStj+6hDjr5ZvkxnPt5J97RJg9OfyS7MyNwVlH4FrKXsexmVwuEgdvXo6HHX3ARqCsjLidkJFTJNZyg8HM06cHUfL2BYZles3/tPewi1TL53Hmw3oJd/lA96JxWWgqMYjiJ1x+v35H/YFIXbVl6ILlwSVOC/Paqv8JGOdaX7y4MpNxzn3XW0dxIyd9hfkE6+CpVCnbUWxtu5EZhaHsj7IThwoqC9oXmJMKNB7U6cmt/Xx/BgYmBiYZKHKYrt5kvw7tag==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-16T10:15:29.039Z",
+  "lastRunAt": "2026-12-16T10:25:30.729Z",
   "queue": [
     {
       "id": "18076369406493585",
