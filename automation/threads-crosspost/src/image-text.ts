@@ -1,6 +1,7 @@
-// Translates Korean text inside images: Claude finds each piece of text, where it sits and the
-// English for it, and the English is painted over the original pixels here, so the copy is the
-// same photo with new lettering, not an AI-generated image. The copy goes up as a release asset.
+// Translates Korean text inside images. A picture of a screen is rebuilt as a clean English
+// screenshot (screen-recreate.ts). Anything else gets the overlay: Claude finds each piece of
+// text, where it sits and the English for it, and the English is painted over the original
+// pixels here. Neither is an AI-generated image. The copy goes up as a release asset.
 // Any failure keeps the original image, so a post is never held up by this step.
 
 import Anthropic from "@anthropic-ai/sdk";
@@ -33,6 +34,8 @@ export type ImageTextDeps = {
   findKoreanText(image: LoadedImage, englishPost: string): Promise<TextReplacement[]>;
   /** The same image with the text replaced. */
   redraw(image: LoadedImage, replacements: TextReplacement[]): Promise<LoadedImage>;
+  /** A clean English screenshot rebuilt from a picture of a screen; undefined when it is not one. */
+  recreateScreen?(image: LoadedImage, englishPost: string): Promise<LoadedImage | undefined>;
   /** A public URL Threads can fetch. */
   upload(image: LoadedImage): Promise<string>;
   log?: (message: string) => void;
@@ -55,9 +58,20 @@ export function createImageTranslator(deps: ImageTextDeps) {
       const image = { bytes, mediaType };
       const replacements = await deps.findKoreanText(image, englishPost);
       if (replacements.length === 0) return undefined;
-      const redrawn = await deps.redraw(image, replacements);
+      // A screen is rebuilt as a fresh screenshot; anything else, or a failed rebuild, gets the overlay.
+      const screen = deps.recreateScreen
+        ? await deps.recreateScreen(image, englishPost).catch((error: unknown) => {
+            log(`Screen rebuild failed, painting over instead: ${error instanceof Error ? error.message : error}`);
+            return undefined;
+          })
+        : undefined;
+      const redrawn = screen ?? (await deps.redraw(image, replacements));
       const copy = await deps.upload(redrawn);
-      log(`Translated ${replacements.length} piece(s) of Korean text in an image.`);
+      log(
+        screen
+          ? `Rebuilt a screen image as an English screenshot.`
+          : `Translated ${replacements.length} piece(s) of Korean text in an image.`
+      );
       return copy;
     } catch (error) {
       log(`Kept the original image: ${error instanceof Error ? error.message : error}`);
