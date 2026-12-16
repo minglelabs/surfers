@@ -5,7 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { fillQueue, releaseFromQueue, runCrosspost, type CrosspostOptions, type RunReport } from "./crosspost.js";
 import { loadEnv, requireValue, type CrosspostEnv } from "./env.js";
 import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } from "./localize.js";
-import { chatgptPoolRedraw, claudeKoreanTextFinder, createImageTranslator } from "./image-text.js";
+import { claudeKoreanTextFinder, createImageTranslator, overlayRedraw } from "./image-text.js";
 import { githubReleaseHost } from "./media-host.js";
 import { loadState, newState, pruneState, saveState } from "./state.js";
 import { threadsLength } from "./text.js";
@@ -106,12 +106,12 @@ async function run(env: CrosspostEnv): Promise<number> {
   }
 
   const mediaHost = githubReleaseHost(process.env.GITHUB_REPOSITORY);
-  // Korean text in images is redrawn in English by the ChatGPT pool, when its key is set.
+  // Korean text in images is painted over in English on the original pixels (no AI redraw).
   const translateImage =
-    mediaHost && env.chatgptPool
+    mediaHost
       ? createImageTranslator({
           findKoreanText: claudeKoreanTextFinder(new Anthropic(), env.model),
-          redraw: chatgptPoolRedraw(env.chatgptPool),
+          redraw: overlayRedraw,
           upload: (image) => mediaHost.upload(image.bytes, image.mediaType),
           log: console.log
         })
@@ -168,7 +168,7 @@ function formatReport(report: RunReport, dryRun: boolean): string {
     lines.push(`### ${item.outcome}: ${item.sourcePermalink ?? item.sourceId}`);
     if (item.targetPermalink) lines.push(`English post: ${item.targetPermalink}`);
     if (item.englishLength !== undefined) lines.push(`Length: ${item.englishLength}/500`);
-    if (item.imagesTranslated) lines.push(`Images with Korean text redrawn in English: ${item.imagesTranslated}`);
+    if (item.imagesTranslated) lines.push(`Images with Korean text replaced in English: ${item.imagesTranslated}`);
     if (item.reason) lines.push(`Reason: ${item.reason}`);
     if (item.englishText) lines.push("", "```text", item.englishText, "```");
     lines.push("");
