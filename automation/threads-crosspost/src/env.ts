@@ -46,6 +46,20 @@ const envSchema = z.object({
   CROSSPOST_QUEUE_TIME_ZONE: z.string().default("America/New_York"),
   /** Set true to hold new posts until the queue's hours (US daytime). Off: they go out as soon as the Korean post does. */
   CROSSPOST_HOLD_NEW_POSTS: booleanish.default(false),
+  INSTAGRAM_KO_TOKEN: optionalString,
+  INSTAGRAM_EN_TOKEN: optionalString,
+  INSTAGRAM_API_BASE: z.string().url().default("https://graph.instagram.com/v27.0"),
+  /** "true" keeps Instagram in preview even when Threads posts for real. Otherwise it follows CROSSPOST_DRY_RUN. */
+  INSTAGRAM_DRY_RUN: booleanish.optional(),
+  INSTAGRAM_MAX_PER_RUN: z.coerce.number().int().positive().default(1),
+  INSTAGRAM_FILL_QUEUE: optionalString
+    .transform((value) => (value === undefined ? undefined : Number(value)))
+    .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
+  INSTAGRAM_QUEUE_INTERVAL_HOURS: z.coerce.number().positive().default(5),
+  INSTAGRAM_QUEUE_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
+  INSTAGRAM_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(22),
+  INSTAGRAM_QUEUE_TIME_ZONE_KO: z.string().default("Asia/Seoul"),
+  INSTAGRAM_QUEUE_TIME_ZONE_EN: z.string().default("America/New_York"),
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
   CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
 });
@@ -73,6 +87,15 @@ export type CrosspostEnv = {
   fillQueueEnglish?: number | undefined;
   queue: { intervalHours: number; startHour: number; endHour: number; timeZone: string };
   holdNewPosts: boolean;
+  instagram: {
+    koToken?: string | undefined;
+    enToken?: string | undefined;
+    apiBase: string;
+    dryRun: boolean;
+    maxPerRun: number;
+    fillQueue?: number | undefined;
+    queue: { intervalHours: number; startHour: number; endHour: number; timeZones: { ko: string; en: string } };
+  };
   stateFile: string;
   styleGuideFile: string;
 };
@@ -115,6 +138,20 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
       timeZone: parsed.CROSSPOST_QUEUE_TIME_ZONE
     },
     holdNewPosts: parsed.CROSSPOST_HOLD_NEW_POSTS,
+    instagram: {
+      koToken: parsed.INSTAGRAM_KO_TOKEN,
+      enToken: parsed.INSTAGRAM_EN_TOKEN,
+      apiBase: parsed.INSTAGRAM_API_BASE.replace(/\/$/, ""),
+      dryRun: parsed.CROSSPOST_DRY_RUN || parsed.INSTAGRAM_DRY_RUN === true,
+      maxPerRun: parsed.INSTAGRAM_MAX_PER_RUN,
+      fillQueue: parsed.INSTAGRAM_FILL_QUEUE,
+      queue: {
+        intervalHours: parsed.INSTAGRAM_QUEUE_INTERVAL_HOURS,
+        startHour: parsed.INSTAGRAM_QUEUE_START_HOUR,
+        endHour: parsed.INSTAGRAM_QUEUE_END_HOUR,
+        timeZones: { ko: parsed.INSTAGRAM_QUEUE_TIME_ZONE_KO, en: parsed.INSTAGRAM_QUEUE_TIME_ZONE_EN }
+      }
+    },
     stateFile: path.resolve(parsed.CROSSPOST_STATE_FILE),
     styleGuideFile: path.resolve(parsed.CROSSPOST_STYLE_GUIDE)
   };

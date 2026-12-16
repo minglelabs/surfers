@@ -26,6 +26,10 @@ on:
         description: "Queue the global account's own past posts with at least this many likes, to post them again a few a day (only fills the queue)"
         required: false
         default: ""
+      instagram_queue_min_likes:
+        description: "Queue every older Threads post with media and at least this many likes for Instagram; they go out a few a day (only fills the queue)"
+        required: false
+        default: ""
       dry_run:
         description: "Preview only, post nothing (default: repository variable THREADS_CROSSPOST_DRY_RUN)"
         type: choice
@@ -92,6 +96,12 @@ jobs:
           CROSSPOST_MAX_AGE_HOURS: ${{ inputs.hours || '24' }}
           CROSSPOST_FILL_QUEUE: ${{ inputs.queue_min_likes }}
           CROSSPOST_FILL_QUEUE_EN: ${{ inputs.queue_global_min_likes }}
+          # Instagram is skipped for an account whose token secret is not set.
+          INSTAGRAM_KO_TOKEN: ${{ secrets.INSTAGRAM_KO_TOKEN }}
+          INSTAGRAM_EN_TOKEN: ${{ secrets.INSTAGRAM_EN_TOKEN }}
+          INSTAGRAM_FILL_QUEUE: ${{ inputs.instagram_queue_min_likes }}
+          # "true" previews Instagram only, even while Threads posts for real.
+          INSTAGRAM_DRY_RUN: ${{ vars.INSTAGRAM_DRY_RUN }}
           # Media that Threads cannot fetch from its CDN is copied to a release asset (media-host.ts).
           GH_TOKEN: ${{ github.token }}
         run: pnpm crosspost

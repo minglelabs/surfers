@@ -33,12 +33,44 @@ export type CrosspostState = {
   startedAt: string;
   lastRunAt?: string | undefined;
   posts: Record<string, PostRecord>;
-  /** Refreshed Threads tokens, encrypted (see tokens.ts). */
-  tokens?: Partial<Record<"ko" | "en", StoredToken>> | undefined;
+  /** Refreshed Threads ("ko", "en") and Instagram ("ig_ko", "ig_en") tokens, encrypted (see tokens.ts). */
+  tokens?: Partial<Record<TokenAccount, StoredToken>> | undefined;
   /** Older posts to cross-post on a schedule, most liked first. */
   queue?: QueuedPost[] | undefined;
   /** When the last post from the queue went out. */
   lastQueuedPostAt?: string | undefined;
+  /** Threads posts mirrored to Instagram, per account (see instagram.ts). */
+  instagram?: Partial<Record<InstagramAccount, InstagramState>> | undefined;
+};
+
+export type TokenAccount = "ko" | "en" | "ig_ko" | "ig_en";
+
+/** The Korean Threads account goes to the Korean Instagram account, the English one to the English. */
+export type InstagramAccount = "ko" | "en";
+
+export type InstagramStatus = "posted" | "skipped" | "dry_run" | "failed" | "gave_up" | "publishing";
+
+export type InstagramRecord = {
+  status: InstagramStatus;
+  sourceTimestamp: string;
+  sourcePermalink?: string | undefined;
+  attempts: number;
+  containerId?: string | undefined;
+  mediaId?: string | undefined;
+  permalink?: string | undefined;
+  reason?: string | undefined;
+  updatedAt: string;
+};
+
+export type InstagramState = {
+  /** Threads posts published before this moment only reach Instagram through the queue. */
+  startedAt: string;
+  /** Keyed by the Threads post id. */
+  posts: Record<string, InstagramRecord>;
+  /** Older liked posts waiting to go out a few a day, most liked first. */
+  queue?: QueuedPost[] | undefined;
+  /** When anything last went out on this Instagram account; the queue keeps its distance from it. */
+  lastPostAt?: string | undefined;
 };
 
 /**
@@ -80,10 +112,17 @@ export function newState(startedAt: Date): CrosspostState {
 
 export function pruneState(state: CrosspostState, now: Date): CrosspostState {
   const cutoff = now.getTime() - RETENTION_DAYS * 24 * 60 * 60 * 1000;
-  const posts = Object.fromEntries(
-    Object.entries(state.posts).filter(
-      ([, record]) => record.status === "posted" || new Date(record.updatedAt).getTime() >= cutoff
-    )
-  );
-  return { ...state, posts };
+  const keep = <T extends { status: string; updatedAt: string }>(records: Record<string, T>) =>
+    Object.fromEntries(
+      Object.entries(records).filter(
+        ([, record]) => record.status === "posted" || new Date(record.updatedAt).getTime() >= cutoff
+      )
+    );
+  const pruned: CrosspostState = { ...state, posts: keep(state.posts) };
+  if (state.instagram) {
+    pruned.instagram = Object.fromEntries(
+      Object.entries(state.instagram).map(([account, bucket]) => [account, { ...bucket, posts: keep(bucket.posts) }])
+    );
+  }
+  return pruned;
 }

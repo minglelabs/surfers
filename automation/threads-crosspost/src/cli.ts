@@ -7,8 +7,18 @@ import { loadEnv, requireValue, type CrosspostEnv } from "./env.js";
 import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } from "./localize.js";
 import { claudeKoreanTextFinder, createImageTranslator, overlayRedraw } from "./image-text.js";
 import { claudeScreenRecreator, renderScreen } from "./screen-recreate.js";
-import { githubReleaseHost } from "./media-host.js";
-import { loadState, newState, pruneState, saveState } from "./state.js";
+import { githubReleaseHost, type MediaHost } from "./media-host.js";
+import { InstagramClient, refreshInstagramToken } from "./instagram-api.js";
+import {
+  fillInstagramQueue,
+  mirrorNewPosts,
+  releaseInstagramQueue,
+  type InstagramDeps,
+  type InstagramOptions,
+  type InstagramProcessed
+} from "./instagram.js";
+import { download, fitForInstagram } from "./instagram-media.js";
+import { loadState, newState, pruneState, saveState, type CrosspostState, type InstagramAccount, type TokenAccount } from "./state.js";
 import { threadsLength } from "./text.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
 import { parseStateKey, resolveToken } from "./tokens.js";
@@ -19,7 +29,7 @@ const USAGE = `Usage: tsx src/cli.ts <command>
   preview --text "..."     Show the English version of a Korean text (no Threads tokens needed)
   preview --file post.txt  Same, reading the text from a file
   preview --recent 5       Show English versions of the 5 latest Korean posts (needs THREADS_KO_TOKEN; posts nothing)
-  token-check              Show which accounts THREADS_KO_TOKEN / THREADS_EN_TOKEN belong to
+  token-check              Show which accounts THREADS_KO_TOKEN / THREADS_EN_TOKEN / INSTAGRAM_*_TOKEN belong to
   token-exchange --token <short-lived token>
                            Exchange a 1-hour token for a 60-day token (needs THREADS_APP_SECRET)`;
 
@@ -64,14 +74,17 @@ async function run(env: CrosspostEnv): Promise<number> {
   if (!key) {
     console.log("CROSSPOST_STATE_KEY is not set, so tokens are not refreshed and expire after 60 days.");
   }
-  const token = async (account: "ko" | "en", secretToken: string): Promise<string> => {
+  const token = async (account: TokenAccount, secretToken: string): Promise<string> => {
     const value = await resolveToken({
       account,
       secretToken,
       state,
       key,
       now,
-      refresh: (current) => refreshLongLivedToken(current, env.threadsApiBase),
+      refresh: (current) =>
+        account.startsWith("ig_")
+          ? refreshInstagramToken(current, env.instagram.apiBase)
+          : refreshLongLivedToken(current, env.threadsApiBase),
       log: console.log
     });
     if (process.env.GITHUB_ACTIONS && value !== secretToken) {
@@ -83,10 +96,14 @@ async function run(env: CrosspostEnv): Promise<number> {
   // Resolve the English token even in a dry run, so it keeps being refreshed.
   const enToken = env.enToken ? await token("en", env.enToken) : undefined;
   const target = env.dryRun ? undefined : new ThreadsClient(requireValue(enToken, "THREADS_EN_TOKEN"), env.threadsApiBase);
+  const instagramTokens: Partial<Record<InstagramAccount, string>> = {};
+  if (env.instagram.koToken) instagramTokens.ko = await token("ig_ko", env.instagram.koToken);
+  if (env.instagram.enToken) instagramTokens.en = await token("ig_en", env.instagram.enToken);
   await saveState(env.stateFile, state);
 
   const englishReader = enToken ? new ThreadsClient(enToken, env.threadsApiBase) : undefined;
-  if (env.fillQueue !== undefined || env.fillQueueEnglish !== undefined) {
+  const threadsFor = { ko: source, en: englishReader };
+  if (env.fillQueue !== undefined || env.fillQueueEnglish !== undefined || env.instagram.fillQueue !== undefined) {
     const lines = ["## Threads cross-post queue", ""];
     if (env.fillQueue !== undefined) {
       const filled = await fillQueue(state, source, env.fillQueue, "ko");
@@ -96,10 +113,28 @@ async function run(env: CrosspostEnv): Promise<number> {
       const filled = await fillQueue(state, requireValue(englishReader, "THREADS_EN_TOKEN"), env.fillQueueEnglish, "en");
       lines.push(`English account: scanned ${filled.scanned} posts, queued ${filled.added} past posts with at least ${env.fillQueueEnglish} likes to post again.`);
     }
+    if (env.fillQueue !== undefined || env.fillQueueEnglish !== undefined) {
+      lines.push(
+        `${state.queue?.length ?? 0} now waiting. One goes out every ${env.queue.intervalHours}h between ${env.queue.startHour}:00 and ${env.queue.endHour}:00 (${env.queue.timeZone}), Korean and English taking turns, most liked first.`
+      );
+    }
+    if (env.instagram.fillQueue !== undefined) {
+      const minLikes = env.instagram.fillQueue;
+      for (const account of ["ko", "en"] as const) {
+        const name = account === "ko" ? "Korean" : "English";
+        const reader = threadsFor[account];
+        if (!instagramTokens[account] || !reader) {
+          lines.push(`${name} Instagram: skipped (INSTAGRAM_${account.toUpperCase()}_TOKEN${reader ? "" : " or THREADS_EN_TOKEN"} is not set).`);
+          continue;
+        }
+        const filled = await fillInstagramQueue(state, account, reader, minLikes, now);
+        const q = env.instagram.queue;
+        lines.push(
+          `${name} Instagram: scanned ${filled.scanned} Threads posts, queued ${filled.added} with media and at least ${minLikes} likes; ${filled.total} waiting. One goes out every ${q.intervalHours}h between ${q.startHour}:00 and ${q.endHour}:00 (${q.timeZones[account]}), most liked first.`
+        );
+      }
+    }
     await saveState(env.stateFile, state);
-    lines.push(
-      `${state.queue?.length ?? 0} now waiting. One goes out every ${env.queue.intervalHours}h between ${env.queue.startHour}:00 and ${env.queue.endHour}:00 (${env.queue.timeZone}), Korean and English taking turns, most liked first.`
-    );
     const summary = lines.join("\n");
     console.log(summary);
     if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
@@ -153,17 +188,107 @@ async function run(env: CrosspostEnv): Promise<number> {
     }
   }
   await saveState(env.stateFile, state);
+  const regularRun = !env.onlyPost && env.minLikes === undefined;
+  const instagram = await runInstagram(env, state, threadsFor, instagramTokens, mediaHost, now, regularRun);
+  report.newFailures += instagram.failures;
+  await saveState(env.stateFile, state);
   await mediaHost?.cleanup();
   if (state.queue?.length) {
     report.queued = state.queue.length;
   }
 
-  const summary = formatReport(report, env.dryRun);
+  const summary = `${formatReport(report, env.dryRun)}\n${instagram.summary}`;
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) {
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
   }
   return report.newFailures > 0 ? 1 : 0;
+}
+
+/** Mirrors Threads posts with media to Instagram, per account, when its token is set. */
+async function runInstagram(
+  env: CrosspostEnv,
+  state: CrosspostState,
+  threadsFor: Record<InstagramAccount, ThreadsClient | undefined>,
+  tokens: Partial<Record<InstagramAccount, string>>,
+  mediaHost: MediaHost | undefined,
+  now: Date,
+  regularRun: boolean
+): Promise<{ summary: string; failures: number }> {
+  const dryRun = env.instagram.dryRun;
+  const lines = [`## Instagram${dryRun ? " (dry run: nothing was posted)" : ""}`, ""];
+  let failures = 0;
+  const options: InstagramOptions = {
+    dryRun,
+    minAgeMinutes: env.minAgeMinutes,
+    maxAgeHours: env.maxAgeHours,
+    maxPerRun: env.instagram.maxPerRun,
+    maxAttempts: env.maxAttempts
+  };
+  const fitImage = mediaHost
+    ? async (url: string) => {
+        const fitted = await fitForInstagram((await download(url)).bytes);
+        return fitted.changed ? mediaHost.upload(fitted.bytes, "image/jpeg") : undefined;
+      }
+    : undefined;
+  const rehostMedia = mediaHost
+    ? async (url: string, type: "IMAGE" | "VIDEO") => {
+        if (type === "VIDEO") return mediaHost.rehost(url);
+        return mediaHost.upload((await fitForInstagram((await download(url)).bytes)).bytes, "image/jpeg");
+      }
+    : undefined;
+
+  for (const account of ["ko", "en"] as const) {
+    const name = account === "ko" ? "Korean" : "English";
+    const secret = `INSTAGRAM_${account.toUpperCase()}_TOKEN`;
+    const token = tokens[account];
+    const source = threadsFor[account];
+    if (!token) {
+      console.log(`${name} Instagram: ${secret} is not set, skipping.`);
+      continue;
+    }
+    if (!source) {
+      console.log(`${name} Instagram: THREADS_EN_TOKEN is not set, so there is nothing to mirror. Skipping.`);
+      continue;
+    }
+    try {
+      const client = new InstagramClient(token, env.instagram.apiBase);
+      const me = await client.me();
+      const deps: InstagramDeps = {
+        source,
+        target: dryRun ? undefined : client,
+        fitImage,
+        rehostMedia,
+        now: () => now,
+        persist: (next) => saveState(env.stateFile, next)
+      };
+      const processed: InstagramProcessed[] = await mirrorNewPosts(state, account, deps, options);
+      // Queued older posts go out only on regular live runs, so a preview never uses them up.
+      if (!dryRun && regularRun) {
+        const schedule = { ...env.instagram.queue, timeZone: env.instagram.queue.timeZones[account] };
+        processed.push(...(await releaseInstagramQueue(state, account, deps, options, schedule)));
+      }
+      const waiting = state.instagram?.[account]?.queue?.length ?? 0;
+      lines.push(`### ${name} (@${me.username ?? me.user_id})`);
+      if (processed.length === 0) lines.push("No new Threads posts with media.");
+      for (const item of processed) {
+        if (item.outcome === "failed" || item.outcome === "gave_up") failures++;
+        const kind = item.kind ? ` ${item.kind}` : "";
+        lines.push(`- ${item.outcome}${kind}${item.fromQueue ? " (from the queue)" : ""}: ${item.sourcePermalink ?? item.sourceId}`);
+        if (item.permalink) lines.push(`  Instagram: ${item.permalink}`);
+        if (item.reason) lines.push(`  Reason: ${item.reason}`);
+      }
+      if (waiting) lines.push(`${waiting} older post(s) queued for Instagram.`);
+      lines.push("");
+    } catch (error) {
+      // A bad or expired Instagram token must not stop the Threads cross-post.
+      const message = error instanceof Error ? error.message : String(error);
+      console.log(`::warning::${name} Instagram step failed: ${message}`);
+      lines.push(`### ${name}`, `Instagram step failed: ${message}`, "");
+    }
+  }
+  if (lines.length === 2) lines.push("Skipped: no INSTAGRAM_KO_TOKEN / INSTAGRAM_EN_TOKEN secret.");
+  return { summary: lines.join("\n"), failures };
 }
 
 function formatReport(report: RunReport, dryRun: boolean): string {
@@ -241,6 +366,25 @@ async function preview(env: CrosspostEnv, args: string[]): Promise<number> {
 
 async function tokenCheck(env: CrosspostEnv): Promise<number> {
   let ok = true;
+  for (const [name, token] of [
+    ["INSTAGRAM_KO_TOKEN", env.instagram.koToken],
+    ["INSTAGRAM_EN_TOKEN", env.instagram.enToken]
+  ] as const) {
+    if (!token) {
+      console.log(`${name}: not set (Instagram for this account is skipped)`);
+      continue;
+    }
+    try {
+      const client = new InstagramClient(token, env.instagram.apiBase);
+      const me = await client.me();
+      const limit = await client.publishingLimit().catch(() => undefined);
+      const quota = limit ? `, can publish (${limit.quota_usage ?? 0}/${limit.config?.quota_total ?? "?"} posts used in 24h)` : "";
+      console.log(`${name}: @${me.username ?? me.user_id}${quota}`);
+    } catch (error) {
+      ok = false;
+      console.log(`${name}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
   for (const [name, token] of [
     ["THREADS_KO_TOKEN", env.koToken],
     ["THREADS_EN_TOKEN", env.enToken]
