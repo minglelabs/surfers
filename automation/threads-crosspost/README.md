@@ -49,6 +49,32 @@ Threads 글 중 **사진·영상이 있는 글**은 같은 캡션으로 인스�
 
 토큰은 Threads 토큰처럼 일주일마다 자동으로 60일씩 연장되어 `state.json`에 암호화돼 보관됩니다(`CROSSPOST_STATE_KEY` 필요). 토큰이 맞는 계정인지는 로컬 `.env`에 `INSTAGRAM_KO_TOKEN`을 넣고 `pnpm token:check`로 확인할 수 있습니다.
 
+## 링크드인 자동 게시
+
+@surfers.ai(한국어) Threads에 새로 올린 글을 운영자 링크드인 프로필에도 그대로 올립니다. 시크릿 `LINKEDIN_TOKEN`이 있을 때만 돕니다.
+
+- **내용**: 글 본문에 우리 계정이 그 아래 이어 단 답글(링크 등 스레드 나머지)을 붙여 한 게시물로 올립니다. "팔로우하고 매일 AI…" 줄이나 👇만 있는 줄은 뺍니다. 링크드인 한도인 3,000자까지만 씁니다. 답글을 읽으려면 Threads 토큰에 `threads_read_replies` 권한이 필요하고, 없으면 본문만 올라갑니다.
+- **미디어**: 글만 있는 글도 올립니다. 사진 1장 → 사진, 여러 장 → 여러 장 게시물(최대 20장), 영상 → 영상. 링크드인은 사진과 영상을 한 게시물에 못 섞어서, 섞인 캐러셀은 사진만 올립니다.
+- **새 글만**: 토큰을 넣은 뒤 올라온 글부터, 올린 지 15분 지난 뒤(스레드 답글까지 달리도록) 실행마다 최대 1개씩 올립니다. 그 전 글은 올리지 않습니다(과거 인기 글은 이미 손으로 2027년 1월 초까지 예약해 둠).
+- **미리보기**: Threads가 미리보기 모드면 링크드인도 미리보기입니다. 링크드인만 미리보려면 저장소 변수 `LINKEDIN_DRY_RUN`을 `true`로 두세요.
+- 올린 기록은 `state.json`에 남아 두 번 올라가지 않습니다. 게시 도중 실행이 끊긴 글은 중복을 막으려고 다시 올리지 않고, 실행 요약에 "손으로 확인하라"고 남깁니다. 토큰이 잘못되거나 만료돼도 Threads 크로스포스트는 그대로 돕니다.
+
+### 링크드인 토큰 만들기
+
+링크드인 토큰은 **60일**짜리이고 자동 연장이 안 됩니다(연장은 링크드인 파트너 전용). 두 달마다 아래 4~5번만 다시 하면 됩니다.
+
+1. [linkedin.com/developers/apps](https://www.linkedin.com/developers/apps) → **Create app**. 앱 이름(예: Surfers Crosspost)과 **LinkedIn Page**(회사 페이지, 앱 소유 표시용)를 넣습니다. 페이지가 없으면 먼저 만들어야 합니다.
+2. 앱의 **Products** 탭에서 **Share on LinkedIn**과 **Sign In with LinkedIn using OpenID Connect**를 **Request access** 합니다. 둘 다 심사 없이 바로 추가됩니다.
+3. **Auth** 탭에서 OAuth 2.0 scopes에 `openid`, `profile`, `w_member_social`이 보이는지 확인합니다.
+4. [OAuth 2.0 token generator](https://www.linkedin.com/developers/tools/oauth/token-generator)에서 이 앱을 고르고 위 세 권한에 체크한 뒤 **Request access token** → 링크드인 로그인·허용. 토큰이 나오면 복사만 해 두세요.
+5. 저장소 시크릿으로 넣습니다(입력한 값은 화면에 안 보입니다).
+
+   ```bash
+   gh secret set LINKEDIN_TOKEN --repo minglelabs/surfers
+   ```
+
+6. 다음 실행(10분 이내)부터 새 글이 링크드인에도 올라갑니다. 토큰이 누구 것인지는 로컬 `.env`에 `LINKEDIN_TOKEN`을 넣고 `pnpm token:check`로 확인할 수 있습니다.
+
 말투나 기준은 [`prompts/style-guide.md`](prompts/style-guide.md)에서 바꿉니다. 예시를 바꾸거나 추가하는 게 가장 효과가 큽니다. 영어 예시는 450자 이하로 써야 하며, 테스트가 이를 검사합니다.
 
 ## 처음 설정 (한 번만)

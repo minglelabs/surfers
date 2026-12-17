@@ -18,6 +18,9 @@ import {
   type InstagramProcessed
 } from "./instagram.js";
 import { download, fitForInstagram } from "./instagram-media.js";
+import { LinkedInClient } from "./linkedin-api.js";
+import { mirrorToLinkedIn, type LinkedInDeps, type LinkedInProcessed } from "./linkedin.js";
+import sharp from "sharp";
 import { loadState, newState, pruneState, saveState, type CrosspostState, type InstagramAccount, type TokenAccount } from "./state.js";
 import { threadsLength } from "./text.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
@@ -29,7 +32,7 @@ const USAGE = `Usage: tsx src/cli.ts <command>
   preview --text "..."     Show the English version of a Korean text (no Threads tokens needed)
   preview --file post.txt  Same, reading the text from a file
   preview --recent 5       Show English versions of the 5 latest Korean posts (needs THREADS_KO_TOKEN; posts nothing)
-  token-check              Show which accounts THREADS_KO_TOKEN / THREADS_EN_TOKEN / INSTAGRAM_*_TOKEN belong to
+  token-check              Show which accounts THREADS_KO_TOKEN / THREADS_EN_TOKEN / INSTAGRAM_*_TOKEN / LINKEDIN_TOKEN belong to
   token-exchange --token <short-lived token>
                            Exchange a 1-hour token for a 60-day token (needs THREADS_APP_SECRET)`;
 
@@ -192,12 +195,15 @@ async function run(env: CrosspostEnv): Promise<number> {
   const instagram = await runInstagram(env, state, threadsFor, instagramTokens, mediaHost, now, regularRun);
   report.newFailures += instagram.failures;
   await saveState(env.stateFile, state);
+  const linkedin = await runLinkedIn(env, state, source, now);
+  report.newFailures += linkedin.failures;
+  await saveState(env.stateFile, state);
   await mediaHost?.cleanup();
   if (state.queue?.length) {
     report.queued = state.queue.length;
   }
 
-  const summary = `${formatReport(report, env.dryRun)}\n${instagram.summary}`;
+  const summary = `${formatReport(report, env.dryRun)}\n${instagram.summary}\n${linkedin.summary}`;
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) {
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
@@ -288,6 +294,61 @@ async function runInstagram(
     }
   }
   if (lines.length === 2) lines.push("Skipped: no INSTAGRAM_KO_TOKEN / INSTAGRAM_EN_TOKEN secret.");
+  return { summary: lines.join("\n"), failures };
+}
+
+/** LinkedIn takes JPEG, PNG and GIF; anything else becomes JPEG. */
+async function toLinkedInImage(bytes: Buffer, type: string): Promise<Buffer> {
+  if (type === "image/jpeg" || type === "image/png" || type === "image/gif") return bytes;
+  return sharp(bytes).rotate().flatten({ background: "#ffffff" }).jpeg({ quality: 90 }).toBuffer();
+}
+
+/** Mirrors new Korean Threads posts to the LinkedIn profile, when LINKEDIN_TOKEN is set. */
+async function runLinkedIn(
+  env: CrosspostEnv,
+  state: CrosspostState,
+  source: ThreadsClient,
+  now: Date
+): Promise<{ summary: string; failures: number }> {
+  const dryRun = env.linkedin.dryRun;
+  const lines = [`## LinkedIn${dryRun ? " (dry run: nothing was posted)" : ""}`, ""];
+  if (!env.linkedin.token) {
+    lines.push("Skipped: no LINKEDIN_TOKEN secret.");
+    return { summary: lines.join("\n"), failures: 0 };
+  }
+  let failures = 0;
+  try {
+    const client = new LinkedInClient(env.linkedin.token, env.linkedin.apiBase, env.linkedin.version);
+    const me = await client.me();
+    const deps: LinkedInDeps = {
+      source,
+      target: dryRun ? undefined : client,
+      download,
+      toLinkedInImage,
+      now: () => now,
+      persist: (next) => saveState(env.stateFile, next)
+    };
+    const processed: LinkedInProcessed[] = await mirrorToLinkedIn(state, deps, {
+      dryRun,
+      minAgeMinutes: env.linkedin.minAgeMinutes,
+      maxAgeHours: env.maxAgeHours,
+      maxPerRun: env.linkedin.maxPerRun,
+      maxAttempts: env.maxAttempts
+    });
+    lines.push(`### ${me.name ?? me.urn}`);
+    if (processed.length === 0) lines.push("No new Threads posts.");
+    for (const item of processed) {
+      if (item.outcome === "failed" || item.outcome === "gave_up") failures++;
+      lines.push(`- ${item.outcome}${item.kind ? ` ${item.kind}` : ""}: ${item.sourcePermalink ?? item.sourceId}`);
+      if (item.permalink) lines.push(`  LinkedIn: ${item.permalink}`);
+      if (item.reason) lines.push(`  Reason: ${item.reason}`);
+    }
+  } catch (error) {
+    // An expired LinkedIn token (they last 60 days) must not stop the Threads cross-post.
+    const message = error instanceof Error ? error.message : String(error);
+    console.log(`::warning::LinkedIn step failed: ${message}`);
+    lines.push(`LinkedIn step failed: ${message}`);
+  }
   return { summary: lines.join("\n"), failures };
 }
 
@@ -384,6 +445,17 @@ async function tokenCheck(env: CrosspostEnv): Promise<number> {
       ok = false;
       console.log(`${name}: ${error instanceof Error ? error.message : String(error)}`);
     }
+  }
+  if (env.linkedin.token) {
+    try {
+      const me = await new LinkedInClient(env.linkedin.token, env.linkedin.apiBase, env.linkedin.version).me();
+      console.log(`LINKEDIN_TOKEN: ${me.name ?? me.urn}`);
+    } catch (error) {
+      ok = false;
+      console.log(`LINKEDIN_TOKEN: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  } else {
+    console.log("LINKEDIN_TOKEN: not set (LinkedIn is skipped)");
   }
   for (const [name, token] of [
     ["THREADS_KO_TOKEN", env.koToken],

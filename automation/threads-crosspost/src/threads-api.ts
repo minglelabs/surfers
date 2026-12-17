@@ -73,6 +73,8 @@ type Sleep = (ms: number) => Promise<void>;
 const defaultSleep: Sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class ThreadsClient {
+  private username: string | undefined;
+
   constructor(
     private readonly accessToken: string,
     private readonly baseUrl: string = DEFAULT_THREADS_API_BASE,
@@ -113,6 +115,26 @@ export class ThreadsClient {
 
   async getMedia<T extends object = ThreadsPost>(id: string, fields: string): Promise<T> {
     return this.get<T>(`/${encodeURIComponent(id)}`, { fields });
+  }
+
+  /** Texts of this account's own replies under one of its posts (the rest of a thread), oldest first. */
+  async ownThreadReplies(id: string): Promise<string[]> {
+    this.username ??= (await this.me()).username;
+    const result = await this.get<{
+      data: Array<{ id: string; text?: string; username?: string; timestamp?: string; replied_to?: { id: string } }>;
+    }>(`/${encodeURIComponent(id)}/conversation`, { fields: "id,text,username,timestamp,replied_to", reverse: "false" });
+    // Only the owner's own chain: replies to the post, or to an earlier reply of the chain.
+    const chain = new Set([id]);
+    const own = result.data
+      .filter((reply) => reply.username && reply.username === this.username)
+      .sort((a, b) => Date.parse(a.timestamp ?? "") - Date.parse(b.timestamp ?? ""));
+    const texts: string[] = [];
+    for (const reply of own) {
+      if (!reply.replied_to || !chain.has(reply.replied_to.id)) continue;
+      chain.add(reply.id);
+      if (reply.text?.trim()) texts.push(reply.text);
+    }
+    return texts;
   }
 
   async likeCount(id: string): Promise<number> {
