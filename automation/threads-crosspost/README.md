@@ -47,6 +47,8 @@ Threads 글 중 **사진·영상이 있는 글**은 같은 캡션으로 인스�
    영어 계정은 정지가 풀린 뒤 같은 방법으로 `INSTAGRAM_EN_TOKEN`에 넣습니다(GitHub 웹: Settings → Secrets and variables → Actions → New repository secret도 같습니다).
 7. 다음 실행(10분 이내)부터 새 글이 인스타에도 올라갑니다. 과거 인기 글을 올리려면 Actions → Threads crosspost → Run workflow에서 `instagram_queue_min_likes`에 `10`을 넣고 실행합니다.
 
+**광고 제한 등으로 위 방법(인스타그램 로그인)이 막히면, 페이스북 페이지 경로를 씁니다.** 인스타 앱 → 프로필 편집 → 페이지에서 인스타 계정을 페이스북 페이지에 연결한 뒤, [Graph API 탐색기](https://developers.facebook.com/tools/explorer/)에서 그 앱으로 `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`, `business_management` 권한의 사용자 토큰을 만들고 → [액세스 토큰 디버거](https://developers.facebook.com/tools/debug/accesstoken/)에서 **액세스 토큰 연장**(60일) → 탐색기에 연장된 토큰을 넣고 `me/accounts`를 조회해 나온 **페이지의 `access_token`**을 `INSTAGRAM_KO_TOKEN`에 넣습니다. 이렇게 받은 페이지 토큰은 만료되지 않습니다. `EAA`로 시작하는 토큰이면 코드가 알아서 graph.facebook.com으로 올립니다.
+
 토큰은 Threads 토큰처럼 일주일마다 자동으로 60일씩 연장되어 `state.json`에 암호화돼 보관됩니다(`CROSSPOST_STATE_KEY` 필요). 토큰이 맞는 계정인지는 로컬 `.env`에 `INSTAGRAM_KO_TOKEN`을 넣고 `pnpm token:check`로 확인할 수 있습니다.
 
 ## 링크드인 자동 게시

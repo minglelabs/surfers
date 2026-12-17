@@ -8,7 +8,7 @@ import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } fr
 import { claudeKoreanTextFinder, createImageTranslator, overlayRedraw } from "./image-text.js";
 import { claudeScreenRecreator, renderScreen } from "./screen-recreate.js";
 import { githubReleaseHost, type MediaHost } from "./media-host.js";
-import { InstagramClient, refreshInstagramToken } from "./instagram-api.js";
+import { InstagramClient, instagramApiBaseFor, isFacebookToken, refreshInstagramToken } from "./instagram-api.js";
 import {
   fillInstagramQueue,
   mirrorNewPosts,
@@ -86,7 +86,9 @@ async function run(env: CrosspostEnv): Promise<number> {
       now,
       refresh: (current) =>
         account.startsWith("ig_")
-          ? refreshInstagramToken(current, env.instagram.apiBase)
+          ? isFacebookToken(current)
+            ? Promise.resolve({ access_token: current }) // A Page token from a long-lived user token never expires.
+            : refreshInstagramToken(current, env.instagram.apiBase)
           : refreshLongLivedToken(current, env.threadsApiBase),
       log: console.log
     });
@@ -258,7 +260,7 @@ async function runInstagram(
       continue;
     }
     try {
-      const client = new InstagramClient(token, env.instagram.apiBase);
+      const client = new InstagramClient(token, instagramApiBaseFor(token, env.instagram.apiBase));
       const me = await client.me();
       const deps: InstagramDeps = {
         source,
@@ -436,7 +438,7 @@ async function tokenCheck(env: CrosspostEnv): Promise<number> {
       continue;
     }
     try {
-      const client = new InstagramClient(token, env.instagram.apiBase);
+      const client = new InstagramClient(token, instagramApiBaseFor(token, env.instagram.apiBase));
       const me = await client.me();
       const limit = await client.publishingLimit().catch(() => undefined);
       const quota = limit ? `, can publish (${limit.quota_usage ?? 0}/${limit.config?.quota_total ?? "?"} posts used in 24h)` : "";
