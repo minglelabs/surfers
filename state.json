@@ -2127,16 +2127,16 @@
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "Dr5MLmj+qEJceKFY28fuuHHFDgnxi/yE1bKY8h6cDbC68BB4jeRjBSXuWZu7s6GT2+EBPdhJb76wiBYreTHREKwTlOLXmqygmhpaDFymxqvaDSRpjln9cVZSBpZZQcHLwh99klc/A2JdYCeR2YaV80AAj5MUHQaT5KXFnJO9ZwiBsNrlTkrfZorloHM7HdrexJa8w1dJhpGdZCcHspvPY97cjn1StKHAhagklpQA5nSP3E4yVuPxsuAERH28WtxonOdWeSq/4u+MBHacIvlDsqWPPSvLqn9iPwTx4DViPrAcu2111pI=",
+      "cipher": "vQJj2kv36YbG7aLN3y4Bl2ryFO5NQTOBRuQYTs/CKAM//FYEfphd6eTvyYq05lp5Sd/HduGp+4+Qf8ssaDIHdvrfUpQvs2sxofkD33ZzEpwYDq+u2kVyPnAM3mOFNCuCZP20hJ0CH90wA/v3J44Owq0QQU73/0VFxBq58CcfZJpkAjTFc079iNYz81CMkfLsobKxRyiw8X6RDI/cf+yifHIMOtHrEN3w5k2AyNFfK8gHQ2SQoAvSr/PZA7SOa/a5QijMYF9J7o6JJGG0r7Dxc261XDI7teZYk9Uno4EPFWuSW7ggVXY=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "OwJwkJR3u6blncVjhoWiyw9KZ7UEJQI+hvVzdOREz88aJJjmSQn6j1QTwFTR896s41dnxz8b1JfJhOSjG34jEtTrqPiId8XKdHGBmHt72RRWpxnRt/nB+ht5XHOxSSyMlh+guE16XApNf8guJp3IVfwKDQdHuObM09jHff4UiWKa7DYshtKldhuy6Uur/WYW4wqlkB2vNjUHLNm0GLZAdFPhwiGe8aXJWMZzIMzWCsgPRi0Ou2lWOheklhXwcDs7WnFPr6n5NsPxpjpOvOQEuzjHjwC9qCyjAksgrJZmq0At2w+iBw==",
+      "cipher": "1gO+pF3WdTmtdSsbhz/YpePz/XiG1SJ1m4k62OxQqIqGAP3DDHw+9NrwD+WL5fOtFKYclP3JlP28NwNghsZZxD8KPyqXcREa1Bq93SOIQU3YHdp4Lx24w7nteyvjmBfiGD3HR9FeS6Tk9pu060GNWSJhLO+PCg4reUvi/50R9XVb3QNgP9+Yr44ajq/6rv+O0zl7SqrKRsxCD/Vwy+6sEZMmLOwxtYXnClaWNeevipxRkbY1cErltLq0+P3Nbcc53GHzwdKJLVJ3OHb004lsHLvax/UtnStlpud2G4c6VVezvzmYXQ==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-17T08:40:06.320Z",
+  "lastRunAt": "2026-12-17T08:50:10.665Z",
   "queue": [
     {
       "id": "18085585904710691",
@@ -3115,6 +3115,18 @@
   "lastQueuedPostAt": "2026-12-16T22:47:52.818Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
-    "posts": {}
+    "posts": {
+      "18066182744800623": {
+        "status": "posted",
+        "sourceTimestamp": "2026-12-17T08:30:00.000Z",
+        "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhCwKIfAazR",
+        "attempts": 0,
+        "kind": "video",
+        "postUrn": "urn:li:ugcPost:7539250634546577408",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539250634546577408/",
+        "updatedAt": "2026-12-17T08:50:10.665Z"
+      }
+    },
+    "lastPostAt": "2026-12-17T08:50:10.665Z"
   }
 }
