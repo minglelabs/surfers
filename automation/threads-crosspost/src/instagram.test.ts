@@ -295,3 +295,28 @@ test("tall screenshots and PNGs are padded into a JPEG Instagram accepts; fittin
   const fine = await sharp({ create: { width: 1080, height: 1350, channels: 3, background: "#ffffff" } }).jpeg().toBuffer();
   assert.equal((await fitForInstagram(fine)).changed, false);
 });
+
+test("a Facebook-login token publishes through graph.facebook.com to the Page's Instagram account", async () => {
+  const { instagramApiBaseFor, FACEBOOK_GRAPH_API_BASE, DEFAULT_INSTAGRAM_API_BASE } = await import("./instagram-api.js");
+  assert.equal(instagramApiBaseFor("EAAtoken", DEFAULT_INSTAGRAM_API_BASE), FACEBOOK_GRAPH_API_BASE);
+  assert.equal(instagramApiBaseFor("IGAAtoken", DEFAULT_INSTAGRAM_API_BASE), DEFAULT_INSTAGRAM_API_BASE);
+
+  const urls: string[] = [];
+  const fetchImpl = (async (input: string | URL) => {
+    const url = new URL(String(input));
+    urls.push(url.pathname);
+    if (url.pathname.endsWith("/me")) return new Response(JSON.stringify({ id: "user1" }), { status: 200 });
+    if (url.pathname.endsWith("/me/accounts")) {
+      return new Response(
+        JSON.stringify({ data: [{ id: "p0" }, { id: "p1", instagram_business_account: { id: "ig9", username: "surfers.ai" } }] }),
+        { status: 200 }
+      );
+    }
+    if (url.pathname.endsWith("/ig9/media")) return new Response(JSON.stringify({ id: "c1" }), { status: 200 });
+    return new Response(JSON.stringify({ error: { message: "nope" } }), { status: 400 });
+  }) as typeof fetch;
+  const client = new InstagramClient("EAAsecret", FACEBOOK_GRAPH_API_BASE, fetchImpl);
+  assert.deepEqual(await client.me(), { user_id: "ig9", username: "surfers.ai" });
+  assert.equal(await client.createContainer({ image_url: "https://x/a.jpg" }), "c1");
+  assert.deepEqual(urls, ["/v27.0/me", "/v27.0/me/accounts", "/v27.0/ig9/media"]);
+});

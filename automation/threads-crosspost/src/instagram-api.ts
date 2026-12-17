@@ -3,6 +3,19 @@
 // The token is sent in the Authorization header and never included in errors or logs.
 
 export const DEFAULT_INSTAGRAM_API_BASE = "https://graph.instagram.com/v27.0";
+/** Instagram accounts linked to a Facebook Page publish through the Facebook Graph API instead. */
+export const FACEBOOK_GRAPH_API_BASE = "https://graph.facebook.com/v27.0";
+
+/** Facebook-login tokens (from Graph API Explorer: a Page or user token) start with "EAA". */
+export function isFacebookToken(token: string): boolean {
+  return token.startsWith("EAA");
+}
+
+/** The API base a token works with: Facebook-login tokens go to graph.facebook.com. */
+export function instagramApiBaseFor(token: string, configured: string): string {
+  if (isFacebookToken(token) && configured === DEFAULT_INSTAGRAM_API_BASE) return FACEBOOK_GRAPH_API_BASE;
+  return configured;
+}
 
 export type InstagramContainerParams = {
   /** Omit for a single image. */
@@ -43,6 +56,7 @@ export class InstagramClient {
 
   /** The professional account the token belongs to. `user_id` is the id the publishing endpoints take. */
   async me(): Promise<{ user_id: string; username?: string | undefined }> {
+    if (this.baseUrl.includes("graph.facebook.com")) return this.meThroughFacebookPage();
     const me = await this.request<{ id?: string; user_id?: string; username?: string }>("GET", "/me", {
       fields: "user_id,username"
     });
@@ -50,6 +64,26 @@ export class InstagramClient {
     if (!userId) throw new InstagramApiError("Instagram API /me returned no user id", 0);
     this.userId = userId;
     return { user_id: userId, username: me.username };
+  }
+
+  /**
+   * With a Facebook-login token, the Instagram account is the one linked to a Facebook Page:
+   * the token's own Page (a Page token) or one of the Pages the user manages (a user token).
+   */
+  private async meThroughFacebookPage(): Promise<{ user_id: string; username?: string | undefined }> {
+    type Linked = { instagram_business_account?: { id: string; username?: string } };
+    const fields = "instagram_business_account{id,username}";
+    const self = await this.request<Linked>("GET", "/me", { fields }).catch(() => ({}) as Linked);
+    let account = self.instagram_business_account;
+    if (!account) {
+      const pages = await this.request<{ data?: Linked[] }>("GET", "/me/accounts", { fields });
+      account = pages.data?.find((page) => page.instagram_business_account)?.instagram_business_account;
+    }
+    if (!account) {
+      throw new InstagramApiError("No Instagram account is linked to the Facebook Page this token can use", 0);
+    }
+    this.userId = account.id;
+    return { user_id: account.id, username: account.username };
   }
 
   async publishingLimit(): Promise<{ quota_usage?: number; config?: { quota_total?: number } }> {
