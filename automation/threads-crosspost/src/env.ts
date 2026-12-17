@@ -60,6 +60,13 @@ const envSchema = z.object({
   INSTAGRAM_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(22),
   INSTAGRAM_QUEUE_TIME_ZONE_KO: z.string().default("Asia/Seoul"),
   INSTAGRAM_QUEUE_TIME_ZONE_EN: z.string().default("America/New_York"),
+  LINKEDIN_TOKEN: optionalString,
+  LINKEDIN_API_BASE: z.string().url().default("https://api.linkedin.com"),
+  LINKEDIN_VERSION: z.string().regex(/^\d{6}$/).default("202611"),
+  /** "true" keeps LinkedIn in preview even when Threads posts for real. Otherwise it follows CROSSPOST_DRY_RUN. */
+  LINKEDIN_DRY_RUN: booleanish.optional(),
+  LINKEDIN_MAX_PER_RUN: z.coerce.number().int().positive().default(1),
+  LINKEDIN_MIN_AGE_MINUTES: z.coerce.number().min(0).default(15),
   CROSSPOST_STATE_FILE: z.string().default("./.state/state.json"),
   CROSSPOST_STYLE_GUIDE: z.string().default("./prompts/style-guide.md")
 });
@@ -95,6 +102,14 @@ export type CrosspostEnv = {
     maxPerRun: number;
     fillQueue?: number | undefined;
     queue: { intervalHours: number; startHour: number; endHour: number; timeZones: { ko: string; en: string } };
+  };
+  linkedin: {
+    token?: string | undefined;
+    apiBase: string;
+    version: string;
+    dryRun: boolean;
+    maxPerRun: number;
+    minAgeMinutes: number;
   };
   stateFile: string;
   styleGuideFile: string;
@@ -151,6 +166,14 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
         endHour: parsed.INSTAGRAM_QUEUE_END_HOUR,
         timeZones: { ko: parsed.INSTAGRAM_QUEUE_TIME_ZONE_KO, en: parsed.INSTAGRAM_QUEUE_TIME_ZONE_EN }
       }
+    },
+    linkedin: {
+      token: parsed.LINKEDIN_TOKEN,
+      apiBase: parsed.LINKEDIN_API_BASE.replace(/\/$/, ""),
+      version: parsed.LINKEDIN_VERSION,
+      dryRun: parsed.CROSSPOST_DRY_RUN || parsed.LINKEDIN_DRY_RUN === true,
+      maxPerRun: parsed.LINKEDIN_MAX_PER_RUN,
+      minAgeMinutes: parsed.LINKEDIN_MIN_AGE_MINUTES
     },
     stateFile: path.resolve(parsed.CROSSPOST_STATE_FILE),
     styleGuideFile: path.resolve(parsed.CROSSPOST_STYLE_GUIDE)

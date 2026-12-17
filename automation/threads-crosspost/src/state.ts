@@ -41,6 +41,8 @@ export type CrosspostState = {
   lastQueuedPostAt?: string | undefined;
   /** Threads posts mirrored to Instagram, per account (see instagram.ts). */
   instagram?: Partial<Record<InstagramAccount, InstagramState>> | undefined;
+  /** Korean Threads posts mirrored to the owner's LinkedIn profile (see linkedin.ts). */
+  linkedin?: LinkedInState | undefined;
 };
 
 export type TokenAccount = "ko" | "en" | "ig_ko" | "ig_en";
@@ -70,6 +72,28 @@ export type InstagramState = {
   /** Older liked posts waiting to go out a few a day, most liked first. */
   queue?: QueuedPost[] | undefined;
   /** When anything last went out on this Instagram account; the queue keeps its distance from it. */
+  lastPostAt?: string | undefined;
+};
+
+export type LinkedInStatus = "posted" | "skipped" | "dry_run" | "failed" | "gave_up" | "publishing";
+
+export type LinkedInRecord = {
+  status: LinkedInStatus;
+  sourceTimestamp: string;
+  sourcePermalink?: string | undefined;
+  attempts: number;
+  kind?: string | undefined;
+  postUrn?: string | undefined;
+  permalink?: string | undefined;
+  reason?: string | undefined;
+  updatedAt: string;
+};
+
+export type LinkedInState = {
+  /** Threads posts published before this moment are not mirrored to LinkedIn. */
+  startedAt: string;
+  /** Keyed by the Threads post id. */
+  posts: Record<string, LinkedInRecord>;
   lastPostAt?: string | undefined;
 };
 
@@ -123,6 +147,9 @@ export function pruneState(state: CrosspostState, now: Date): CrosspostState {
     pruned.instagram = Object.fromEntries(
       Object.entries(state.instagram).map(([account, bucket]) => [account, { ...bucket, posts: keep(bucket.posts) }])
     );
+  }
+  if (state.linkedin) {
+    pruned.linkedin = { ...state.linkedin, posts: keep(state.linkedin.posts) };
   }
   return pruned;
 }
