@@ -2182,21 +2182,29 @@
       "targetId": "18133900447849465",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhDWH7qAdQc",
       "updatedAt": "2026-12-17T14:01:28.889Z"
+    },
+    "18122722244045511": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-12-17T15:17:10.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DhDewW9hpUz",
+      "attempts": 0,
+      "reason": "Just a caption ('a video that's funny every time') for media that isn't included, with no AI/tech content or context to carry over.",
+      "updatedAt": "2026-12-17T15:21:20.822Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "wQQwLZocOSbtKMQHk+wL+ffaz2KQE88ySJMkAHr3sdxfYnXanoWmFQYBnfs3zEVxgnO04/FY7l03vqnetRnxS4ADTNiwY2gRw8bDV2R7j6Hnxms+bMZfz7IKCFjlXeuu2lADxxWimcrn0koTc6XbJGE+DeIaiZyHIUHXxSy2zEImqVPI7EpM3gxRS7Oa3cgn1tQAc4+lGNSSFgfIvgj6ECx/7KQ1XMkUhUd2mWYjtGWgoWPAo/oWlHtflQQ1iFWv+ZwvA8sEDDdBHKli7IEwPy2U9vWOPekW6l4PlABAbhIGx60yMMI=",
+      "cipher": "Bb/Cts9bDoqBPEMJ6sxEk6KNHpvRPu5dipZ+00j5N2yP5C5gkL0o8o9w/o3eTA52xBjb9hsBZyvEGM3mhyFDsVwkgMgxqSeyz5PGp2pyjGZW9uUpBpEgCt6NZMYlIIw65iAkZqx/DMmZuXTvlvB5ZA7ylMYQKwTN3c1eeP8FsOKEPMs2JglhOzGiOsIo41TMLgcyLaQa/uJq3wlAPCQgP2gjGHGeQPh02Qv9e8qkklpYVw1BDoiEL140CNt3IMFAQFcy5urasALmtl7P2gYqUKuPbTFyQZ32zbx068yCBYqyjazZBuk=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "x5WYsQjls2NU1HpaaViojerWCWwd8lqsP6X8pVzXrNn4I2nxN5dJiU4GpkxGYOpwpE+CMzoaeuRdQLgFmV+rSBQx913tjghYKyoErSeiVEOntt4WZbtMUM7Mhst+qmlaKOqhFJGcUViCiFeg7eNTTYkA0FK/S8S6jPiKj+ftwr/Kravr6+sgYYDHfDXq/n1kEjeCdx6np5e99/hA1hjJQEziwRCOki2ML+GLgDvdznvWvqnZqCxWeJfdsZc8HpyvGaNZ1yWfLe5tUpQJSvfMdHn4d+h3iREO9YrB61iBo2/ibHkuPQ==",
+      "cipher": "h6aPIvHjsKeE0814/DWZAe2IjI5bKFBrNuYwwui/KGDBFatkMkkB5r7e9v8dYPEhTjPgphx6Yw63QqZH+DNbHJWyt4X9RM3jMf91lanSyutc7zg5KASdL4bHsHXrhCQT1EVRabGu5U6ayX3v7ULK4kF7sB2JzjK8vsCrHZtTMW44DBaodGSIVBBSM7kNQoh/uFRrKuOSF3T4y6WioawUsbUGG1g5N9pGDH1cBYY18MEUZAvzFN1eKlsla36zuol76uSKVCyn7Mw7JyEkfRCXkKC6x0svqnDbctpeuG9kgnsk8RBm0A==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-17T15:11:40.260Z",
+  "lastRunAt": "2026-12-17T15:21:20.822Z",
   "queue": [
     {
       "id": "17917346823542375",
