@@ -2426,35 +2426,41 @@
       "targetId": "18032731838873433",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhFtn7ZFuro",
       "updatedAt": "2026-12-18T12:05:29.867Z"
+    },
+    "18091510558732711": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-19T04:51:53.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNhhmNhtJL7",
+      "attempts": 0,
+      "reason": "Time-sensitive pre-release hype about Google's then-unreleased nano-banana model, now outdated.",
+      "updatedAt": "2026-12-18T14:05:50.700Z"
+    },
+    "18166745596472513": {
+      "status": "posted",
+      "sourceTimestamp": "2026-09-18T12:27:02.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DdbbvgiEiEW",
+      "attempts": 0,
+      "containerId": "17920629603558478",
+      "englishLength": 419,
+      "targetId": "17991992967092782",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhF7wRPESHT",
+      "updatedAt": "2026-12-18T14:05:50.700Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "Pb5bmHSyn0ob/ENfMQKUaLg6A43pceOGDcxBBNP75TlbGnwhlh2y8tvMKRkAcaWA3U2AItbk5Z14XjBsYm2sBKCExEWaLy9jVgA2Crzgc9KcAAef7WRJGqD2bkHIS5r43G+vA27AM49fwm2P76t8Up1Pg+WBp0KLN4qy/VsTHF3ZNBuzMFSy8basSeuFnh653se5J9+a+obiXvEjFkzlpj+npMc9kqnLjHodZA0GW0S5MZ0swDdksODZMBQ/wpMT0aenG4mZWVpJ+jwCxi4pJhZFcxALLMuY0G6HYQrLq8FJUt2X06U=",
+      "cipher": "ndoaKQ8Emz0DywHKjUlTsze71OFhSEpyXYJlsGrgku6NvaINNID4Iwc3sfPmRCu9XDonJAv4cwdc7Tps6G8+sG+RSy2ST7rLcUlsjSWaFEgt4ZuX0Bp8Z4nnRUsRB1k4qT4JTFxTSzj1zsvc/VSXc7ltgHTkMHMJWzPA9EOohwrs8oCwQsONug0+NcflgEKPyDfyZ67DgvHiHhTO/hSIpFs41g0sl0Lcb3+1I/LANEK5iAeNfoX9j5n++OuKhkphibYaK2jhRggdPWkkMcG/wClSFjTkmVNZ8WXnvj6WCK2nVuTkHck=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "VU58RZkQ0VpXmV6kZ/poT+5t7L+wPgQGeTnIsNO4e+kxeUZ7cAwFVCqqNV0Thh0FsZAhlXWM7S+8dGdX7W3DPfuJ+ZerKkETJQtEhRBQE5qgXD2vNNvbrWX6vZZQUdkuiKDpGo8jDshiNjvwCq9vUznLoXlvnwcGnY6tpLK2JkFewQd5UWoon3muwldTf5tRRxBB/75BGZfNOUADoBIQhSLvn5gmBoW3iXu5iJUEzKnq4s7iD3j7ohKXzamcRjQfnzLQIuypsOoX/NRLV6BrgHLPzr95UfkxmR6ykpS2BUG0xx10GQ==",
+      "cipher": "SZARCGRz5g27Es3vi3Ee5rS/1MLxhIxexlBE5H91vAGVRb5OIOvqNGtCWlexy3zcLEHDpz154K/1oCaPFXijNHz/Xc/6ANAN/xr8UPLoygXvPnDl4UrDx4rnIz6RTcbhQwREAP8R+EJ6YSmH/ZW7DhFAACLz+GJNxyslIVSnbCplLu8GmVFoA/j0Nich6iV/nbqznUPlhMCBJDBmBbrvrtPG2EgatAoNsfNiEbSByACSNGNipe7RVheigbdz1VCGyB8OzYKv5GzHFiQ0z8l3FwclG3ALlrCUgs34Mx1hInjVZCgA9w==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-18T13:55:50.262Z",
+  "lastRunAt": "2026-12-18T14:05:50.700Z",
   "queue": [
-    {
-      "id": "18091510558732711",
-      "account": "en",
-      "likes": 22,
-      "timestamp": "2025-08-19T04:51:53+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNhhmNhtJL7"
-    },
-    {
-      "id": "18166745596472513",
-      "likes": 124,
-      "timestamp": "2026-09-18T12:27:02+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DdbbvgiEiEW"
-    },
     {
       "id": "17897430666394708",
       "account": "en",
@@ -3371,7 +3377,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-17T22:33:10.765Z",
+  "lastQueuedPostAt": "2026-12-18T14:05:50.700Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
