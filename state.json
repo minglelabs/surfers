@@ -2445,42 +2445,46 @@
       "targetId": "17991992967092782",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhF7wRPESHT",
       "updatedAt": "2026-12-18T14:05:50.700Z"
+    },
+    "17897430666394708": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-10-02T08:27:43.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/Dd_De42E6Pr",
+      "attempts": 0,
+      "reason": "A time-bound joke reacting to the Fable 5.5 / Opus 5.5 release moment, which is no longer current.",
+      "updatedAt": "2026-12-18T16:56:38.125Z"
+    },
+    "18172058740468736": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-30T09:39:30.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgXGmXEkk3O",
+      "attempts": 0,
+      "reason": "A reaction to Google's momentum at that moment, built on bettors' odds for the best AI at end of 2026, so it is stale when posted late.",
+      "updatedAt": "2026-12-18T16:56:38.125Z"
+    },
+    "18084611098861640": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-16T04:01:20.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNZtfV8Og0j",
+      "attempts": 0,
+      "reason": "Time-sensitive August 2025 news about internal backlash at Meta's Superintelligence Lab; it no longer reads as current.",
+      "updatedAt": "2026-12-18T16:56:38.125Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "+xE1lxiSSRoNdBxzGNpvlqX3UTnWZwCecwRut5WyC15eiwz868NzDLzlrxcswvG79hi+LrGSyEIYRX04dR2JJk79E8LgRDbsVl6jLzQ6y7qkc6XJ7u/3sU8unUXgG1Mnfhu+ll4KU8/zHAbGIHPM7PYovbgmj67cWTem+BSR2lFpeBJ6ALE1Xc6OW/f/4bw91q3jJLHByonQ7pXFHuFto42aayFQFCe2UJzfwaeUuNrJiGY8tT21xq/ZFxujrlw1N/EFSaR5i3b7edabaZId8u+iKPe25M+lwzdruRcszPyf4rJJGlM=",
+      "cipher": "yVmB+laPzXg8KHgKGjmfHYcSeFYSN6q4+6mfYIluRITia3LhVq53THo5Mu+JrfbwbrpaddQU9nQE5UjqDllm03Pql0CxTM705rUWUy8OfA3vZCD36YFgFtpZqZUMGG0D5C5VAnbKN8P7zRWQ8LuQPKgsC3XhknnYcBiDra/F0wJba8oIf8FoQaZg2R4SBzYBtBD9mCAAvaW+DWb5IiExPDT3gFmoXAxFgHRVgH0l50xFDc00uzkTddk2xM9H9IhQDJUBLAbrnyY69lhpHn7sCEfmyuQDRmrJCmOH0Ep5Dx1VtaICooQ=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "oL3LW58poTBQLfWdy4rjaV5ZiLMYc2zXoAh55UfjJsPpop5vjTkDEd1JsNou5EEqQGwI2hKsI4CtYw+d4WLzIzGj2WmPTtIFZr14Tb/AQXAz9pPtwsX2Ie8xEEJYsaDGDCa9LbnjhEELsaluw2p5AMYymfuwhW30rMgbDn7sjJtTlONKWKBSo3XJYdKPoylhkgiB9vEDA+ZF1VMZy8IFa/FHYe4ypcESAHdKa+KcOAcOGQ4AklDVjBe0NLNvhg8HCGTSYQe/nk52T9ROwTMJDIRhpbKzLpcTNOTq77jznOaWBuboHg==",
+      "cipher": "kmK2Owigak4RhFv2n5Uuh4+DJgiOGV575ZxzJN+ibu/2TXhDnT+n3c8xXJraLD6//4qEG0mfSgiTbBzSDTcWHRZNvc/SbwVTYopzKmle3axWFspRuUnNMn5np8iMU0a69ew2Xf3JpLyZdki/8bybmHEG3O+kbchCnjOc5i13PfPN3E82oKUX1HF9W7ER/BtJvaH+4QOrUtPHDgjGq3pfvhItHWfgIq8odcZVs7nSGxfSopmKG8ehxVJDqzpP1uoDiyUIj8M2hUofKL+sP/EucZc+RGnKFtMvWXKvEVLD6WwF+nVXFw==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-18T16:46:48.634Z",
+  "lastRunAt": "2026-12-18T16:56:38.125Z",
   "queue": [
-    {
-      "id": "17897430666394708",
-      "account": "en",
-      "likes": 15,
-      "timestamp": "2026-10-02T08:27:43+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/Dd_De42E6Pr"
-    },
-    {
-      "id": "18172058740468736",
-      "likes": 120,
-      "timestamp": "2026-11-30T09:39:30+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgXGmXEkk3O"
-    },
-    {
-      "id": "18084611098861640",
-      "account": "en",
-      "likes": 15,
-      "timestamp": "2025-08-16T04:01:20+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNZtfV8Og0j"
-    },
     {
       "id": "18183926413442256",
       "likes": 120,
