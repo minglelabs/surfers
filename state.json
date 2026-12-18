@@ -2469,28 +2469,33 @@
       "attempts": 0,
       "reason": "Time-sensitive August 2025 news about internal backlash at Meta's Superintelligence Lab; it no longer reads as current.",
       "updatedAt": "2026-12-18T16:56:38.125Z"
+    },
+    "18183926413442256": {
+      "status": "posted",
+      "sourceTimestamp": "2026-11-07T08:13:39.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DfbufdSEo_L",
+      "attempts": 0,
+      "containerId": "17920655829558478",
+      "englishLength": 434,
+      "targetId": "17931165543443701",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhGQFbQlWn5",
+      "updatedAt": "2026-12-18T17:06:34.161Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "yVmB+laPzXg8KHgKGjmfHYcSeFYSN6q4+6mfYIluRITia3LhVq53THo5Mu+JrfbwbrpaddQU9nQE5UjqDllm03Pql0CxTM705rUWUy8OfA3vZCD36YFgFtpZqZUMGG0D5C5VAnbKN8P7zRWQ8LuQPKgsC3XhknnYcBiDra/F0wJba8oIf8FoQaZg2R4SBzYBtBD9mCAAvaW+DWb5IiExPDT3gFmoXAxFgHRVgH0l50xFDc00uzkTddk2xM9H9IhQDJUBLAbrnyY69lhpHn7sCEfmyuQDRmrJCmOH0Ep5Dx1VtaICooQ=",
+      "cipher": "b9iNm0KZ5XPiTfB9qS1CciHUw7H8Bap8Jo6HlK1A0CMnoTTWxu/uv+BoFNBc1/MSGJMi0G7CjsRSZbpkikwJilAW+T5roXtzFdAh3qGqfyi/uTcSu2aTcL6yB0jHVtspF5jpFUTAOtYUrlt4GBF/jMyirM8biktHON615dbdvB9Pk5vzYF6hb37Cse/DZVVNZ86Q9e/PTahjv3MnHO7JIilw1fawa+kI8ePZrpmTRnzGtImqTBr32jKHAkmzB9xF1iEWgMmYMEpHZKWzaTg7apSjGbJXItAzO9IcR/eTOxHGBJLZssQ=",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "kmK2Owigak4RhFv2n5Uuh4+DJgiOGV575ZxzJN+ibu/2TXhDnT+n3c8xXJraLD6//4qEG0mfSgiTbBzSDTcWHRZNvc/SbwVTYopzKmle3axWFspRuUnNMn5np8iMU0a69ew2Xf3JpLyZdki/8bybmHEG3O+kbchCnjOc5i13PfPN3E82oKUX1HF9W7ER/BtJvaH+4QOrUtPHDgjGq3pfvhItHWfgIq8odcZVs7nSGxfSopmKG8ehxVJDqzpP1uoDiyUIj8M2hUofKL+sP/EucZc+RGnKFtMvWXKvEVLD6WwF+nVXFw==",
+      "cipher": "gQgO5eW5fbY9xg21x2kkI87QHBW4KdYJMN+XykfOofqJ9OsVkrWBO0oAkznF8OtksKs6PgOZAI6NN/OzUjymWWtVcLVZGyUUzBpfCNflVpfIU/ptE1YKPjxd5NN+Hj9+GuYqpMQhCGU7nod+1q5IjrAZMnHzqhLTc2C3LlP7xAZ1isRF0ylcePdnTkDSA4dhCustpsPMGViX1HBrGjIVJ6aplfgD4mve/Iy1ehbzxb7Uh9xX56NZy0w0mbjtZG5m8uvcedNvqURBlOPO0gj1rt9vQdObBGY4E/z5iYGQTTv49eUvig==",
       "refreshedAt": "2026-12-11T17:06:37.887Z"
     }
   },
-  "lastRunAt": "2026-12-18T16:56:38.125Z",
+  "lastRunAt": "2026-12-18T17:06:34.161Z",
   "queue": [
-    {
-      "id": "18183926413442256",
-      "likes": 120,
-      "timestamp": "2026-11-07T08:13:39+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DfbufdSEo_L"
-    },
     {
       "id": "18105944864206900",
       "account": "en",
@@ -3381,7 +3386,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-18T14:05:50.700Z",
+  "lastQueuedPostAt": "2026-12-18T17:06:34.161Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
