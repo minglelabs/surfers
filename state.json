@@ -2599,40 +2599,46 @@
       "attempts": 0,
       "reason": "Time-sensitive launch news about Claude Code's /output-style feature that is no longer current, and it is a thread fragment (1/3) that can't be reposted unchanged as a single post.",
       "updatedAt": "2026-12-19T22:42:10.512Z"
+    },
+    "18021119465952316": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-16T01:13:16.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DfyJiWqkm8P",
+      "attempts": 0,
+      "reason": "A time-sensitive rumor about why OpenAI was delaying GPT 6.2/6.5, which is likely stale by the time it would go out.",
+      "updatedAt": "2026-12-19T22:52:09.911Z"
+    },
+    "18129910975737850": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-05T10:18:03.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dc5upXZEm55",
+      "attempts": 0,
+      "reason": "An in-the-moment reaction to Astra being the hot new thing ('right now'), which won't land once that moment has passed.",
+      "updatedAt": "2026-12-19T22:52:09.911Z"
+    },
+    "17908907445504124": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-24T11:52:00.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddq0gIyEgLX",
+      "attempts": 0,
+      "reason": "A reaction to the meme wave around the Opus 5.5 launch, which is time-sensitive and no longer current by the time this goes out.",
+      "updatedAt": "2026-12-19T22:52:09.911Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "q7DpqtRPHQKqLhfr2y+L6plaOwytGiKfnEzqezpTaRbsFiMfzmzkP8d1mFc6mJgICxpiB09DEELcA6US0jykoJsyGH/BHkdHO+jMHsd/1fp/Ejf6d018RhZ9ydZALgkn8T1xdYUqRhswlxZ0PUIZ73WPxAoTpWZJ7avSY/yt5dtNahz02mIJTwfwKPezus4ZWYi9ZpB4T5CvpB9kSynfZO7ivASYHfzXTJltYrRMM5h0YuBg548ixqf9gfJnZJLltCwCB/KgHLTuNXLhtEixyKSqzXmUUpD/",
+      "cipher": "7bOU0A76Fn6/wq46XFKxRU4sT/YZIIz2w7dfoBZSNvHSwDUi4MWj8v7x/qo5bqIJvTH4tttH5zGrCwh5O2JlECUPmkYhNu4iBWa8yWxmXtG0MQ4LMTi3/yd7IZxi+RDGDYDoGZJhzguSxXXVdg0emCsL5dqTIvNJ7ntkvDiBNzylMdFlRmhLYkvu8fYxLGypXKlMOQVJS40OYcweDKeU0xH7kC0mWnTw9g/na2EIpzj7tQMLLJ7fXw8N/pfH2Dm6B4xfM9yftP9nTFs0aEivrj3ZUOklbjmH",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "FiRAxt7lu8mDRNwrfvHNa//DDFbaSfgwkYeYEUy/HCbQhi6vn9UY0iPRJ4qf2JaUW4cVt5dJkVm8vmGu0+Vpftj/JGg+GjaReuVgCRMdk1VQYnaalAsHKwJ3eSdRqIFdEuRFWDya59Qi5/BAhliP16MAHBhNXsplwl8k72zEVSU7tqSHF1GzsqYeOQzQ1KTfoI73aOUnqzxpgnEsZHAaz6cqm0jrj68TnfqYJpHPZna6UJFNGMGtBTmhCSYQfOpKFSNdWi9TLtB1TRPlKBiHtWxMpquSb8WT",
+      "cipher": "THf7wH3TDbwKLD6G+58I9/KYK7Nwb7LTmt8ufn5n6oiQF7fPFYXqTr0mSNee1jXiTkjfBed2BmajxZ9+kw8mhCHigKl3GiOjK6SxgTJOFw9HQ5mJBcEYnrkpboiCGLnouz84EBQ39iO2JgxUXPZR8mHw6fEmoD6J9IlO1BuV5EKiBNEQA+hI/dUapNCjx00POPeGWAna55V6cRjSY4HBNOEN+4p62mjLGVF7PTCsm6IBxyVOTSSpi2kaFiRuKCInmIihEp1wk4yBlJ0REnXwjFUCVL6V6AVC",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-19T22:42:10.512Z",
+  "lastRunAt": "2026-12-19T22:52:09.911Z",
   "queue": [
-    {
-      "id": "18021119465952316",
-      "likes": 101,
-      "timestamp": "2026-11-16T01:13:16+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DfyJiWqkm8P"
-    },
-    {
-      "id": "18129910975737850",
-      "likes": 101,
-      "timestamp": "2026-09-05T10:18:03+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Dc5upXZEm55"
-    },
-    {
-      "id": "17908907445504124",
-      "likes": 96,
-      "timestamp": "2026-09-24T11:52:00+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Ddq0gIyEgLX"
-    },
     {
       "id": "18035170706911236",
       "likes": 95,
