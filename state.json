@@ -2529,41 +2529,46 @@
       "targetId": "18659228107012903",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhIfo3oBBoW",
       "updatedAt": "2026-12-19T14:00:45.094Z"
+    },
+    "18120111524015545": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-23T01:53:03.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgEPp1hkhZN",
+      "attempts": 0,
+      "reason": "A time-sensitive rumor tied to the Gemini 4 Neon launch that is no longer current by the time it would go out.",
+      "updatedAt": "2026-12-19T16:51:10.752Z"
+    },
+    "18020129402737651": {
+      "status": "skipped",
+      "sourceTimestamp": "2025-08-17T13:53:55.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNdVkKDtnSV",
+      "attempts": 0,
+      "reason": "Time-sensitive launch news (Tencent's Yan unveiling) that is no longer current, and it's written as a thread opener ('🧵', '1/'), which the single-post format doesn't allow.",
+      "updatedAt": "2026-12-19T16:51:10.752Z"
+    },
+    "17969022206981514": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-27T15:56:12.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgQDUtVEqW3",
+      "attempts": 0,
+      "reason": "A dated reaction to a viral one-off comparison; it also presents unverified speculation as fact (that Claude deliberately sabotages ML work and that Dario Amodei is running a 'spy') with nothing to back it up.",
+      "updatedAt": "2026-12-19T16:51:10.752Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "V88ETY0WQzU9ldSKGHJWRZp4wCkqjLI2IgCPNZAPfjlZwemxG9d/1MXNNN5KzZkF1EcQrxbn9s2VYMB1TlkjmjYvJtCodVRTmggGB5lIi1K5Md8CPsSFzHpQV+MiO11p5gGBjviN26pU+To/Y2vA2Z3AyB+YCEg8Ab1NktnG3ajMT9IaMW+qNco6uca+SEDQyNyH2yfSZAqAtYrdTVXGHVLthDmHXzZ7pZ3LTiDdj3Sedx0Sff0lyWRZlHGQYlBGNaDiELlw9NWskveuDuAYusNEVVG1AUrJ",
+      "cipher": "TrYju+lPq+EbNET7xZTwCu0WKqKSZRq2mocO/Bhme88w+q070AAVEbEnmVPoQuuHpOERm9LwUNzcCtJRMzZho91yWb02hDy+jTSb0wBRkDH6ikIjfZHtOGhzfXhPv8CHF0fZCWv2PhOTbwf61qAqo9R8VPLeR4IKztxWEoR5WVOrPgqYRDsZpLAgJR/R8vu4ziOgDUBWtjw0RSoKu/sehLF1a53R6CluNGvH+51Va/L3RzBCJidjSqISU/xp71NLAJS4r/qZvuH84cBimfHMp0kYWprVqjWc",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "0pSsXdzlRxyx3odeuEUQ3SB4oyKKlIMHT4l+wXlO9jtvsBPkNvkFEst9Xr3vSbWVJhgNOjFgDwQsJ5gcOEYOGefyl+pT6S3qZiv6g2Pn03qya882V2BiMTHEDkyF4BfpO0TqyvbpXkgZmfvLokCEW2YrZ4YPYC3fQYlE9fq97kmdqN/clKWA4jEmHJi9GaGnes1Iyu/HqWzGqO0YOK2zlA69xvTJARJ0xhh199pP7i0Kn0XPTZx09XqKekP+68F3NSJKAShCW7EtRAVxVukm6BK8hAh5T0sF",
+      "cipher": "6xVNM+5i0fdK0s+ODwpRj81lPQvLToxxUDlxkkwJgDbVxzOBMqMgDZI9xNSxNbbvq6GbafpRwEk2MGSkZRn4ykiY7orRwBWtIQ3hfzlMYGER7awqel4smxihDusAIePFlIXxQ6TL2IuPzOuQdLtLF5+WK0HKMCXQqgnOd9bIaqxLX00ENLNNsLrRGb3huoJCPMjQSb6XZkzjwdEHtEHwa8FeBRSHxUhCWZz7lGpz+uNlN3zjfcbBpw5zPTal7aUKTn7snLZ/aekhsLiTCw6BT4BoJQ6mMO/Z",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-19T16:41:08.628Z",
+  "lastRunAt": "2026-12-19T16:51:10.752Z",
   "queue": [
-    {
-      "id": "18120111524015545",
-      "likes": 112,
-      "timestamp": "2026-11-23T01:53:03+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgEPp1hkhZN"
-    },
-    {
-      "id": "18020129402737651",
-      "account": "en",
-      "likes": 11,
-      "timestamp": "2025-08-17T13:53:55+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNdVkKDtnSV"
-    },
-    {
-      "id": "17969022206981514",
-      "likes": 111,
-      "timestamp": "2026-11-27T15:56:12+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgQDUtVEqW3"
-    },
     {
       "id": "18041962820367208",
       "account": "en",
