@@ -305,7 +305,7 @@ async function toLinkedInImage(bytes: Buffer, type: string): Promise<Buffer> {
   return sharp(bytes).rotate().flatten({ background: "#ffffff" }).jpeg({ quality: 90 }).toBuffer();
 }
 
-/** Mirrors new Korean Threads posts to the LinkedIn profile, when LINKEDIN_TOKEN is set. */
+/** Mirrors new Korean Threads posts to the LinkedIn company page. Never posts to the personal profile. */
 async function runLinkedIn(
   env: CrosspostEnv,
   state: CrosspostState,
@@ -318,10 +318,21 @@ async function runLinkedIn(
     lines.push("Skipped: no LINKEDIN_TOKEN secret.");
     return { summary: lines.join("\n"), failures: 0 };
   }
+  const organizationId = env.linkedin.organizationId;
+  if (!organizationId) {
+    lines.push("Skipped: LINKEDIN_ORGANIZATION_ID is not set, and posts never go to the personal profile.");
+    return { summary: lines.join("\n"), failures: 0 };
+  }
   let failures = 0;
   try {
-    const client = new LinkedInClient(env.linkedin.token, env.linkedin.apiBase, env.linkedin.version);
-    const me = await client.me();
+    const client = new LinkedInClient(
+      env.linkedin.token,
+      env.linkedin.apiBase,
+      env.linkedin.version,
+      undefined,
+      undefined,
+      organizationId
+    );
     const deps: LinkedInDeps = {
       source,
       target: dryRun ? undefined : client,
@@ -337,7 +348,7 @@ async function runLinkedIn(
       maxPerRun: env.linkedin.maxPerRun,
       maxAttempts: env.maxAttempts
     });
-    lines.push(`### ${me.name ?? me.urn}`);
+    lines.push(`### Company page ${organizationId}`);
     if (processed.length === 0) lines.push("No new Threads posts.");
     for (const item of processed) {
       if (item.outcome === "failed" || item.outcome === "gave_up") failures++;
@@ -448,10 +459,13 @@ async function tokenCheck(env: CrosspostEnv): Promise<number> {
       console.log(`${name}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
-  if (env.linkedin.token) {
+  if (env.linkedin.token && env.linkedin.organizationId) {
+    // A page token has no permission to read who it belongs to, so there is nothing to look up.
+    console.log(`LINKEDIN_TOKEN: set, posts as company page ${env.linkedin.organizationId} (not verified)`);
+  } else if (env.linkedin.token) {
     try {
       const me = await new LinkedInClient(env.linkedin.token, env.linkedin.apiBase, env.linkedin.version).me();
-      console.log(`LINKEDIN_TOKEN: ${me.name ?? me.urn}`);
+      console.log(`LINKEDIN_TOKEN: ${me.name ?? me.urn} (LINKEDIN_ORGANIZATION_ID is not set, so nothing is posted)`);
     } catch (error) {
       ok = false;
       console.log(`LINKEDIN_TOKEN: ${error instanceof Error ? error.message : String(error)}`);

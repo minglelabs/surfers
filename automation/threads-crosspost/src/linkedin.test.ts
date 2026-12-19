@@ -229,6 +229,25 @@ test("LinkedInClient posts as the token's member with the versioned headers", as
   assert.equal(body.content, undefined);
 });
 
+test("LinkedInClient posts and uploads as the company page when given its id, without asking who the member is", async () => {
+  const calls: Array<{ url: string; body: any }> = [];
+  const fetchImpl = (async (input: string | URL, init: RequestInit = {}) => {
+    const url = String(input);
+    calls.push({ url, body: typeof init.body === "string" ? JSON.parse(init.body) : undefined });
+    if (url.includes("/rest/images")) {
+      return new Response(JSON.stringify({ value: { uploadUrl: "https://up/1", image: "urn:li:image:1" } }), { status: 200 });
+    }
+    if (url === "https://up/1") return new Response("", { status: 201 });
+    return new Response("", { status: 201, headers: { "x-restli-id": "urn:li:share:7" } });
+  }) as typeof fetch;
+  const client = new LinkedInClient("t", "https://api.test", "202611", fetchImpl, async () => {}, "12345");
+  const image = await client.uploadImage(Buffer.from("x"));
+  await client.createPost("hi", { kind: "image", image });
+  assert.equal(calls.some((call) => call.url.includes("userinfo")), false);
+  assert.equal(calls[0]!.body.initializeUploadRequest.owner, "urn:li:organization:12345");
+  assert.equal(calls.at(-1)!.body.author, "urn:li:organization:12345");
+});
+
 test("LinkedInClient uploads video parts and finalizes with their ETags", async () => {
   const puts: string[] = [];
   let finalize: { uploadedPartIds: string[] } | undefined;

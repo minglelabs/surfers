@@ -61,6 +61,8 @@ const envSchema = z.object({
   INSTAGRAM_QUEUE_TIME_ZONE_KO: z.string().default("Asia/Seoul"),
   INSTAGRAM_QUEUE_TIME_ZONE_EN: z.string().default("America/New_York"),
   LINKEDIN_TOKEN: optionalString,
+  /** Numeric id of the company page to post as. Without it nothing is posted: never to the personal profile. */
+  LINKEDIN_ORGANIZATION_ID: z.preprocess((value) => (value === "" ? undefined : value), z.string().regex(/^\d+$/).optional()),
   LINKEDIN_API_BASE: z.string().url().default("https://api.linkedin.com"),
   LINKEDIN_VERSION: z.string().regex(/^\d{6}$/).default("202611"),
   /** "true" keeps LinkedIn in preview even when Threads posts for real. Otherwise it follows CROSSPOST_DRY_RUN. */
@@ -105,6 +107,7 @@ export type CrosspostEnv = {
   };
   linkedin: {
     token?: string | undefined;
+    organizationId?: string | undefined;
     apiBase: string;
     version: string;
     dryRun: boolean;
@@ -169,6 +172,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     },
     linkedin: {
       token: parsed.LINKEDIN_TOKEN,
+      organizationId: parsed.LINKEDIN_ORGANIZATION_ID,
       apiBase: parsed.LINKEDIN_API_BASE.replace(/\/$/, ""),
       version: parsed.LINKEDIN_VERSION,
       dryRun: parsed.CROSSPOST_DRY_RUN || parsed.LINKEDIN_DRY_RUN === true,
