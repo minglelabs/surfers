@@ -2510,35 +2510,41 @@
       "targetId": "18015095789777019",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhG3KaYBktH",
       "updatedAt": "2026-12-18T22:47:57.286Z"
+    },
+    "18096033968194348": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-22T03:52:34.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgB4iV0kq-h",
+      "attempts": 0,
+      "reason": "A time-sensitive reaction to an unverified rumor that Claude solved P vs NP; it is no longer current when posted late.",
+      "updatedAt": "2026-12-19T14:00:45.094Z"
+    },
+    "18177299980446402": {
+      "status": "posted",
+      "sourceTimestamp": "2026-09-30T03:14:13.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/Dd5VxOcDe7Z",
+      "attempts": 0,
+      "containerId": "17920776264558478",
+      "englishLength": 452,
+      "targetId": "18659228107012903",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhIfo3oBBoW",
+      "updatedAt": "2026-12-19T14:00:45.094Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "Bc7FTNKRJ/syG2K4E0Pc2zvrILFODu4+FlO9kxClu3V5jSuAQUkVpmRnVFaLVao1OpQBm/d+Y/TRPe74HepTuH1c1FAyd5gQsm3LY8S0uwt7nrmNC5OLpLHylg7S1L74ESg7pMvbMnX4BwNRPUVZLtFGOlqkdiGhC6WmKdrFcQhSebgxG18DjlWuVcwMj+tPUG+Ni7Ajc8QR2wnWkqO/pD6S4o8gVvbjIBlnE82YcdLHvKNrOWepo9gX7iYsjq0WaKjWlTuyfZ69JWrOhSS5vBsLRow+Oz6M",
+      "cipher": "xTNcZkObol+E4cwhVDrIluJ964jdSKPVmKz7DIzFozvtmI0dHrxnPEru9EowMHItlpIkZRYoxTVybbEJ/UXe0YckKPnOUJH9xbvx37mZhbKtlu+IREhiCnwUU7E3y8WOjIcmHsbQ3nat/m1nB6ut8KzU/ctSmRGsk9AaG2IIPbOf+iLwEP6wS7fTV8YLoyKSZYAQIa0nDRWe5xX5zI1Nn7FcQd7utm92JhJu2t55/yAvhNh0XM1CWyZ5iguNVDDaNHUrLBPGUGl3JDjsuvzo73w36tvL9PSl",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "bPsRTEd4RadfgqsyM/UM4U2tF9HWbag+alqyikCffF13bSxb+izryB+OdHyK0Y7MwbtpJeQBI8b367PLAMfFTFX4S3YO0Lc/iibTuMrEkVeVHRniEvYVg4fSeebvfH3fFYuW4U0FExHi4Q0Dav1TtSEpGokc54tkF89jGUsEX1rwoQFyByoPhOcZkNh58trYZUHV7MOrD3SLUeIeToh3p2BEUCAfTY8kJn9X9BjziVzRgcPVcZ9+IWjEbc0AspL1qFtmbSmf+HYqH9DlnrlqXMmo8sGFWNkm",
+      "cipher": "JARHMkOd68/0NqGUCVoiArIDFqmywTbGMePUKjIq3hY6vINKh5g3qeE9kDm5vcrcAkT/oudo7H3I8dux3JnP0PUPkMbtnWMBRsmEljnlQEhtXKpqjPMRgEdl4Yp0n2NaDbZp+UV2k7JniKlN3F+cKJedZbpYhme7y7sI8WyLNfNKLcH2STisW8j/z1agoWUrCo8XYvZFb6gNYBGVhawn63gxhVJ88Jsfsm3m42lqnsBEIfWX4QW3NmeTwMXKM37QSdFpDbEEpNaTno4cYy35t8BR9MhiWHfz",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-19T13:53:53.783Z",
+  "lastRunAt": "2026-12-19T14:00:45.094Z",
   "queue": [
-    {
-      "id": "18096033968194348",
-      "likes": 116,
-      "timestamp": "2026-11-22T03:52:34+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgB4iV0kq-h"
-    },
-    {
-      "id": "18177299980446402",
-      "account": "en",
-      "likes": 11,
-      "timestamp": "2026-09-30T03:14:13+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/Dd5VxOcDe7Z"
-    },
     {
       "id": "18120111524015545",
       "likes": 112,
@@ -3396,7 +3402,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-18T22:47:57.286Z",
+  "lastQueuedPostAt": "2026-12-19T14:00:45.094Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
