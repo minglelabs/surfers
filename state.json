@@ -2553,29 +2553,33 @@
       "attempts": 0,
       "reason": "A dated reaction to a viral one-off comparison; it also presents unverified speculation as fact (that Claude deliberately sabotages ML work and that Dario Amodei is running a 'spy') with nothing to back it up.",
       "updatedAt": "2026-12-19T16:51:10.752Z"
+    },
+    "18041962820367208": {
+      "status": "posted",
+      "sourceTimestamp": "2025-08-20T05:41:13.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai.global/post/DNkMFWtNyg0",
+      "attempts": 0,
+      "containerId": "17920799202558478",
+      "englishLength": 357,
+      "targetId": "18666604615060863",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhI0R2rhVHf",
+      "updatedAt": "2026-12-19T17:01:11.322Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "TrYju+lPq+EbNET7xZTwCu0WKqKSZRq2mocO/Bhme88w+q070AAVEbEnmVPoQuuHpOERm9LwUNzcCtJRMzZho91yWb02hDy+jTSb0wBRkDH6ikIjfZHtOGhzfXhPv8CHF0fZCWv2PhOTbwf61qAqo9R8VPLeR4IKztxWEoR5WVOrPgqYRDsZpLAgJR/R8vu4ziOgDUBWtjw0RSoKu/sehLF1a53R6CluNGvH+51Va/L3RzBCJidjSqISU/xp71NLAJS4r/qZvuH84cBimfHMp0kYWprVqjWc",
+      "cipher": "xuhfHRvWyeCMzaYhLi1jkQLLspeqA4Fa96T7xQvb+7FPNUh235dD/FdPi6nCFDX25M7f8/N+sDttEag/ywuq5HWdAqN3KeDbl3aeS/pTul37Seh105PCUGTE8MEbC06UX0h37HvQe4ye1AfnwuJUqVQhQJaxo3amEajd+p6C6MxTYgnpE8M+ISgx92HCZcXIwvcFKGKIPu+BDfFQ5jXfPpBUAh9CgjJz5Ej/dCQOwP1mqaF24ntWTqe3nQNy5Xc/Hn3kk+ZiY/byDnxFL0MhOSDd0KHY8rA7",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "6xVNM+5i0fdK0s+ODwpRj81lPQvLToxxUDlxkkwJgDbVxzOBMqMgDZI9xNSxNbbvq6GbafpRwEk2MGSkZRn4ykiY7orRwBWtIQ3hfzlMYGER7awqel4smxihDusAIePFlIXxQ6TL2IuPzOuQdLtLF5+WK0HKMCXQqgnOd9bIaqxLX00ENLNNsLrRGb3huoJCPMjQSb6XZkzjwdEHtEHwa8FeBRSHxUhCWZz7lGpz+uNlN3zjfcbBpw5zPTal7aUKTn7snLZ/aekhsLiTCw6BT4BoJQ6mMO/Z",
+      "cipher": "d4lKab6yYxpX7anbRUmv7wTbaY+a54rmZmiOzucZ1IW6kJsls63uEviscLOM0j2v2cyQGlyQ9uZv92gYBKvNFipBjLpgBizfSby6w5T110//F1lNAx5NMLFoVk+gvGXqbq0G8G15r3dC1QqkyqB7wqU6tGEopHhKWhtGJfaEvFYl81V+VXo+Oyl2U5DZcP5vkhdqPQHRn7808ug3AAMpoo2CcPEfWL2xSdurbnEBNXaVDdfE+X3sWJe61LjbOkBTnv40VRqMhBauCPzqXLchPFHoiaFVCH9z",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-19T16:51:10.752Z",
+  "lastRunAt": "2026-12-19T17:01:11.322Z",
   "queue": [
-    {
-      "id": "18041962820367208",
-      "account": "en",
-      "likes": 10,
-      "timestamp": "2025-08-20T05:41:13+0000",
-      "permalink": "https://www.threads.com/@surfers.ai.global/post/DNkMFWtNyg0"
-    },
     {
       "id": "18176747539441319",
       "likes": 103,
@@ -3407,7 +3411,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-19T14:00:45.094Z",
+  "lastQueuedPostAt": "2026-12-19T17:01:11.322Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
