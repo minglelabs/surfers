@@ -102,8 +102,10 @@ jobs:
           INSTAGRAM_FILL_QUEUE: ${{ inputs.instagram_queue_min_likes }}
           # "true" previews Instagram only, even while Threads posts for real.
           INSTAGRAM_DRY_RUN: ${{ vars.INSTAGRAM_DRY_RUN }}
-          # LinkedIn is skipped when LINKEDIN_TOKEN is not set; "true" previews LinkedIn only.
+          # LinkedIn posts go to the company page only: skipped unless both the token and the page id are set.
           LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_ORGANIZATION_ID: ${{ vars.LINKEDIN_ORGANIZATION_ID }}
+          # "true" previews LinkedIn only.
           LINKEDIN_DRY_RUN: ${{ vars.LINKEDIN_DRY_RUN }}
           # Media that Threads cannot fetch from its CDN is copied to a release asset (media-host.ts).
           GH_TOKEN: ${{ github.token }}

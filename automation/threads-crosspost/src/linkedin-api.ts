@@ -1,5 +1,6 @@
-// Minimal client for the LinkedIn Posts API (api.linkedin.com/rest), posting as the member who
-// owns the token (scopes: openid, profile, w_member_social).
+// Minimal client for the LinkedIn Posts API (api.linkedin.com/rest), posting as a company page when an
+// organization id is given (scope: w_organization_social, and the member must be an admin of the page),
+// otherwise as the member who owns the token (scopes: openid, profile, w_member_social).
 // Images: initializeUpload -> PUT bytes. Videos: initializeUpload -> PUT each part -> finalizeUpload -> wait
 // until AVAILABLE. Then POST /rest/posts. The token is sent in the Authorization header and never
 // included in errors or logs.
@@ -46,7 +47,8 @@ export class LinkedInClient {
     private readonly baseUrl: string = DEFAULT_LINKEDIN_API_BASE,
     private readonly version: string = DEFAULT_LINKEDIN_VERSION,
     private readonly fetchImpl: FetchLike = fetch,
-    private readonly sleep: Sleep = defaultSleep
+    private readonly sleep: Sleep = defaultSleep,
+    private readonly organizationId?: string | undefined
   ) {}
 
   /** The member the token belongs to (OpenID Connect userinfo). */
@@ -119,6 +121,7 @@ export class LinkedInClient {
   }
 
   private async owner(): Promise<string> {
+    if (this.organizationId) return `urn:li:organization:${this.organizationId}`;
     return this.personUrn ?? (await this.me()).urn;
   }
 
