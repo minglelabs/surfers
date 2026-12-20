@@ -2682,28 +2682,33 @@
       "attempts": 0,
       "reason": "A time-sensitive reaction to the backlash over one specific Tibo usage-limit reset, which is no longer current.",
       "updatedAt": "2026-12-20T14:14:40.444Z"
+    },
+    "18122113144821192": {
+      "status": "posted",
+      "sourceTimestamp": "2026-12-09T10:53:45.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DguaQBUkgdL",
+      "attempts": 0,
+      "containerId": "17920942839558478",
+      "englishLength": 329,
+      "targetId": "18126255293053933",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhLHO1TIUNE",
+      "updatedAt": "2026-12-20T14:24:48.887Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "L+fqwHEizXU+S70GV/tJ1273Ah9mF0wAZJASNDGh2m/yoMFwoPtLarK4l8MyUQB1R5KvNH9wyKxnZ0PUzaw6G7CX1Z7zFZ6jGzjQZazkREpw+5h6qvD+dkpU8ieKAcV7lCbPMnlPzogUr+EZfzhawOPhUKdTzZfCrCl+hWYpfekBL/V2/9/eMf5cln+/+VtDo9iXGNZAnvYzDu8R+U91Ogac3BjhYh5PszeipK5Mw6wBuoxMWhZe9WCscQV/lf9wX0t4l61iYsCdkVyp6zp1k6e9wfpyiSp4",
+      "cipher": "WYzJbnUc0TpQe/Ywi4Ri6vntPJLsVc54/uVD7Vb9JA1NJbeswO+XrsbKDlcU3sFFkWTitL5pKcVfHQRAuTP6Cfqa3n5Zi4t4xgpQkLKnzrtMGd8QCGPATNQBr3LMCenDyqdQSYl6rgNWGSppfDaRXmvihbn3yFLk0+lBhYQStvTul6fYhOii9hLUOq5SbXZrB2zvjy6F/8ChzY3xDTbb/0Rfb4gxs0fRatOHeBN1chcabyn+mUr6DAeX25XNWPJrDdBO4388BXbnKaCl/8YY1bKHGdQ+ozYS",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "eS9mtX8w9ADgp3ci/c7FOOW8bq4gfRAKnV4FCCjPOeQkMXCzZuGDzlt1ZOafnaTpPWaoHZrITzqVfoyrxV+BlS/T0uEEoAk86+usRDUXThweWztOp43Zanv6uFKSaHWQXfD3h7U/POXIHSe7Tks5X7XBaWhu90na7brvIUIawJbXzXMc3cp56XrTle+EKqMHD0rleurlxVcCzacNBaaV+A9dmKcQcO0yrywTWqKcCpb7jGICDBAMzp2E1FPWn7GJuG503pOW18+BcVdu3LZlp2rHDj9GJLHk",
+      "cipher": "2STRmDVH7GXccEvdESx9NNB3UXjpm2/SGciCyhsDFGZOtXd1iSSQjPReVOtZlowTEx5UA83eo0nv4EmDVoqcp4ddXE0ZzlcDUBqCl4MBtCBGX4T5JqNefXNCNfak+LGF9277pf6jRt2Icwp+LucVKMCrhqC2QhTwTHGxIUrCa4z3DCNdJS1jMBnb0S6aD4It3y2pXdYGBl5XC1Z7jDfLZwL4JgDlm4jH3SpOnAK9dANOWwy/0Cc4aBcJ8krbW7iY8sXHAR4Na05TnlRpomdcC726raPnwvN7",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-20T14:14:40.444Z",
+  "lastRunAt": "2026-12-20T14:24:48.887Z",
   "queue": [
-    {
-      "id": "18122113144821192",
-      "likes": 76,
-      "timestamp": "2026-12-09T10:53:45+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DguaQBUkgdL"
-    },
     {
       "id": "18121572275010305",
       "likes": 73,
@@ -3443,7 +3448,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-19T23:02:12.742Z",
+  "lastQueuedPostAt": "2026-12-20T14:24:48.887Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
