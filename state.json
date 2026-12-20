@@ -2734,40 +2734,46 @@
       "targetId": "17911670760656096",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhLuOkan6v7",
       "updatedAt": "2026-12-20T20:05:58.313Z"
+    },
+    "17902843524397420": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-30T07:54:59.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgW6g8zjY0C",
+      "attempts": 0,
+      "reason": "Time-sensitive reaction to an unconfirmed rumor about Gemini 4 Helium output, likely no longer current by the time it would go out.",
+      "updatedAt": "2026-12-20T22:56:01.130Z"
+    },
+    "18103529900363166": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-27T14:27:04.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddy0okgkllR",
+      "attempts": 0,
+      "reason": "A one-line reaction to a passing trend ('even a Tibo version is out now') that depends on Korean context and the moment, so it no longer reads clearly when posted late.",
+      "updatedAt": "2026-12-20T22:56:01.130Z"
+    },
+    "18177109606457340": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-21T11:27:14.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgAHxeiklHR",
+      "attempts": 0,
+      "reason": "A same-day reaction to the November 21 Riemann Hypothesis proof news, so the hook has lost its timeliness by the time it would go out.",
+      "updatedAt": "2026-12-20T22:56:01.130Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "79DHilMZdKff9pXtxCrWI1KVQVIgvcBuidLSi5U43Wgk96JOo02EP/fXIzJ0dfXajVB7e3g13KXj2IAq9wrIUsurHXz6qTgxA3ja0/JWNpPbDXUClPoP4WEygHvOavvEjM1a2UkMJOmYWo3bcAs9R/h58jQaZl3hyYq2/Wgxj0kgp6v7+IvGXuBAThDdDVoX3vHIJAaqscVsP86sKwD8vxP1wKqcQUb54wV5zl8g+9ctxbVii4sjTHHUFp+LuAVwZFuOVcPzu9sSOcFNK58MmQkfb34ueJrc",
+      "cipher": "wwlQo7S8Xt33skoprB3iwGwUc7hxl66mrna2hyfJpIe2Y0GrR94jl/uYw/vVWzTYp2tqTiZW/qZ1fYw5fqFtzKPVQFi1lPwFrTEZ0ZV4qvEzwy0l/V2t3cUPHIZ+o0NjJKQrNAtzpzTvANgTg81yRWg/e/JmxM49le5QI0f/Dtz4DtP+9SuPM05eSFtvF2YjE4g8vtCcDKOSkvNp/Z3UlGlBssFjbJtVmOS1+rYsGdF1mUBdEfkTGF/0ibkZrcJVy2EwVmUP8MYN8qyPbQyLc91XQaxA0B5O",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "jVt75TzKUEX3Lv068vP6/suQNGjjJOsPWRK17XyRagNV5H0Ayp6J241YDl0OSGMsEENa2gjgHfJx4KHFjn2vDoeixMK/Y5EbdufvyBiBQ4kidLDRJN4usetVSf4kDn5OGb0X3ag9IB7fqF32f+z2d/WmtEeOq/LdVFU7iuItzUmcURjtypiIIRmQ0ZKjb7ZxYwPlFznpXGJAut0LwhmRYd7BfQlUnNbGPe0P7FHy6YKNuPWUDDxUMKQxFJM9KkTKOguCeULB1MEuAbh954LzbHPS/Q6VOAqq",
+      "cipher": "iKXszgk6Hq9EWNqDu4xlrkbYCDnYpIT8Hoe1MoyS/VcGQdgwjU9gwFdLmuUuhu95a6jBUqM3E96vvnpKzDbIxBFVFFLEOftUaIJIzRrmBtmUOsDOasMatP8gqw8bwJbvW1q0RlIK0VJ3A2SmyeW9I1vyfGx5XFOVods4pnb6hfCSXLwbIN9txOUcHzxSLDs/6lxZRzskEEXK/L/EyKMW2qYjcYkEI0SMWgdbnmSRp5S0wYppa03U6PB6rQd2KxJ73MoBVYDlk3saaJnCCfeJ8tNT5z6ImEI+",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-20T22:45:57.082Z",
+  "lastRunAt": "2026-12-20T22:56:01.130Z",
   "queue": [
-    {
-      "id": "17902843524397420",
-      "likes": 65,
-      "timestamp": "2026-11-30T07:54:59+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgW6g8zjY0C"
-    },
-    {
-      "id": "18103529900363166",
-      "likes": 64,
-      "timestamp": "2026-09-27T14:27:04+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Ddy0okgkllR"
-    },
-    {
-      "id": "18177109606457340",
-      "likes": 63,
-      "timestamp": "2026-11-21T11:27:14+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DgAHxeiklHR"
-    },
     {
       "id": "18110274865965155",
       "likes": 62,
