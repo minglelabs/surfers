@@ -2658,40 +2658,46 @@
       "attempts": 0,
       "reason": "A reaction to pre-launch Gemini 4 Pro benchmark rumors is time-sensitive and no longer current by the time this goes out.",
       "updatedAt": "2026-12-20T14:04:39.157Z"
+    },
+    "18113722205091613": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-18T07:33:29.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Dda6JcLEpEG",
+      "attempts": 0,
+      "reason": "Pre-launch speculation about Gemini 4 Pro versus Astra 6 and Fable 5.1 is tied to that moment and may already be outdated by the time it posts late.",
+      "updatedAt": "2026-12-20T14:14:40.444Z"
+    },
+    "18126739204866771": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-24T11:56:02.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddq09q0ksqc",
+      "attempts": 0,
+      "reason": "A reaction to a breaking rumor (GPT 5.6 requests reportedly routed to 5.4) that is time-sensitive and likely no longer current by the time it would go out.",
+      "updatedAt": "2026-12-20T14:14:40.444Z"
+    },
+    "17958430296219235": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-09-27T05:26:32.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddx2xjfEoG0",
+      "attempts": 0,
+      "reason": "A time-sensitive reaction to the backlash over one specific Tibo usage-limit reset, which is no longer current.",
+      "updatedAt": "2026-12-20T14:14:40.444Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "9MGyNKJZAXyeQu4b5fQ1uZtTxuVBDK41XbVzVm++ZJwZUeu0fRwCb8jQVK3zK3pdS4hXqx0dBMqOUW7xuQUEC5JL5YQ+T/V4TA3VUx1WbrPaZUtD//x7FX+OYkT/UMo7b6oUuL3uqK3q/g3D3jUVC9k8JX/oza1y7z8kgw7I3Tgr12XuHa0+U1O8Fcu/Zur5+DmRd9hSCmh5aGWe5ok8UA5/CzZaYxwL3PkUKMi+bsBSG6vj4is+YJxdBOlld+vM2fJq14xwLutji6vj49sRGI5ilqwmN+II",
+      "cipher": "L+fqwHEizXU+S70GV/tJ1273Ah9mF0wAZJASNDGh2m/yoMFwoPtLarK4l8MyUQB1R5KvNH9wyKxnZ0PUzaw6G7CX1Z7zFZ6jGzjQZazkREpw+5h6qvD+dkpU8ieKAcV7lCbPMnlPzogUr+EZfzhawOPhUKdTzZfCrCl+hWYpfekBL/V2/9/eMf5cln+/+VtDo9iXGNZAnvYzDu8R+U91Ogac3BjhYh5PszeipK5Mw6wBuoxMWhZe9WCscQV/lf9wX0t4l61iYsCdkVyp6zp1k6e9wfpyiSp4",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "VbAx0T4PZb982ow8yPMIz4wrOWOybD+L+TQqpHAdIDUj9sZGn4PNuFodqa2RlS3uAQAuBVFBJ6o3kD774r5q5qlo4TzH7SMfxshMTJF2RrhLs7idBfPuGUavsSU7WwZjZGbGokTyBpK2+ri9eX4tBSi2UJW7tGzQ9ZzIwPICIK6fyRdN+19bq9xkPUz3hrz/SqUHwhGFGEyBpWAWCUQx06lKVXvh3qK2fqE8yRyJMiSSgjBFJqQo/TVT3mvJncuGoO/+B0A3p6zHgN+nGLusnYs5ZDAF1PbY",
+      "cipher": "eS9mtX8w9ADgp3ci/c7FOOW8bq4gfRAKnV4FCCjPOeQkMXCzZuGDzlt1ZOafnaTpPWaoHZrITzqVfoyrxV+BlS/T0uEEoAk86+usRDUXThweWztOp43Zanv6uFKSaHWQXfD3h7U/POXIHSe7Tks5X7XBaWhu90na7brvIUIawJbXzXMc3cp56XrTle+EKqMHD0rleurlxVcCzacNBaaV+A9dmKcQcO0yrywTWqKcCpb7jGICDBAMzp2E1FPWn7GJuG503pOW18+BcVdu3LZlp2rHDj9GJLHk",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-20T14:04:39.157Z",
+  "lastRunAt": "2026-12-20T14:14:40.444Z",
   "queue": [
-    {
-      "id": "18113722205091613",
-      "likes": 81,
-      "timestamp": "2026-09-18T07:33:29+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Dda6JcLEpEG"
-    },
-    {
-      "id": "18126739204866771",
-      "likes": 80,
-      "timestamp": "2026-09-24T11:56:02+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Ddq09q0ksqc"
-    },
-    {
-      "id": "17958430296219235",
-      "likes": 79,
-      "timestamp": "2026-09-27T05:26:32+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Ddx2xjfEoG0"
-    },
     {
       "id": "18122113144821192",
       "likes": 76,
