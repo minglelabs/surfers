@@ -2758,34 +2758,41 @@
       "attempts": 0,
       "reason": "A same-day reaction to the November 21 Riemann Hypothesis proof news, so the hook has lost its timeliness by the time it would go out.",
       "updatedAt": "2026-12-20T22:56:01.130Z"
+    },
+    "18110274865965155": {
+      "status": "skipped",
+      "sourceTimestamp": "2026-11-20T02:47:05.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Df8nc-UEphx",
+      "attempts": 0,
+      "reason": "A time-sensitive reaction to a leak about Google's next model (Xenon) days after Neon's launch, which is no longer current by the time it would go out.",
+      "updatedAt": "2026-12-20T23:06:05.765Z"
+    },
+    "18092711960174562": {
+      "status": "posted",
+      "sourceTimestamp": "2026-09-27T05:38:23.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddx4IRUEjCI",
+      "attempts": 0,
+      "containerId": "17920992786558478",
+      "englishLength": 116,
+      "targetId": "18121541618078640",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhMC6P9lnRJ",
+      "updatedAt": "2026-12-20T23:06:05.765Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "wwlQo7S8Xt33skoprB3iwGwUc7hxl66mrna2hyfJpIe2Y0GrR94jl/uYw/vVWzTYp2tqTiZW/qZ1fYw5fqFtzKPVQFi1lPwFrTEZ0ZV4qvEzwy0l/V2t3cUPHIZ+o0NjJKQrNAtzpzTvANgTg81yRWg/e/JmxM49le5QI0f/Dtz4DtP+9SuPM05eSFtvF2YjE4g8vtCcDKOSkvNp/Z3UlGlBssFjbJtVmOS1+rYsGdF1mUBdEfkTGF/0ibkZrcJVy2EwVmUP8MYN8qyPbQyLc91XQaxA0B5O",
+      "cipher": "BPIWO8Y6UDf2kw/p7MH8oafaByByf+j8dzPV1JxePSiinkWM4af7Yu037SlNj4ETiFZEc1S9Yd5gYENfT6DnCchuy0XuTjvofsf03wDGwjqDQZuhYl/zCL7VB02XkCP7XZrKq9+6GijGu/S8FP7nfGz8MdY4LO5UikH3ApbgG5IYeIbh27D0EkC+lp805VRN6nkCdW7TnBSzhJZfNrzKu6bQfPr1++CevWRBxp+bgDjjomkRn5+IxUEWyZ0AVdn9bUTPRvc47Oiy94Btr93mxph0jaql0cNI",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "iKXszgk6Hq9EWNqDu4xlrkbYCDnYpIT8Hoe1MoyS/VcGQdgwjU9gwFdLmuUuhu95a6jBUqM3E96vvnpKzDbIxBFVFFLEOftUaIJIzRrmBtmUOsDOasMatP8gqw8bwJbvW1q0RlIK0VJ3A2SmyeW9I1vyfGx5XFOVods4pnb6hfCSXLwbIN9txOUcHzxSLDs/6lxZRzskEEXK/L/EyKMW2qYjcYkEI0SMWgdbnmSRp5S0wYppa03U6PB6rQd2KxJ73MoBVYDlk3saaJnCCfeJ8tNT5z6ImEI+",
+      "cipher": "6Y/krRgWT8idnO3STCtX9EERoXd7UEZtQ5OvIvzz5wNk5YYFsax35J2nzJ5zGS032rCOKqnGOOg20Wv3/baJlvgNwZSjygXJhlnVUY31tiAhQAE4XU8kcFlKgd1OPnk9r5G/ivQyOmM3DDlPQWnbujKg9DpS6js4SMrLUPPnGJ4e8/s3GIgJv36+vmnYqTee9ZEw7IqLFX1T83DjToYlLij/y2Iz2Zuruyd3z2Ds54lg6ZzbxvLUgT4/WN9MB5brnsKs4na8Q7CgeY+D4TtMdrhSyZmdyUnh",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     }
   },
-  "lastRunAt": "2026-12-20T22:56:01.130Z",
+  "lastRunAt": "2026-12-20T23:06:05.765Z",
   "queue": [
-    {
-      "id": "18110274865965155",
-      "likes": 62,
-      "timestamp": "2026-11-20T02:47:05+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Df8nc-UEphx"
-    },
-    {
-      "id": "18092711960174562",
-      "likes": 61,
-      "timestamp": "2026-09-27T05:38:23+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/Ddx4IRUEjCI"
-    },
     {
       "id": "18082502339375084",
       "likes": 59,
@@ -3477,7 +3484,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-20T20:05:58.313Z",
+  "lastQueuedPostAt": "2026-12-20T23:06:05.765Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
