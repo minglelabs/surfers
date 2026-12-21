@@ -2788,33 +2788,38 @@
       "targetId": "18070468376541452",
       "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhNEUBpiGHE",
       "updatedAt": "2026-12-21T08:38:07.387Z"
+    },
+    "18082502339375084": {
+      "status": "posted",
+      "sourceTimestamp": "2026-10-08T18:05:10.000Z",
+      "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DePg9ACjQE6",
+      "attempts": 0,
+      "containerId": "17921066439558478",
+      "englishLength": 419,
+      "targetId": "18104607359651932",
+      "targetPermalink": "https://www.threads.com/@surfers.ai.global/post/DhNqOIGh9sX",
+      "updatedAt": "2026-12-21T14:09:22.663Z"
     }
   },
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "bTAu6fFgutRrCnuU9wZoiyjcdO8u+g/hmaFdD1C8XQJ5dYwkziSONkWNcugYNSZ+hMUJqlO5QlUzvxx1cql2376fC/TOXuVPNATbmnk6W2IFxs3Jz2l9LGMEwfyHLnMpNG+5RWlmabxtXrTgifRxFSg+fAALtuPEfS+F/Fv15Ghz5IqyyM5gRmhPyT+gzEewuQlpHbdN8xq7bjyKbaWhg+/Qx/94ytQeIYURsTYzi9WPonnE8rFUCf3e5h6pkTAvS0+TyAOOfNp+/9Ed3am7a3PXkq6cIaR9",
+      "cipher": "DNC+7qnj5BfKYB5s42LJ/i1OcUwsJMUBu1OWzjg2JoizCOXv7Q6381lOOoZVkIzWvtFnuB7Qnp7qGeeBx2QxMRmNyqSZYyH5tNR+utX82j7kVqLzNLWOdctYsxcnSJ2aR6qZ1OhAPm4LqV7RcXSUVvX05IbU+ME/Rfn4EoCIHZlbURiaMxXgtO4mZM5EDG3n8hmfQvIkddspwtHXANjhQJUVp33v95VQD6Dd+rmnyz9EC/IWjXNsj+mPlo/2yT8lkdrXYV/qch33vNkz2w8LdPrxI382DAPW",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "GL4EdQR1BZJCfX1IqoTsosZOM/5g5S063+kxKcne5bqXZ7OIluq+cgsWDwAXikKsuOF9BiGKnG+2ompNyU25CU2wP08jDJNBRmt1c7c7uYzEecrrXjqsnhfLE0RI3EEojDHngeg8SDxBUfJ6NZk4srPNS0h4P+ejGPWHNPxDqHARduBnlooVjSLM1Q8mphnVchz3JLrgy+KYWudTUPlY6BuKTquO9cjVCc2BeRs9CcVsuwYt4L85ff1UUD8evdoB30hxLcPm0Jdi39dVjSw0mmebXpM4fwA6",
+      "cipher": "aksHY3eB5guMkz7XO8qLZrinwKR2hFaGAY0hNMmlK3U4aavaAW+a75gUXgMrY0LFUkrom/oKRJrfCmGy6KN05BJdZC055Bl9qhjGY7hde3s8Of+SIbQnK6gQtubW7mTJy4yzdCAmKYICeYppU8eVDTo4YSu+m4+mxJOOPuOGZK3grI+nTHVSGZ49wo47CX9dvJAE0GrN/DjxR1PWxARg48c4sSRQrcIcXEFrzXJ5bFfDoWAexYVu6ujg6tdMxY7IdXhyBSgFWPY0lxUNCD65D4kORpdORYZK",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "ig_ko": {
       "seed": "3ddf133b308677e4",
-      "cipher": "zk7Enja+/Z7MutkjSwUPag6MGpuNSdkpdA2swCHccRinAHeN/JnUajsCDapQi1/aCo6cUiOMN0H0z1J7/IyK9YwBD3wzGc04EUpuKKYTYtzlsoh/sXbNksukIPBUuuwISwPYPCS6ZP4sMQhOo4eGIjbCX1FZCygubeBQbj+ycbP+iEPcCApCGRhY2oMIdk68hyERz7FQxL9aGUVFITDgXsQjRRZlUJt3PUtRH5QBu3hT27nA+XetofU3KsGzQx1galskY5rLyi3TuyfXExefvAW2+EKvPczK931nV+3nJdZnd9v99pc=",
+      "cipher": "xbFngjPRtblFkVC/L5F8oVsQEOV6ecZtLUXy4SZRG562zASk6pHcETocqCUk8tYM/D7mZn8lJsormxEc/ZfBd/OETrrgNIlB12BE/KJFimNdWZ++MIQ1PQF4ziltexDjD/TuwHmBinXj+aXaj4wSf7CmZg2IyFXKLKmjX2SDAr6eRWOP29pWNpIS0JZcIJCmhnMEGC3iQupG3T1BaT3BR5SWYC2I1CC9z1rRE8H0NNjTZFRvFmvYPiPhtkqbSRaaPRrv6D1YdNCXeBI2LhBQwUMyuphY1xkr4iAc8fMbcUzGAOY0T5k=",
       "refreshedAt": "2026-12-21T08:25:34.242Z"
     }
   },
-  "lastRunAt": "2026-12-21T13:59:08.268Z",
+  "lastRunAt": "2026-12-21T14:09:22.663Z",
   "queue": [
-    {
-      "id": "18082502339375084",
-      "likes": 59,
-      "timestamp": "2026-10-08T18:05:10+0000",
-      "permalink": "https://www.threads.com/@surfers.ai/post/DePg9ACjQE6"
-    },
     {
       "id": "17956893813015968",
       "likes": 59,
@@ -3500,7 +3505,7 @@
       "permalink": "https://www.threads.com/@surfers.ai/post/DdDdvv_ksQx"
     }
   ],
-  "lastQueuedPostAt": "2026-12-20T23:06:05.765Z",
+  "lastQueuedPostAt": "2026-12-21T14:09:22.663Z",
   "linkedin": {
     "startedAt": "2026-12-17T08:10:59.112Z",
     "posts": {
