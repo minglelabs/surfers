@@ -2782,16 +2782,21 @@
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "xGLkk0UrDajmMCl/t/j/5Wn6Q47omJwhK6LjLETQciIMvpwLbpsyxUFID6P+Eh9QkO39JQx6/iPBThV1ydU1TXOayvZL1c2b6vEHom/72IVY/HsokeiGv5b6CwsMCKqZ1Wso74VkCAH5RBCuJELQnReRTvL2OdVX0rqRx+RuqXx5LWa8eq0Mogg3ZR13yBshAY1WnuO0bAr+JMBO+keKQlOD/cZ3Kps2P3oWsas+5gGb6WSqgebhv81MHYixg6JwSqE069laC3rDdWwnVZNSWCd5mLfzhYJf",
+      "cipher": "+YQeTqG/w8jXpKVBBQr+wHOsk/sNXG0vYvzlbXIPx0uIIT7aodgY4RQBwpdHG6Cpi/T+pmOCgEDc8dSrTKZ/1huIXRtryvFIp5WPRWJoOr/IoFo/XFIupLVt89I+syfCYLzH6i5SjYKuvgTzgdM4/+3HObj5Ch4g/DPprwK4xsZQ88whgd3dnCPoLKU/rUr8tFtQeLisvLojpH/1ClfolVlt4xIHNI0BqsSaLits74r86djj+4WmC9NpDXhJm4JOn2PSYmhc2BK7U+7CH2gv0BkWIn3sTpP1",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "t2Lu+gBOodssnGqZB/vUYJrZT68zFmNgvlWlaCqwmg7NCKHSwlQDLwslWBq9Vqr/3/sLob+O7f7ESB+7hIrTZBpBc+zVnkSji0l0D9Rzk8komp5KfvgGBWlq51z4znJBLUTzBaE2/nf0uLInSU4hwLWUWYzCNXonAbqIaNWkaiwN8bQSlg5MHGtw1NIc7pyaFhenpPFpPmK7cWgnuj8+DBp52viAjzfxLhVLx9W5nN/KDz8u9JIQkrkKreatcSxK4TvS1hkjrvT/yIN/Jq+H2XB6VFjD88bx",
+      "cipher": "TEoC6aBW0+s1InlUo2SsU/kolowMrhsmIFAR1aj1T6tl2M4TxcYpNvin0JIU6jeuFTZEcQydGHzrD0UutuMFUxfE2Z8NRpmb8cTuAy1DAFPO1ET43VbXF4dscJOt1TWR4BtgEPQmdJjd3wU0JeIg4KfJFuoWtb8vQwpFxh/5xfd7QUhmewcBaoI+7Yf4S3M0uhBc3kXD0tzQ1wt5fRvWY6MDa8HyfXLlrfzYAUe5hSgzHJp9LiD8MA8b8NBMKWkQOrLfLSyAPxusIGjzy+O9mQHj3XRW+X0O",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
+    },
+    "ig_ko": {
+      "seed": "3ddf133b308677e4",
+      "cipher": "fcQxRtd+tgSl46Kcv9zhS+WYgUTUwS606OUJp66viVj24CcKDCKdBes0hwIuHOeuyaTmWsagl8/QUf2vb4B/yPZf5yDiOmHY5gv3K8wDFqPKk9dXfHPGIMiYs2BbYvx1W4NuFu4A5WuQATd3cfbwE8vX5LRnxF5TeCskiR/biZoeuNTueAGggLFGjD+5JoeOdQAv1lvkc4eLnPlfdhUaBCjYukWxLXv5TKvUfJECgyqPeYTsuiIjrvqRabTPMiDBNWuN1T61HYTAAISEPnhKP9bfm+XQ3QuJ58NhfQiEVjGsftntkMA=",
+      "refreshedAt": "2026-12-21T08:25:34.242Z"
     }
   },
-  "lastRunAt": "2026-12-21T08:18:01.095Z",
+  "lastRunAt": "2026-12-21T08:25:34.242Z",
   "queue": [
     {
       "id": "18082502339375084",
@@ -3720,5 +3725,11 @@
       }
     },
     "lastPostAt": "2026-12-18T12:25:34.731Z"
+  },
+  "instagram": {
+    "ko": {
+      "startedAt": "2026-12-21T08:25:34.242Z",
+      "posts": {}
+    }
   }
 }
