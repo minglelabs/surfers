@@ -6,7 +6,7 @@ import { parseClientFile, YoutubeClient, YoutubeError } from "./youtube-api.js";
 import { keepShort, steadyFetch } from "./youtube-media.js";
 import { updateYoutubeFeed } from "./youtube-feed.js";
 import { bodyLength, captionRoom, captionsFor, fitNarration, layoutFor, narrationLines, phraseRows, titleRows, uploadDescription, uploadTitle, wrap } from "./youtube-layout.js";
-import { newYoutubeState, nextPosts, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
+import { newYoutubeState, nextPosts, nextQueued, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
 
 const NOW = new Date("2026-12-22T12:00:00Z");
 const options: YoutubeOptions = { handle: "@surfersai", privacy: "public", minAgeMinutes: 15, maxAttempts: 2, maxPerRun: 1 };
@@ -29,7 +29,7 @@ function started(minutes = 600): YoutubeState {
 }
 
 function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: string; makeError?: Error; uploadError?: Error; statuses?: object[] } = {}) {
-  const uploads: Array<{ title: string; description: string; privacy: string }> = [];
+  const uploads: Array<{ title: string; description: string; privacy: string; publishAt?: string | undefined }> = [];
   const notes: string[] = [];
   let made = 0;
   const deps: YoutubeDeps = {
@@ -170,6 +170,38 @@ test("an upload already on the channel is not repeated", async () => {
   await runYoutube(state, deps, options);
   assert.equal(uploads.length + made(), 0);
   assert.equal(state.posts.a?.videoId, "ytX");
+});
+
+const queued = (id: string, publishAt: string) => ({
+  id, permalink: `p/${id}`, file: `${id}.mp4`, title: id, description: id, synthetic: false, publishAt
+});
+
+test("queued Shorts go up scheduled, after new posts and only close to their time", async () => {
+  const state = started();
+  state.queue = [queued("q1", "2026-12-23T03:00:00.000Z"), queued("q2", "2026-12-26T03:00:00.000Z")];
+  const { deps, uploads } = setup([item("a", 60)]);
+  for (let i = 0; i < 4; i++) await runYoutube(state, deps, options);
+  assert.deepEqual(uploads.map((upload) => upload.publishAt), [undefined, "2026-12-23T03:00:00.000Z"]);
+  assert.deepEqual(state.queue.map((entry) => entry.id), ["q2"]);
+  assert.equal(state.posts.q1?.status, "uploaded");
+});
+
+test("a late queue moves on by whole days and keeps its rhythm", () => {
+  const state = started();
+  state.queue = [queued("q1", "2026-12-20T09:00:00.000Z"), queued("q2", "2026-12-20T12:00:00.000Z")];
+  assert.equal(nextQueued(state, NOW)?.publishAt, "2026-12-23T09:00:00.000Z");
+  assert.equal(state.queue[1]?.publishAt, "2026-12-23T12:00:00.000Z");
+});
+
+test("after the daily limit nothing is made or uploaded for a while", async () => {
+  const state = started();
+  const { deps, made } = setup([item("a", 60)], { uploadError: new YoutubeError("full", 400, "uploadLimitExceeded") });
+  assert.equal(await runYoutube(state, deps, options), 0);
+  assert.equal(await runYoutube(state, deps, options), 0);
+  assert.equal(made(), 1);
+  assert.equal(state.posts.a, undefined);
+  assert.equal(await runYoutube(state, { ...deps, now: () => new Date(NOW.getTime() + 4 * 3600_000) }, options), 0);
+  assert.equal(made(), 2);
 });
 
 test("nothing goes to another channel", async () => {
