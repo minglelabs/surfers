@@ -5,7 +5,7 @@ import type { ThreadsPost } from "./threads-api.js";
 import { parseClientFile, YoutubeClient, YoutubeError } from "./youtube-api.js";
 import { keepShort, steadyFetch } from "./youtube-media.js";
 import { updateYoutubeFeed } from "./youtube-feed.js";
-import { bodyLength, captionsFor, fitNarration, layoutFor, narrationLines, titleRows, uploadDescription, uploadTitle, wrap } from "./youtube-layout.js";
+import { bodyLength, captionRoom, captionsFor, fitNarration, layoutFor, narrationLines, phraseRows, titleRows, uploadDescription, uploadTitle, wrap } from "./youtube-layout.js";
 import { newYoutubeState, nextPosts, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
 
 const NOW = new Date("2026-12-22T12:00:00Z");
@@ -108,6 +108,27 @@ test("text sits right above a wide video and on top of a tall one", () => {
     assert.ok(layout.titleY > 0.03 && layout.titleY < layout.captionY(2) - 0.05, JSON.stringify([layout.titleY, layout.captionY(2)]));
   }
   assert.equal(layoutFor({ width: 1080, height: 1920 }, 2).overlay, true);
+});
+
+test("captions break where suggested, but never change the text", () => {
+  const line = "사람들은 이제 다리오 아모데이를 빅 브라더에 비유하고 있습니다";
+  const rows = ["사람들은 이제", "다리오 아모데이를", "빅 브라더에 비유하고 있습니다"];
+  assert.deepEqual(phraseRows(line, rows), rows);
+  assert.deepEqual(phraseRows(line, ["사람들은", "다리오 아모데이를"]), wrap(line, 18));
+  assert.deepEqual(phraseRows(line, [line]), wrap(line, 18));
+  assert.equal(captionsFor(line, 0, 3, rows, 3).length, 1);
+  assert.deepEqual(captionsFor("가 나 다 라", 0, 4, ["가", "나", "다", "라"], 3).map((caption) => caption.rows), [2, 2]);
+});
+
+test("three caption rows only where they stay clear of the title", () => {
+  for (const shape of [{ width: 1920, height: 1080 }, { width: 960, height: 720 }, { width: 720, height: 720 }]) {
+    const rows = captionRoom(shape, 2);
+    const layout = layoutFor(shape, 2, rows);
+    const titleBottom = layout.titleY + 0.056 * 0.95;
+    assert.ok(titleBottom <= layout.captionY(rows) - (rows * 0.056 * 0.62) / 2 + 1e-9, JSON.stringify([shape, rows]));
+  }
+  assert.equal(captionRoom({ width: 960, height: 720 }, 2), 3);
+  assert.equal(captionRoom({ width: 720, height: 720 }, 2), 2);
 });
 
 test("a long video is cut where a sentence ends and stays a Short", () => {
