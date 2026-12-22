@@ -39,7 +39,8 @@ export type QueuedShort = {
   title: string;
   description: string;
   synthetic: boolean;
-  publishAt: string;
+  /** Left out: goes public at once, as soon as YouTube takes it. */
+  publishAt?: string | undefined;
   attempts?: number | undefined;
 };
 
@@ -69,6 +70,8 @@ const HOUR = 60 * 60 * 1000;
 const QUEUE_LEAD = 48 * HOUR;
 /** How long to wait after YouTube's daily limit; it frees up bit by bit. */
 const LIMIT_PAUSE = 3 * HOUR;
+/** Shorter when a finished Short should go out at once: trying it again costs nothing. */
+const LIMIT_PAUSE_URGENT = HOUR;
 
 export function newYoutubeState(now: Date): YoutubeState {
   return { version: 1, startedAt: now.toISOString(), posts: {} };
@@ -113,7 +116,7 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
     return await uploadNext(state, deps, options, now);
   } catch (error) {
     if (!(error instanceof YoutubeError && error.reason === "uploadLimitExceeded")) throw error;
-    state.limitedUntil = new Date(now.getTime() + LIMIT_PAUSE).toISOString();
+    state.limitedUntil = new Date(now.getTime() + (urgent(state) ? LIMIT_PAUSE_URGENT : LIMIT_PAUSE)).toISOString();
     await deps.persist(state);
     deps.log(`YouTube takes no more videos for now; next try after ${state.limitedUntil}.`);
     return 0;
@@ -121,6 +124,7 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
 }
 
 async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<number> {
+  if (urgent(state)) return uploadQueued(state, deps, options, now);
   const due = nextPosts(deps.feed, state, options, now);
   if (due.length === 0 && nextQueued(state, now)) return uploadQueued(state, deps, options, now);
   if (due.length === 0) {
@@ -171,16 +175,19 @@ async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: Youtu
   return failures;
 }
 
+const urgent = (state: YoutubeState) => state.queue?.[0] !== undefined && !state.queue[0].publishAt;
+
 /** The first queued Short, once it is close enough. If its time has passed, the whole queue moves on by days. */
 export function nextQueued(state: YoutubeState, now: Date): QueuedShort | undefined {
   const queue = state.queue ?? [];
-  if (!queue[0]) return undefined;
-  const late = now.getTime() + HOUR / 4 - Date.parse(queue[0].publishAt);
+  const first = queue[0];
+  if (!first?.publishAt) return first;
+  const late = now.getTime() + HOUR / 4 - Date.parse(first.publishAt);
   if (late > 0) {
     const shift = Math.ceil(late / (24 * HOUR)) * 24 * HOUR;
-    for (const item of queue) item.publishAt = new Date(Date.parse(item.publishAt) + shift).toISOString();
+    for (const item of queue) if (item.publishAt) item.publishAt = new Date(Date.parse(item.publishAt) + shift).toISOString();
   }
-  return Date.parse(queue[0].publishAt) - now.getTime() <= QUEUE_LEAD ? queue[0] : undefined;
+  return Date.parse(first.publishAt) - now.getTime() <= QUEUE_LEAD ? first : undefined;
 }
 
 async function uploadQueued(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<number> {
@@ -198,8 +205,8 @@ async function uploadQueued(state: YoutubeState, deps: YoutubeDeps, options: You
     const videoId =
       (await deps.target.findUpload(channel, item.permalink)) ??
       (await deps.target.upload(item.file, { title, description, synthetic, publishAt, privacy: options.privacy }));
-    await finish({ status: "uploaded", videoId, uploadedAt: publishAt });
-    deps.log(`${item.permalink}: goes public ${publishAt} https://www.youtube.com/shorts/${videoId} "${title}"`);
+    await finish({ status: "uploaded", videoId, uploadedAt: publishAt ?? now.toISOString() });
+    deps.log(`${item.permalink}: goes public ${publishAt ?? "now"} https://www.youtube.com/shorts/${videoId} "${title}"`);
     return 0;
   } catch (error) {
     if (error instanceof YoutubeError && (error.status === 401 || error.status === 403 || error.reason === "invalid_grant" || error.reason === "uploadLimitExceeded")) {
