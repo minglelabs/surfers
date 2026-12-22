@@ -172,7 +172,7 @@ test("an upload already on the channel is not repeated", async () => {
   assert.equal(state.posts.a?.videoId, "ytX");
 });
 
-const queued = (id: string, publishAt: string) => ({
+const queued = (id: string, publishAt?: string) => ({
   id, permalink: `p/${id}`, file: `${id}.mp4`, title: id, description: id, synthetic: false, publishAt
 });
 
@@ -184,6 +184,15 @@ test("queued Shorts go up scheduled, after new posts and only close to their tim
   assert.deepEqual(uploads.map((upload) => upload.publishAt), [undefined, "2026-12-23T03:00:00.000Z"]);
   assert.deepEqual(state.queue.map((entry) => entry.id), ["q2"]);
   assert.equal(state.posts.q1?.status, "uploaded");
+});
+
+test("a queued Short without a time goes public before everything else", async () => {
+  const state = started();
+  state.queue = [queued("q1"), queued("q2", "2026-12-23T03:00:00.000Z")];
+  const { deps, uploads } = setup([item("a", 60)]);
+  await runYoutube(state, deps, options);
+  assert.deepEqual([uploads[0]?.title, uploads[0]?.publishAt, uploads[0]?.privacy], ["q1", undefined, "public"]);
+  assert.deepEqual(state.queue.map((entry) => entry.id), ["q2"]);
 });
 
 test("a late queue moves on by whole days and keeps its rhythm", () => {
