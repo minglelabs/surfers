@@ -45,11 +45,21 @@ export function wrap(text: string, max: number): string[] {
 
 export type Caption = { start: number; duration: number; text: string; rows: number };
 
-/** One narration line on screen while it is read: at most two rows at a time, timed by their length. */
-export function captionsFor(line: string, start: number, duration: number): Caption[] {
-  const rows = wrap(line, CAPTION_CHARS);
-  const pages: string[][] = [];
-  for (let i = 0; i < rows.length; i += 2) pages.push(rows.slice(i, i + 2));
+/** The suggested line breaks, as long as they change nothing but the spaces and every row fits. */
+export function phraseRows(line: string, suggested: string[] | undefined): string[] {
+  const rows = (suggested ?? []).map((row) => row.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const same = rows.join("").replace(/\s/g, "") === line.replace(/\s/g, "");
+  return same && rows.every((row) => row.length <= CAPTION_CHARS + 2) ? rows : wrap(line, CAPTION_CHARS);
+}
+
+/** One narration line on screen while it is read: at most `maxRows` rows at a time, timed by their length. */
+export function captionsFor(line: string, start: number, duration: number, suggested?: string[], maxRows = 2): Caption[] {
+  const rows = phraseRows(line, suggested);
+  // Four rows read better as 2 + 2 than as 3 + 1.
+  const count = Math.ceil(rows.length / maxRows);
+  const pages = Array.from({ length: count }, (_, i) =>
+    rows.slice(Math.ceil((i * rows.length) / count), Math.ceil(((i + 1) * rows.length) / count))
+  );
   const total = rows.join("").length;
   let at = start;
   return pages.map((page) => {
@@ -72,17 +82,23 @@ export type Layout = {
   overlay: boolean;
 };
 
+/** Three caption rows where they fit under the title, otherwise two. */
+export function captionRoom(shape: { width: number; height: number }, titleRowCount: number): number {
+  const top = (1 - Math.min(1, (9 / 16) * (shape.height / shape.width))) / 2;
+  return top - 0.05 >= LINE_HEIGHT * (titleRowCount * TITLE_SIZE + 3 * CAPTION_SIZE) ? 3 : 2;
+}
+
 /** Text goes in the empty space right above the video; a tall video fills the screen, so there it goes on top. */
-export function layoutFor(shape: { width: number; height: number }, titleRowCount: number): Layout {
+export function layoutFor(shape: { width: number; height: number }, titleRowCount: number, captionRows = 2): Layout {
   const videoHeight = Math.min(1, (9 / 16) * (shape.height / shape.width));
   const top = (1 - videoHeight) / 2;
   if (top < 0.2) {
     return { titleY: 0.14, subtitleY: 0.7, captionY: () => 0.7, overlay: true };
   }
-  const captionTop = top - 0.012 - 2 * LINE_HEIGHT * CAPTION_SIZE;
+  const captionTop = top - 0.012 - Math.max(2, captionRows) * LINE_HEIGHT * CAPTION_SIZE;
   const titleHalf = (titleRowCount * LINE_HEIGHT * TITLE_SIZE) / 2;
   return {
-    titleY: Math.max(titleHalf + 0.02, captionTop - 0.03 - titleHalf),
+    titleY: Math.max(titleHalf + 0.02, captionTop - 0.02 - titleHalf),
     subtitleY: top - 0.044,
     captionY: (rows) => top - 0.012 - (rows * LINE_HEIGHT * CAPTION_SIZE) / 2,
     overlay: false
