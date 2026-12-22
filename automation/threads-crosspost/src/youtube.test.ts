@@ -223,6 +223,21 @@ test("API errors carry the reason but not the token", async () => {
   });
 });
 
+test("a scheduled video is private until its time", async () => {
+  const bodies: string[] = [];
+  const fake = (async (_url: unknown, init?: RequestInit) => {
+    if (init?.method === "POST") bodies.push(String(init.body));
+    return new Response(JSON.stringify({ id: "v" }), { headers: { location: "https://upload.example/1" } });
+  }) as typeof fetch;
+  const client = new YoutubeClient("t", fake);
+  const meta = { title: "t", description: "d", synthetic: false, privacy: "public" };
+  await client.upload("package.json", { ...meta, publishAt: "2026-12-23T03:00:00Z" });
+  await client.upload("package.json", meta);
+  const [scheduled, direct] = bodies.map((body) => JSON.parse(body).status);
+  assert.deepEqual([scheduled.privacyStatus, scheduled.publishAt], ["private", "2026-12-23T03:00:00Z"]);
+  assert.deepEqual([direct.privacyStatus, direct.publishAt], ["public", undefined]);
+});
+
 test("a broken connection is tried again, and gives up with the reason", async (t) => {
   let calls = 0;
   const broken = () => Promise.reject(new TypeError("fetch failed", { cause: new Error("ECONNRESET") }));

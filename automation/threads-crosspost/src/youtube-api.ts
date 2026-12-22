@@ -144,7 +144,7 @@ export class YoutubeClient {
     }
   }
 
-  async upload(file: string, meta: { title: string; description: string; synthetic: boolean; privacy: string }): Promise<string> {
+  async upload(file: string, meta: { title: string; description: string; synthetic: boolean; privacy: string; publishAt?: string | undefined }): Promise<string> {
     const bytes = await fs.readFile(file);
     const start = await this.fetchImpl(`${UPLOAD}?uploadType=resumable&part=snippet,status`, {
       method: "POST",
@@ -156,7 +156,12 @@ export class YoutubeClient {
       },
       body: JSON.stringify({
         snippet: { title: meta.title, description: meta.description, categoryId: "28", defaultLanguage: "ko", defaultAudioLanguage: "ko" },
-        status: { privacyStatus: meta.privacy, selfDeclaredMadeForKids: false, containsSyntheticMedia: meta.synthetic }
+        status: {
+          // YouTube only schedules videos that are private until then.
+          ...(meta.publishAt ? { privacyStatus: "private", publishAt: meta.publishAt } : { privacyStatus: meta.privacy }),
+          selfDeclaredMadeForKids: false,
+          containsSyntheticMedia: meta.synthetic
+        }
       })
     });
     const session = start.headers.get("location");
