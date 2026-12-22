@@ -43,6 +43,18 @@ export type CrosspostState = {
   instagram?: Partial<Record<InstagramAccount, InstagramState>> | undefined;
   /** Korean Threads posts mirrored to the owner's LinkedIn profile (see linkedin.ts). */
   linkedin?: LinkedInState | undefined;
+  /** Recent Korean posts with video, read by the YouTube step on the Mac (see youtube-feed.ts). */
+  youtubeFeed?: YoutubeFeedItem[] | undefined;
+};
+
+export type YoutubeFeedItem = {
+  id: string;
+  permalink: string;
+  text: string;
+  timestamp: string;
+  /** Links to the post's videos, in order. They expire, so they are renewed while the post is listed. */
+  videos: string[];
+  fetchedAt: string;
 };
 
 export type TokenAccount = "ko" | "en" | "ig_ko" | "ig_en";

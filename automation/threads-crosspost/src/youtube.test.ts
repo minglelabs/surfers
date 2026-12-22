@@ -1,0 +1,218 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { newState, type YoutubeFeedItem } from "./state.js";
+import type { ThreadsPost } from "./threads-api.js";
+import { parseClientFile, YoutubeClient, YoutubeError } from "./youtube-api.js";
+import { keepShort, steadyFetch } from "./youtube-media.js";
+import { updateYoutubeFeed } from "./youtube-feed.js";
+import { bodyLength, captionsFor, fitNarration, layoutFor, narrationLines, titleRows, uploadDescription, uploadTitle, wrap } from "./youtube-layout.js";
+import { newYoutubeState, nextPosts, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
+
+const NOW = new Date("2026-12-22T12:00:00Z");
+const options: YoutubeOptions = { handle: "@surfersai", privacy: "public", minAgeMinutes: 15, maxAttempts: 2, maxPerRun: 1 };
+const minutesAgo = (minutes: number) => new Date(NOW.getTime() - minutes * 60_000).toISOString();
+
+function item(id: string, minutes: number, extra: Partial<YoutubeFeedItem> = {}): YoutubeFeedItem {
+  return {
+    id,
+    permalink: `https://www.threads.com/@surfers.ai/post/${id}`,
+    text: `본문 ${id}`,
+    timestamp: minutesAgo(minutes),
+    videos: ["https://cdn.example/v.mp4"],
+    fetchedAt: minutesAgo(0),
+    ...extra
+  };
+}
+
+function started(minutes = 600): YoutubeState {
+  return newYoutubeState(new Date(NOW.getTime() - minutes * 60_000));
+}
+
+function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: string; makeError?: Error; uploadError?: Error; statuses?: object[] } = {}) {
+  const uploads: Array<{ title: string; description: string; privacy: string }> = [];
+  const notes: string[] = [];
+  let made = 0;
+  const deps: YoutubeDeps = {
+    feed,
+    now: () => NOW,
+    target: {
+      channel: async () => ({ id: "c", title: "Surfers", handle: extra.handle ?? "@surfersai", uploads: "UU" }),
+      findUpload: async () => extra.existing,
+      upload: async (_file, meta) => {
+        if (extra.uploadError) throw extra.uploadError;
+        uploads.push(meta);
+        return `yt${uploads.length}`;
+      },
+      statuses: async (ids) => (extra.statuses as never) ?? ids.map((id) => ({ id, uploadStatus: "processed", blocked: false }))
+    },
+    make: async () => {
+      made++;
+      if (extra.makeError) throw extra.makeError;
+      return { file: "short.mp4", title: "제목 <1>", synthetic: false, seconds: 30, notes: [] };
+    },
+    persist: async () => undefined,
+    notify: async (message) => void notes.push(message),
+    log: () => undefined
+  };
+  return { deps, uploads, notes, made: () => made };
+}
+
+test("the feed lists posts with video and reuses carousel links", async () => {
+  const lookups: string[] = [];
+  const posts: ThreadsPost[] = [
+    { id: "v", media_type: "VIDEO", media_url: "https://cdn/v", text: "영상", timestamp: "2026-12-22T10:00:00+0000", permalink: "p/v" },
+    { id: "t", media_type: "TEXT_POST", text: "글", timestamp: "2026-12-22T10:00:00+0000" },
+    { id: "c", media_type: "CAROUSEL_ALBUM", timestamp: "2026-12-22T09:00:00+0000", children: { data: [{ id: "c1" }, { id: "c2" }] } }
+  ];
+  const source = {
+    listOwnPosts: async () => posts,
+    getMedia: async <T extends object>(id: string) => {
+      lookups.push(id);
+      return { media_type: id === "c1" ? "IMAGE" : "VIDEO", media_url: `https://cdn/${id}` } as T;
+    }
+  };
+  const state = newState(NOW);
+  assert.equal(await updateYoutubeFeed(state, source, NOW), 2);
+  assert.deepEqual(state.youtubeFeed?.map((entry) => entry.videos), [["https://cdn/v"], ["https://cdn/c2"]]);
+  await updateYoutubeFeed(state, source, new Date(NOW.getTime() + 60 * 60_000));
+  assert.deepEqual(lookups, ["c1", "c2"]);
+  await updateYoutubeFeed(state, source, new Date(NOW.getTime() + 8 * 60 * 60_000));
+  assert.equal(lookups.length, 4);
+});
+
+test("narration leaves out links, emoji and chat filler but keeps the words", () => {
+  assert.deepEqual(narrationLines("아인슈타인 vs 호킹 ㄷㄷ;;\n\n🔥 놀랍다 https://a.b/c\n- 첫째 항목\nhttps://x.com/1\n\"1984년\"\n👇"), [
+    "아인슈타인 vs 호킹",
+    "놀랍다",
+    "첫째 항목",
+    '"1984년"'
+  ]);
+});
+
+test("rows stay within the width and captions cover the whole line", () => {
+  assert.ok(wrap("사람들은 이제 다리오 아모데이를 빅 브라더에 비유하고 있습니다", 18).every((row) => row.length <= 18));
+  assert.ok(wrap("가".repeat(50), 18).every((row) => row.length <= 18));
+  const captions = captionsFor("하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열 열하나 열둘 열셋 열넷 열다섯 열여섯", 1, 6);
+  assert.ok(captions.length > 1);
+  assert.ok(captions.every((caption) => caption.rows <= 2));
+  assert.ok(Math.abs(captions.reduce((sum, caption) => sum + caption.duration, 0) - 6) < 1e-9);
+  assert.ok(titleRows("아주 긴 제목이 들어와도 화면을 다 덮지는 않게 합니다 정말로요").length <= 3);
+});
+
+test("text sits right above a wide video and on top of a tall one", () => {
+  for (const shape of [{ width: 1920, height: 1080 }, { width: 960, height: 720 }, { width: 720, height: 720 }]) {
+    const layout = layoutFor(shape, 2);
+    const top = (1 - (9 / 16) * (shape.height / shape.width)) / 2;
+    assert.equal(layout.overlay, false);
+    assert.ok(layout.captionY(2) < top && layout.subtitleY < top);
+    assert.ok(layout.titleY > 0.03 && layout.titleY < layout.captionY(2) - 0.05, JSON.stringify([layout.titleY, layout.captionY(2)]));
+  }
+  assert.equal(layoutFor({ width: 1080, height: 1920 }, 2).overlay, true);
+});
+
+test("a long video is cut where a sentence ends and stays a Short", () => {
+  assert.equal(bodyLength(60, 10, []), 60);
+  assert.equal(bodyLength(400, 15, []), 160);
+  const cues = [{ s: 100, e: 150, t: {} }, { s: 150, e: 170, t: {} }];
+  assert.ok(Math.abs(bodyLength(400, 15, cues) - 150.2) < 1e-9);
+  assert.equal(fitNarration([{ duration: 50 }, { duration: 50 }], 90).length, 1);
+});
+
+test("titles and descriptions follow YouTube's rules", () => {
+  assert.equal(uploadTitle("<b>제목</b>"), "b제목/b");
+  assert.equal([...uploadTitle("가".repeat(150))].length, 100);
+  assert.ok(uploadDescription("본문 <링크>", "https://t/p").endsWith("https://t/p"));
+  assert.doesNotMatch(uploadDescription("본문 <링크>", "p"), /[<>]/);
+});
+
+test("only new posts with video are due, oldest first", () => {
+  const state = started(120);
+  state.posts.done = { status: "uploaded", permalink: "", attempts: 1, updatedAt: NOW.toISOString() };
+  const feed = [item("young", 5), item("b", 30), item("a", 60), item("done", 70), item("old", 500), item("pictures", 40, { videos: [] })];
+  assert.deepEqual(nextPosts(feed, state, { ...options, maxPerRun: 9 }, NOW).map((entry) => entry.id), ["a", "b"]);
+});
+
+test("a post is uploaded once", async () => {
+  const state = started();
+  const { deps, uploads } = setup([item("a", 60)]);
+  assert.equal(await runYoutube(state, deps, options), 0);
+  await runYoutube(state, deps, options);
+  assert.equal(uploads.length, 1);
+  assert.equal(uploads[0]!.title, "제목 1");
+  assert.match(uploads[0]!.description, /post\/a$/);
+  assert.equal(state.posts.a?.videoId, "yt1");
+});
+
+test("an upload already on the channel is not repeated", async () => {
+  const state = started();
+  const { deps, uploads, made } = setup([item("a", 60)], { existing: "ytX" });
+  await runYoutube(state, deps, options);
+  assert.equal(uploads.length + made(), 0);
+  assert.equal(state.posts.a?.videoId, "ytX");
+});
+
+test("nothing goes to another channel", async () => {
+  const { deps, uploads } = setup([item("a", 60)], { handle: "@someoneelse" });
+  await assert.rejects(runYoutube(started(), deps, options), /not @surfersai/);
+  assert.equal(uploads.length, 0);
+});
+
+test("a broken video is retried, then given up with a notice", async () => {
+  const state = started();
+  const { deps, notes } = setup([item("a", 60)], { makeError: new Error("broken") });
+  assert.equal(await runYoutube(state, deps, options), 1);
+  assert.equal(state.posts.a?.status, "failed");
+  await runYoutube(state, deps, options);
+  assert.equal(state.posts.a?.status, "gave_up");
+  assert.equal(notes.length, 1);
+});
+
+test("a quota or sign-in error does not use up the post's attempts", async () => {
+  const state = started();
+  const { deps } = setup([item("a", 60)], { uploadError: new YoutubeError("quota", 403, "quotaExceeded") });
+  await assert.rejects(runYoutube(state, deps, options), /quota/);
+  assert.equal(state.posts.a, undefined);
+});
+
+test("a takedown pauses uploads", async () => {
+  for (const statuses of [[], [{ id: "yt1", uploadStatus: "rejected", rejectionReason: "copyright", blocked: false }]]) {
+    const state = started();
+    state.posts.x = { status: "uploaded", videoId: "yt1", permalink: "", attempts: 1, updatedAt: minutesAgo(30), uploadedAt: minutesAgo(30) };
+    const { deps, uploads, notes } = setup([item("a", 60)], { statuses });
+    await runYoutube(state, deps, options);
+    await runYoutube(state, deps, options);
+    assert.ok(state.paused);
+    assert.equal(uploads.length, 0);
+    assert.equal(notes.length, 1);
+  }
+});
+
+test("only a desktop client file is accepted", () => {
+  assert.equal(parseClientFile('{"installed":{"client_id":"id"}}').client_id, "id");
+  assert.throws(() => parseClientFile('{"web":{"client_id":"id"}}'), /데스크톱/);
+});
+
+test("API errors carry the reason but not the token", async () => {
+  const fake = (async () =>
+    new Response(JSON.stringify({ error: { message: "nope", errors: [{ reason: "quotaExceeded" }] } }), { status: 403 })) as typeof fetch;
+  await assert.rejects(new YoutubeClient("SECRET", fake).channel(), (error: YoutubeError) => {
+    assert.equal(error.reason, "quotaExceeded");
+    assert.doesNotMatch(error.message, /SECRET/);
+    return true;
+  });
+});
+
+test("a broken connection is tried again, and gives up with the reason", async (t) => {
+  let calls = 0;
+  const broken = () => Promise.reject(new TypeError("fetch failed", { cause: new Error("ECONNRESET") }));
+  t.mock.method(globalThis, "fetch", () => (++calls < 3 ? broken() : Promise.resolve(new Response("ok"))));
+  assert.equal(await (await steadyFetch("http://127.0.0.1:1/x", {}, 4, 1)).text(), "ok");
+  assert.equal(calls, 3);
+  t.mock.method(globalThis, "fetch", broken);
+  await assert.rejects(steadyFetch("http://127.0.0.1:1/x", {}, 2, 1), /127\.0\.0\.1:1: ECONNRESET/);
+});
+
+test("a correction that would wrap onto the picture is dropped", () => {
+  assert.equal(keepShort("One model, one model attacking us should", "One model attacking us should", 32), "One model attacking us should");
+  assert.equal(keepShort("Claude Opus", "clawed opus", 32), "Claude Opus");
+});

@@ -20,6 +20,7 @@ import {
 import { download, fitForInstagram } from "./instagram-media.js";
 import { LinkedInClient } from "./linkedin-api.js";
 import { mirrorToLinkedIn, type LinkedInDeps, type LinkedInProcessed } from "./linkedin.js";
+import { updateYoutubeFeed } from "./youtube-feed.js";
 import sharp from "sharp";
 import { loadState, newState, pruneState, saveState, type CrosspostState, type InstagramAccount, type TokenAccount } from "./state.js";
 import { threadsLength } from "./text.js";
@@ -199,6 +200,12 @@ async function run(env: CrosspostEnv): Promise<number> {
   await saveState(env.stateFile, state);
   const linkedin = await runLinkedIn(env, state, source, now);
   report.newFailures += linkedin.failures;
+  try {
+    console.log(`YouTube feed: ${await updateYoutubeFeed(state, source, now)} recent posts with video.`);
+  } catch (error) {
+    // Only the list for the Mac: the next run fills it in.
+    console.log(`YouTube feed not updated: ${error instanceof Error ? error.message : String(error)}`);
+  }
   await saveState(env.stateFile, state);
   await mediaHost?.cleanup();
   if (state.queue?.length) {

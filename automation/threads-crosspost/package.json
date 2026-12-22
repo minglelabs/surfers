@@ -6,6 +6,7 @@
   "scripts": {
     "crosspost": "tsx src/cli.ts run",
     "connect": "tsx src/setup.ts",
+    "youtube": "tsx src/youtube-cli.ts",
     "preview": "tsx src/cli.ts preview",
     "token:check": "tsx src/cli.ts token-check",
     "token:exchange": "tsx src/cli.ts token-exchange",
