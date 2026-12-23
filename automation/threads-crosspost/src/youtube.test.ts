@@ -195,6 +195,26 @@ test("a queued Short without a time goes public before everything else", async (
   assert.deepEqual(state.queue.map((entry) => entry.id), ["q2"]);
 });
 
+test("a queued Short marked first goes up before new posts, but only close to its time", async () => {
+  const state = started();
+  state.queue = [
+    { ...queued("q1", "2026-12-23T03:00:00.000Z"), first: true },
+    { ...queued("q2", "2026-12-26T03:00:00.000Z"), first: true }
+  ];
+  const { deps, uploads } = setup([item("a", 60)]);
+  for (let i = 0; i < 3; i++) await runYoutube(state, deps, options);
+  assert.deepEqual(uploads.map((upload) => upload.publishAt), ["2026-12-23T03:00:00.000Z", undefined]);
+  assert.deepEqual(state.queue.map((entry) => entry.id), ["q2"]);
+});
+
+test("a post in the queue is not uploaded as a new post as well", async () => {
+  const state = started();
+  state.queue = [queued("a", "2026-12-26T03:00:00.000Z")];
+  const { deps, uploads } = setup([item("a", 60)]);
+  await runYoutube(state, deps, options);
+  assert.equal(uploads.length, 0);
+});
+
 test("a late queue moves on by whole days and keeps its rhythm", () => {
   const state = started();
   state.queue = [queued("q1", "2026-12-20T09:00:00.000Z"), queued("q2", "2026-12-20T12:00:00.000Z")];
