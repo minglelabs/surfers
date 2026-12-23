@@ -89,6 +89,8 @@ export type InstagramState = {
   queue?: QueuedPost[] | undefined;
   /** When anything last went out on this Instagram account; the queue keeps its distance from it. */
   lastPostAt?: string | undefined;
+  /** When the last post from the queue went out. */
+  lastQueuedPostAt?: string | undefined;
 };
 
 export type LinkedInStatus = "posted" | "skipped" | "dry_run" | "failed" | "gave_up" | "publishing";

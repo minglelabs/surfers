@@ -220,14 +220,28 @@ test("the queue takes liked older posts with media only, and releases one per sl
   assert.equal((await fillInstagramQueue(state, "ko", source, 10, NOW)).added, 0);
 });
 
-test("the queue keeps its distance from a new post and stays inside the hours", () => {
+test("filling again counts the likes of queued posts again and reorders them", async () => {
+  const state = stateStartedEarlier();
+  const posts = [post("a", 60 * 24 * 30), post("b", 60 * 24 * 20)];
+  await fillInstagramQueue(state, "ko", fakeSource(posts, {}, { a: 40, b: 16 }), 10, NOW);
+  const again = await fillInstagramQueue(state, "ko", fakeSource(posts, {}, { a: 41, b: 325 }), 100, NOW);
+  assert.equal(again.added, 0);
+  assert.deepEqual(state.instagram!.ko!.queue!.map((q) => [q.id, q.likes]), [["b", 325], ["a", 41]]);
+});
+
+test("the queue has its own interval, leaves a gap after a new post and stays inside the hours", () => {
   const state = stateStartedEarlier();
   const bucket = state.instagram!.ko!;
   bucket.queue = [{ id: "x", likes: 10, timestamp: minutesAgo(99999) }];
   assert.equal(instagramSlotOpen(bucket, schedule, NOW), true);
-  bucket.lastPostAt = new Date(NOW.getTime() - 3600_000).toISOString();
+  bucket.lastPostAt = minutesAgo(10);
   assert.equal(instagramSlotOpen(bucket, schedule, NOW), false);
-  bucket.lastPostAt = undefined;
+  bucket.lastPostAt = minutesAgo(60);
+  assert.equal(instagramSlotOpen(bucket, schedule, NOW), true);
+  bucket.lastQueuedPostAt = minutesAgo(60);
+  assert.equal(instagramSlotOpen(bucket, schedule, NOW), false);
+  bucket.lastQueuedPostAt = minutesAgo(300);
+  assert.equal(instagramSlotOpen(bucket, schedule, NOW), true);
   assert.equal(instagramSlotOpen(bucket, schedule, new Date("2026-12-16T15:00:00Z")), false); // midnight in Seoul
 });
 
