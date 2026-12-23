@@ -180,7 +180,7 @@ function videosOnly(plan: MediaPlan): string[] | undefined {
   return undefined;
 }
 
-/** Queues every older post with media and at least `minLikes` likes that is not on Instagram yet, and counts the likes of the queued ones again. */
+/** Queues every older post with media and at least `minLikes` likes that is not on Instagram yet. */
 export async function fillInstagramQueue(
   state: CrosspostState,
   account: InstagramAccount,
@@ -191,24 +191,50 @@ export async function fillInstagramQueue(
   if (!source.likeCount) throw new Error("This source cannot read like counts.");
   const bucket = instagramBucket(state, account, now);
   const queue = bucket.queue ?? [];
-  const queued = new Map(queue.map((item) => [item.id, item]));
+  const queued = new Set(queue.map((item) => item.id));
   const startedAt = new Date(bucket.startedAt).getTime();
   const posts = await source.listOwnPosts({ since: QUEUE_SCAN_START, maxPages: QUEUE_SCAN_MAX_PAGES });
   let added = 0;
   for (const post of posts) {
     if (!isOwnTopLevelPost(post) || !hasMedia(post)) continue;
-    if (alreadyOnInstagram(bucket, post.id)) continue;
+    if (queued.has(post.id) || alreadyOnInstagram(bucket, post.id)) continue;
     // Newer posts are mirrored as they come.
     if (parseThreadsTime(post.timestamp) >= startedAt) continue;
     const likes = await source.likeCount(post.id);
-    const waiting = queued.get(post.id);
-    if (waiting) waiting.likes = likes;
-    if (waiting || likes < minLikes) continue;
+    if (likes < minLikes) continue;
     queue.push({ id: post.id, account, likes, timestamp: post.timestamp, permalink: post.permalink });
     added++;
   }
-  bucket.queue = queue.sort((a, b) => b.likes - a.likes);
+  bucket.queue = queue.sort((a, b) => Number(b.first ?? false) - Number(a.first ?? false) || (a.first ? 0 : b.likes - a.likes));
   return { added, total: bucket.queue.length, scanned: posts.length };
+}
+
+/** Puts posts named by link or id at the front of the queue, in that order. Threads' own like counts can lag days behind. */
+export async function queueInstagramFirst(
+  state: CrosspostState,
+  account: InstagramAccount,
+  source: SourceApi,
+  wanted: string[],
+  now: Date
+): Promise<{ first: string[]; already: string[]; missing: string[] }> {
+  const bucket = instagramBucket(state, account, now);
+  const code = (link: string | undefined) => link?.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+  const posts = await source.listOwnPosts({ since: QUEUE_SCAN_START, maxPages: QUEUE_SCAN_MAX_PAGES });
+  const first: QueuedPost[] = [];
+  const already: string[] = [];
+  const missing: string[] = [];
+  for (const name of wanted) {
+    const post = posts.find((candidate) => candidate.id === name || code(candidate.permalink) === code(name));
+    if (!post || !isOwnTopLevelPost(post) || !hasMedia(post)) missing.push(name);
+    else if (alreadyOnInstagram(bucket, post.id)) already.push(name);
+    else if (!first.some((item) => item.id === post.id)) {
+      const likes = (await source.likeCount?.(post.id)) ?? 0;
+      first.push({ id: post.id, account, likes, timestamp: post.timestamp, permalink: post.permalink, first: true });
+    }
+  }
+  const moved = new Set(first.map((item) => item.id));
+  bucket.queue = [...first, ...(bucket.queue ?? []).filter((item) => !moved.has(item.id))];
+  return { first: first.map((item) => item.permalink ?? item.id), already, missing };
 }
 
 export function instagramSlotOpen(bucket: InstagramState | undefined, schedule: QueueSchedule, now: Date): boolean {

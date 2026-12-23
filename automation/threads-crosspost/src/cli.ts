@@ -12,6 +12,7 @@ import { InstagramClient, instagramApiBaseFor, isFacebookToken, refreshInstagram
 import {
   fillInstagramQueue,
   mirrorNewPosts,
+  queueInstagramFirst,
   releaseInstagramQueue,
   type InstagramDeps,
   type InstagramOptions,
@@ -110,7 +111,7 @@ async function run(env: CrosspostEnv): Promise<number> {
 
   const englishReader = enToken ? new ThreadsClient(enToken, env.threadsApiBase) : undefined;
   const threadsFor = { ko: source, en: englishReader };
-  if (env.fillQueue !== undefined || env.fillQueueEnglish !== undefined || env.instagram.fillQueue !== undefined) {
+  if (env.fillQueue !== undefined || env.fillQueueEnglish !== undefined || env.instagram.fillQueue !== undefined || env.instagram.queueFirst) {
     const lines = ["## Threads cross-post queue", ""];
     if (env.fillQueue !== undefined) {
       const filled = await fillQueue(state, source, env.fillQueue, "ko");
@@ -140,6 +141,12 @@ async function run(env: CrosspostEnv): Promise<number> {
           `${name} Instagram: scanned ${filled.scanned} Threads posts, queued ${filled.added} with media and at least ${minLikes} likes; ${filled.total} waiting. One goes out every ${q.intervalHours}h between ${q.startHour}:00 and ${q.endHour}:00 (${q.timeZones[account]}), most liked first.`
         );
       }
+    }
+    if (env.instagram.queueFirst) {
+      const { first, already, missing } = await queueInstagramFirst(state, "ko", source, env.instagram.queueFirst, now);
+      lines.push(`Korean Instagram: ${first.length} put first, ${state.instagram?.ko?.queue?.length ?? 0} waiting.`, ...first.map((link, i) => `${i + 1}. ${link}`));
+      if (already.length) lines.push(`Already on Instagram: ${already.join(", ")}`);
+      if (missing.length) lines.push(`Not found, or without media: ${missing.join(", ")}`);
     }
     await saveState(env.stateFile, state);
     const summary = lines.join("\n");

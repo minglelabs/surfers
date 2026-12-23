@@ -5,6 +5,7 @@ import {
   fillInstagramQueue,
   instagramSlotOpen,
   mirrorNewPosts,
+  queueInstagramFirst,
   releaseInstagramQueue,
   type InstagramOptions,
   type InstagramTarget
@@ -220,13 +221,17 @@ test("the queue takes liked older posts with media only, and releases one per sl
   assert.equal((await fillInstagramQueue(state, "ko", source, 10, NOW)).added, 0);
 });
 
-test("filling again counts the likes of queued posts again and reorders them", async () => {
+test("named posts go first in their order, and stay there when the queue is filled again", async () => {
   const state = stateStartedEarlier();
-  const posts = [post("a", 60 * 24 * 30), post("b", 60 * 24 * 20)];
-  await fillInstagramQueue(state, "ko", fakeSource(posts, {}, { a: 40, b: 16 }), 10, NOW);
-  const again = await fillInstagramQueue(state, "ko", fakeSource(posts, {}, { a: 41, b: 325 }), 100, NOW);
-  assert.equal(again.added, 0);
-  assert.deepEqual(state.instagram!.ko!.queue!.map((q) => [q.id, q.likes]), [["b", 325], ["a", 41]]);
+  const posts = [post("a", 9000), post("b", 8000), post("c", 7000), post("d", 6000), post("text", 5000, { media_type: "TEXT_POST", noMedia: true })];
+  const source = fakeSource(posts, {}, { a: 90, b: 40, c: 3, d: 50 });
+  state.instagram!.ko!.posts.d = { status: "posted", sourceTimestamp: minutesAgo(6000), attempts: 1, updatedAt: minutesAgo(10) };
+  await fillInstagramQueue(state, "ko", source, 30, NOW);
+  const result = await queueInstagramFirst(state, "ko", source, ["https://www.threads.com/@surfers.ai/post/c?x=1", "b", "d", "text", "nope"], NOW);
+  assert.deepEqual(result.first.map((link) => link.split("/").pop()), ["c", "b"]);
+  assert.deepEqual([result.already, result.missing], [["d"], ["text", "nope"]]);
+  await fillInstagramQueue(state, "ko", source, 1, NOW);
+  assert.deepEqual(state.instagram!.ko!.queue!.map((q) => q.id), ["c", "b", "a"]);
 });
 
 test("the queue has its own interval, leaves a gap after a new post and stays inside the hours", () => {

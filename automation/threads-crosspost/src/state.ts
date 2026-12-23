@@ -25,6 +25,8 @@ export type QueuedPost = {
   likes: number;
   timestamp: string;
   permalink?: string | undefined;
+  /** Put at the front by hand: keeps its place when the queue is sorted by likes. */
+  first?: boolean | undefined;
 };
 
 export type CrosspostState = {
