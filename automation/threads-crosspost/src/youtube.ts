@@ -1,4 +1,5 @@
-// Uploads new Korean Threads posts with video to YouTube as Shorts, one per run, oldest first.
+// Uploads new Korean Threads posts with video to YouTube as Shorts, one per run, oldest first, and
+// finished Shorts of older posts from a queue.
 // If YouTube takes a video down, uploads stop until the owner has looked: three copyright strikes
 // can close a channel.
 
@@ -52,6 +53,8 @@ export type QueuedShort = {
   synthetic: boolean;
   /** Left out: goes public at once, as soon as YouTube takes it. */
   publishAt?: string | undefined;
+  /** Goes up before new posts once its time is close (older posts that did well). */
+  first?: boolean | undefined;
   attempts?: number | undefined;
 };
 
@@ -81,7 +84,7 @@ const HOUR = 60 * 60 * 1000;
 const QUEUE_LEAD = 48 * HOUR;
 /** How long to wait after YouTube's daily limit; it frees up bit by bit. */
 const LIMIT_PAUSE = 3 * HOUR;
-/** Shorter when a finished Short should go out at once: trying it again costs nothing. */
+/** Shorter when a finished Short is next in line: trying it again costs nothing. */
 const LIMIT_PAUSE_URGENT = HOUR;
 
 export function newYoutubeState(now: Date): YoutubeState {
@@ -91,12 +94,14 @@ export function newYoutubeState(now: Date): YoutubeState {
 export function nextPosts(feed: YoutubeFeedItem[], state: YoutubeState, options: YoutubeOptions, now: Date): YoutubeFeedItem[] {
   const started = Date.parse(state.startedAt);
   const newest = now.getTime() - options.minAgeMinutes * 60_000;
+  // A queued post has its own time to go public.
+  const queued = new Set(state.queue?.map((item) => item.id));
   return feed
     .filter((item) => item.videos.length > 0)
     .filter((item) => Date.parse(item.timestamp) >= started && Date.parse(item.timestamp) <= newest)
     .filter((item) => {
       const record = state.posts[item.id];
-      return !record || record.status === "failed";
+      return !queued.has(item.id) && (!record || record.status === "failed");
     })
     .sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp))
     .slice(0, options.maxPerRun);
@@ -193,9 +198,9 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
 }
 
 async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<number> {
-  if (urgent(state)) return uploadQueued(state, deps, options, now);
+  const queued = nextQueued(state, now);
   const due = nextPosts(deps.feed, state, options, now);
-  if (due.length === 0 && nextQueued(state, now)) return uploadQueued(state, deps, options, now);
+  if (queued && (urgent(state) || due.length === 0)) return uploadQueued(state, deps, options, now);
   if (due.length === 0) {
     deps.log("Nothing to upload.");
     return 0;
@@ -244,7 +249,8 @@ async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: Youtu
   return failures;
 }
 
-const urgent = (state: YoutubeState) => state.queue?.[0] !== undefined && !state.queue[0].publishAt;
+/** The next queued Short does not wait for new posts. */
+const urgent = ({ queue: [next] = [] }: YoutubeState) => next !== undefined && (!next.publishAt || next.first === true);
 
 /** The first queued Short, once it is close enough. If its time has passed, the whole queue moves on by days. */
 export function nextQueued(state: YoutubeState, now: Date): QueuedShort | undefined {

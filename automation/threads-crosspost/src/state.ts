@@ -25,6 +25,8 @@ export type QueuedPost = {
   likes: number;
   timestamp: string;
   permalink?: string | undefined;
+  /** Put at the front by hand: keeps its place when the queue is sorted by likes. */
+  first?: boolean | undefined;
 };
 
 export type CrosspostState = {
@@ -89,6 +91,8 @@ export type InstagramState = {
   queue?: QueuedPost[] | undefined;
   /** When anything last went out on this Instagram account; the queue keeps its distance from it. */
   lastPostAt?: string | undefined;
+  /** When the last post from the queue went out. */
+  lastQueuedPostAt?: string | undefined;
 };
 
 export type LinkedInStatus = "posted" | "skipped" | "dry_run" | "failed" | "gave_up" | "publishing";

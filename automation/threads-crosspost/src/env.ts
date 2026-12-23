@@ -55,6 +55,8 @@ const envSchema = z.object({
   INSTAGRAM_FILL_QUEUE: optionalString
     .transform((value) => (value === undefined ? undefined : Number(value)))
     .refine((value) => value === undefined || (Number.isInteger(value) && value >= 0), "must be a whole number"),
+  /** Links or ids of older posts to put first in the Korean Instagram queue, in this order. */
+  INSTAGRAM_QUEUE_FIRST: optionalString.transform((value) => value?.split(/[\s,]+/).filter(Boolean)),
   INSTAGRAM_QUEUE_INTERVAL_HOURS: z.coerce.number().positive().default(5),
   INSTAGRAM_QUEUE_START_HOUR: z.coerce.number().int().min(0).max(23).default(9),
   INSTAGRAM_QUEUE_END_HOUR: z.coerce.number().int().min(1).max(24).default(22),
@@ -103,6 +105,7 @@ export type CrosspostEnv = {
     dryRun: boolean;
     maxPerRun: number;
     fillQueue?: number | undefined;
+    queueFirst?: string[] | undefined;
     queue: { intervalHours: number; startHour: number; endHour: number; timeZones: { ko: string; en: string } };
   };
   linkedin: {
@@ -163,6 +166,7 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
       dryRun: parsed.CROSSPOST_DRY_RUN || parsed.INSTAGRAM_DRY_RUN === true,
       maxPerRun: parsed.INSTAGRAM_MAX_PER_RUN,
       fillQueue: parsed.INSTAGRAM_FILL_QUEUE,
+      queueFirst: parsed.INSTAGRAM_QUEUE_FIRST,
       queue: {
         intervalHours: parsed.INSTAGRAM_QUEUE_INTERVAL_HOURS,
         startHour: parsed.INSTAGRAM_QUEUE_START_HOUR,

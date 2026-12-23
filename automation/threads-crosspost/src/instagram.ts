@@ -72,6 +72,8 @@ export type InstagramProcessed = {
 /** Instagram allows 2,200 characters in a caption. */
 const CAPTION_LIMIT = 2200;
 const QUEUE_TRIES_PER_RUN = 3;
+/** A queued post does not go out right behind another post. */
+const QUEUE_DISTANCE_MS = 30 * 60_000;
 /** After this long without an edited video (the Mac is off, or could not make it) the original goes out. */
 const EDIT_WAIT_HOURS = 12;
 const RETRYABLE: ReadonlySet<InstagramStatus> = new Set(["failed", "publishing"]);
@@ -203,19 +205,46 @@ export async function fillInstagramQueue(
     queue.push({ id: post.id, account, likes, timestamp: post.timestamp, permalink: post.permalink });
     added++;
   }
-  bucket.queue = queue.sort((a, b) => b.likes - a.likes);
+  bucket.queue = queue.sort((a, b) => Number(b.first ?? false) - Number(a.first ?? false) || (a.first ? 0 : b.likes - a.likes));
   return { added, total: bucket.queue.length, scanned: posts.length };
+}
+
+/** Puts posts named by link or id at the front of the queue, in that order. Threads' own like counts can lag days behind. */
+export async function queueInstagramFirst(
+  state: CrosspostState,
+  account: InstagramAccount,
+  source: SourceApi,
+  wanted: string[],
+  now: Date
+): Promise<{ first: string[]; already: string[]; missing: string[] }> {
+  const bucket = instagramBucket(state, account, now);
+  const code = (link: string | undefined) => link?.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+  const posts = await source.listOwnPosts({ since: QUEUE_SCAN_START, maxPages: QUEUE_SCAN_MAX_PAGES });
+  const first: QueuedPost[] = [];
+  const already: string[] = [];
+  const missing: string[] = [];
+  for (const name of wanted) {
+    const post = posts.find((candidate) => candidate.id === name || code(candidate.permalink) === code(name));
+    if (!post || !isOwnTopLevelPost(post) || !hasMedia(post)) missing.push(name);
+    else if (alreadyOnInstagram(bucket, post.id)) already.push(name);
+    else if (!first.some((item) => item.id === post.id)) {
+      const likes = (await source.likeCount?.(post.id)) ?? 0;
+      first.push({ id: post.id, account, likes, timestamp: post.timestamp, permalink: post.permalink, first: true });
+    }
+  }
+  const moved = new Set(first.map((item) => item.id));
+  bucket.queue = [...first, ...(bucket.queue ?? []).filter((item) => !moved.has(item.id))];
+  return { first: first.map((item) => item.permalink ?? item.id), already, missing };
 }
 
 export function instagramSlotOpen(bucket: InstagramState | undefined, schedule: QueueSchedule, now: Date): boolean {
   if (!bucket?.queue?.length) return false;
   if (!insideHours(schedule, now)) return false;
-  if (!bucket.lastPostAt) return true;
-  const elapsed = now.getTime() - new Date(bucket.lastPostAt).getTime();
-  return elapsed >= schedule.intervalHours * 3600_000 - QUEUE_SLACK_MS;
+  const since = (at: string | undefined) => (at ? now.getTime() - Date.parse(at) : Infinity);
+  return since(bucket.lastQueuedPostAt) >= schedule.intervalHours * 3600_000 - QUEUE_SLACK_MS && since(bucket.lastPostAt) >= QUEUE_DISTANCE_MS;
 }
 
-/** Posts the next queued post if the slot is open; anything posted on the account (new or queued) resets the wait. */
+/** Posts the next queued post if the slot is open. New posts do not use up the slot, or on busy days no older post would go out. */
 export async function releaseInstagramQueue(
   state: CrosspostState,
   account: InstagramAccount,
@@ -261,7 +290,7 @@ export async function releaseInstagramQueue(
     processed.push({ ...result, fromQueue: true });
     if (result.outcome === "failed") queue.push(next);
     if (result.outcome === "posted" || result.outcome === "dry_run" || result.outcome === "failed") {
-      bucket.lastPostAt = now.toISOString();
+      bucket.lastPostAt = bucket.lastQueuedPostAt = now.toISOString();
       break;
     }
   }

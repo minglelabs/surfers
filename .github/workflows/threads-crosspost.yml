@@ -30,6 +30,10 @@ on:
         description: "Queue every older Threads post with media and at least this many likes for Instagram; they go out a few a day (only fills the queue)"
         required: false
         default: ""
+      instagram_queue_first:
+        description: "Put these older posts first in the Korean Instagram queue, in this order (links or ids; comma-separated; only fills the queue)"
+        required: false
+        default: ""
       dry_run:
         description: "Preview only, post nothing (default: repository variable THREADS_CROSSPOST_DRY_RUN)"
         type: choice
@@ -100,6 +104,7 @@ jobs:
           INSTAGRAM_KO_TOKEN: ${{ secrets.INSTAGRAM_KO_TOKEN }}
           INSTAGRAM_EN_TOKEN: ${{ secrets.INSTAGRAM_EN_TOKEN }}
           INSTAGRAM_FILL_QUEUE: ${{ inputs.instagram_queue_min_likes }}
+          INSTAGRAM_QUEUE_FIRST: ${{ inputs.instagram_queue_first }}
           # "true" previews Instagram only, even while Threads posts for real.
           INSTAGRAM_DRY_RUN: ${{ vars.INSTAGRAM_DRY_RUN }}
           # LinkedIn posts go to the company page only: skipped unless both the token and the page id are set.
