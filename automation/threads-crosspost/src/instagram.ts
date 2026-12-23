@@ -1,6 +1,7 @@
 // Mirrors Threads posts with media to Instagram: the Korean Threads account to the Korean Instagram
 // account, the English Threads account (already translated, with localized images) to the English one.
 // Text-only posts are left out. A video becomes a Reel, one image an image post, several a carousel.
+// On the Korean account a video goes out as edited for YouTube, once the Mac has made that version.
 // Older liked posts go out from a queue a few a day, never in a burst.
 
 import {
@@ -42,6 +43,8 @@ export type InstagramDeps = {
   fitImage?: ((url: string) => Promise<string | undefined>) | undefined;
   /** A public copy Instagram can fetch, used when it could not fetch the original (images become JPEG). */
   rehostMedia?: ((url: string, type: "IMAGE" | "VIDEO") => Promise<string>) | undefined;
+  /** Edited versions of posts' videos (the YouTube Shorts). Left out: videos go out as they are. */
+  edited?: { find(postId: string): Promise<string | undefined>; done(postId: string): Promise<void> } | undefined;
   now?: () => Date;
   persist?: (state: CrosspostState) => Promise<void>;
 };
@@ -69,6 +72,8 @@ export type InstagramProcessed = {
 /** Instagram allows 2,200 characters in a caption. */
 const CAPTION_LIMIT = 2200;
 const QUEUE_TRIES_PER_RUN = 3;
+/** After this long without an edited video (the Mac is off, or could not make it) the original goes out. */
+const EDIT_WAIT_HOURS = 12;
 const RETRYABLE: ReadonlySet<InstagramStatus> = new Set(["failed", "publishing"]);
 
 export function instagramBucket(state: CrosspostState, account: InstagramAccount, now: Date): InstagramState {
@@ -131,11 +136,46 @@ export async function mirrorNewPosts(
   const since = new Date(Math.max(new Date(bucket.startedAt).getTime(), now.getTime() - options.maxAgeHours * 3600_000));
   const posts = await deps.source.listOwnPosts({ since });
   const processed: InstagramProcessed[] = [];
-  for (const post of selectInstagramCandidates(posts, bucket, options, now)) {
-    processed.push(await processForInstagram(post, account, bucket, state, deps, options, now));
+  for (const post of selectInstagramCandidates(posts, bucket, { ...options, maxPerRun: Infinity }, now)) {
+    if (processed.length >= options.maxPerRun) break;
+    const edit = await editFor(post, bucket, deps, options, now);
+    // A post waiting for its edit does not hold up the ones after it.
+    if (edit.wait) continue;
+    processed.push(await processForInstagram(post, account, bucket, state, deps, options, now, edit.url));
   }
   await deps.persist?.(state);
   return processed;
+}
+
+/** The edited video of a post that is only video, or whether to wait for it. */
+async function editFor(
+  post: ThreadsPost,
+  bucket: InstagramState,
+  deps: InstagramDeps,
+  options: Pick<InstagramOptions, "dryRun">,
+  now: Date
+): Promise<{ url?: string | undefined; wait?: string[] | undefined }> {
+  if (!deps.edited || options.dryRun || post.media_type === "IMAGE") return {};
+  // Already handed to Instagram by a run that stopped halfway.
+  if (bucket.posts[post.id]?.status === "publishing") return {};
+  try {
+    const videos = videosOnly(await planMedia(post, deps.source));
+    if (!videos) return {};
+    const url = await deps.edited.find(post.id);
+    if (url) return { url };
+    const since = ((bucket.waitingForEdit ??= {})[post.id] ??= now.toISOString());
+    return now.getTime() - Date.parse(since) < EDIT_WAIT_HOURS * 3600_000 ? { wait: videos } : {};
+  } catch {
+    // Not knowing whether an edit is ready must not send the original out: look again next run.
+    return { wait: [] };
+  }
+}
+
+/** The edit holds only the videos, so a carousel with pictures stays a carousel. */
+function videosOnly(plan: MediaPlan): string[] | undefined {
+  if (plan.kind === "video") return [plan.url];
+  if (plan.kind === "carousel" && plan.items.every((item) => item.type === "VIDEO")) return plan.items.map((item) => item.url);
+  return undefined;
 }
 
 /** Queues every older post with media and at least `minLikes` likes that is not on Instagram yet. */
@@ -188,6 +228,8 @@ export async function releaseInstagramQueue(
   if (!bucket || !instagramSlotOpen(bucket, schedule, now)) return [];
   const queue = bucket.queue!;
   const processed: InstagramProcessed[] = [];
+  const held: QueuedPost[] = [];
+  state.editRequests = [];
   for (let tries = 0; tries < QUEUE_TRIES_PER_RUN && queue.length; tries++) {
     const next = queue.shift() as QueuedPost;
     if (alreadyOnInstagram(bucket, next.id)) {
@@ -200,7 +242,22 @@ export async function releaseInstagramQueue(
     } catch {
       continue; // Deleted or no longer readable.
     }
-    const result = await processForInstagram(post, account, bucket, state, deps, options, now);
+    const edit = await editFor(post, bucket, deps, options, now);
+    if (edit.wait) {
+      held.push(next);
+      if (edit.wait.length) {
+        state.editRequests.push({
+          id: post.id,
+          permalink: post.permalink ?? "",
+          text: post.text ?? "",
+          timestamp: new Date(parseThreadsTime(post.timestamp)).toISOString(),
+          videos: edit.wait,
+          fetchedAt: now.toISOString()
+        });
+      }
+      continue;
+    }
+    const result = await processForInstagram(post, account, bucket, state, deps, options, now, edit.url);
     processed.push({ ...result, fromQueue: true });
     if (result.outcome === "failed") queue.push(next);
     if (result.outcome === "posted" || result.outcome === "dry_run" || result.outcome === "failed") {
@@ -208,6 +265,7 @@ export async function releaseInstagramQueue(
       break;
     }
   }
+  queue.unshift(...held);
   await deps.persist?.(state);
   return processed;
 }
@@ -221,7 +279,8 @@ async function processForInstagram(
   state: CrosspostState,
   deps: InstagramDeps,
   options: InstagramOptions,
-  now: Date
+  now: Date,
+  editedVideo?: string | undefined
 ): Promise<InstagramProcessed> {
   const existing = bucket.posts[post.id];
   const base = { account, sourceId: post.id, sourcePermalink: post.permalink };
@@ -246,6 +305,9 @@ async function processForInstagram(
       : undefined;
     bucket.lastPostAt = now.toISOString();
     await record("posted", { containerId, mediaId, permalink });
+    if (bucket.waitingForEdit) delete bucket.waitingForEdit[post.id];
+    // Only tidying up: a leftover copy does no harm.
+    await deps.edited?.done(post.id).catch(() => undefined);
     return { ...base, outcome: "posted", kind, permalink };
   };
 
@@ -262,7 +324,7 @@ async function processForInstagram(
       // Expired or failed: start over with a new container below.
     }
 
-    const plan = await planMedia(post, deps.source);
+    const plan: MediaPlan = editedVideo ? { kind: "video", url: editedVideo } : await planMedia(post, deps.source);
     if (plan.kind === "unsupported") {
       await record("skipped", { reason: plan.reason });
       return { ...base, outcome: "skipped", reason: plan.reason };

@@ -45,6 +45,8 @@ export type CrosspostState = {
   linkedin?: LinkedInState | undefined;
   /** Recent Korean posts with video, read by the YouTube step on the Mac (see youtube-feed.ts). */
   youtubeFeed?: YoutubeFeedItem[] | undefined;
+  /** Older posts due on Instagram whose video the Mac has yet to edit (see instagram.ts). */
+  editRequests?: YoutubeFeedItem[] | undefined;
 };
 
 export type YoutubeFeedItem = {
@@ -77,6 +79,8 @@ export type InstagramRecord = {
 };
 
 export type InstagramState = {
+  /** Since when each post has been waiting for its edited video. */
+  waitingForEdit?: Record<string, string> | undefined;
   /** Threads posts published before this moment only reach Instagram through the queue. */
   startedAt: string;
   /** Keyed by the Threads post id. */

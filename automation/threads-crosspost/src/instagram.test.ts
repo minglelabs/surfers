@@ -320,3 +320,53 @@ test("a Facebook-login token publishes through graph.facebook.com to the Page's 
   assert.equal(await client.createContainer({ image_url: "https://x/a.jpg" }), "c1");
   assert.deepEqual(urls, ["/v27.0/me", "/v27.0/me/accounts", "/v27.0/ig9/media"]);
 });
+
+test("a video waits for its edited version, holds nothing up, and goes out as is after half a day", async () => {
+  const state = stateStartedEarlier();
+  const { target, containers } = fakeInstagram();
+  const source = fakeSource([post("vid", 50, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" }), post("img", 20)]);
+  const ready = new Map<string, string>();
+  const done: string[] = [];
+  const edited = { find: async (id: string) => ready.get(id), done: async (id: string) => void done.push(id) };
+  const first = await mirrorNewPosts(state, "ko", { source, target, edited, now: () => NOW }, options);
+  assert.deepEqual(first.map((r) => r.sourceId), ["img"]);
+  assert.deepEqual(Object.keys(state.instagram!.ko!.waitingForEdit!), ["vid"]);
+
+  const late = structuredClone(state);
+  ready.set("vid", "https://github.com/short.mp4");
+  await mirrorNewPosts(state, "ko", { source, target, edited, now: () => NOW }, options);
+  assert.equal(containers.at(-1)!.video_url, "https://github.com/short.mp4");
+  assert.equal(containers.at(-1)!.media_type, "REELS");
+  assert.ok(done.includes("vid"));
+  assert.deepEqual(state.instagram!.ko!.waitingForEdit, {});
+
+  ready.clear();
+  const halfDayLater = new Date(NOW.getTime() + 12 * 3600_000);
+  await mirrorNewPosts(late, "ko", { source, target, edited, now: () => halfDayLater }, options);
+  assert.equal(containers.at(-1)!.video_url, "https://cdn.threads/v.mp4");
+});
+
+test("the original stays back when it is unknown whether the edit is ready; pictures in a carousel keep it as it is", async () => {
+  const state = stateStartedEarlier();
+  const { target, containers } = fakeInstagram();
+  const source = fakeSource(
+    [post("vid", 50, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" }), post("car", 40, { media_type: "CAROUSEL_ALBUM", noMedia: true, children: { data: [{ id: "k1" }, { id: "k2" }] } })],
+    { k1: { media_type: "IMAGE", media_url: "https://cdn.threads/k1.jpg" }, k2: { media_type: "VIDEO", media_url: "https://cdn.threads/k2.mp4" } }
+  );
+  const edited = { find: async () => Promise.reject(new Error("GitHub is down")), done: async () => undefined };
+  const result = await mirrorNewPosts(state, "ko", { source, target, edited, now: () => NOW }, { ...options, maxPerRun: 5 });
+  assert.deepEqual(result.map((r) => [r.sourceId, r.kind]), [["car", "carousel"]]);
+  assert.equal(containers.length, 3);
+});
+
+test("a queued video asks for its edit, keeps its place and lets the next one go", async () => {
+  const state = stateStartedEarlier();
+  const old = [post("vid", 9999, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" }), post("img", 9998)];
+  state.instagram!.ko!.queue = old.map((p, i) => ({ id: p.id, likes: 50 - i, timestamp: p.timestamp }));
+  const { target } = fakeInstagram();
+  const edited = { find: async () => undefined, done: async () => undefined };
+  const result = await releaseInstagramQueue(state, "ko", { source: fakeSource(old), target, edited, now: () => NOW }, options, schedule);
+  assert.deepEqual(result.map((r) => r.sourceId), ["img"]);
+  assert.deepEqual(state.instagram!.ko!.queue!.map((q) => q.id), ["vid"]);
+  assert.deepEqual(state.editRequests!.map((r) => [r.id, r.videos]), [["vid", ["https://cdn.threads/v.mp4"]]]);
+});
