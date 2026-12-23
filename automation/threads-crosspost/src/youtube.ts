@@ -30,6 +30,17 @@ export type YoutubeState = {
   queue?: QueuedShort[] | undefined;
   /** YouTube refused more uploads for the day; nothing is tried before this moment. */
   limitedUntil?: string | undefined;
+  /** Shorts made ahead for Instagram, by post id; the YouTube upload uses the same file. */
+  made?: Record<string, MadeShort> | undefined;
+};
+
+export type MadeShort = {
+  attempts: number;
+  madeAt: string;
+  /** Left out while making it has failed. */
+  short?: Short | undefined;
+  /** Handed over to the Instagram step. */
+  shared?: boolean | undefined;
 };
 
 export type QueuedShort = {
@@ -100,6 +111,64 @@ export function requireChannel(channel: Channel, handle: string): void {
   }
 }
 
+/** Made Shorts are kept this long after they are no longer needed for sure. */
+const KEEP_MADE = 3 * 24 * HOUR;
+
+export type EditDeps = {
+  /** Posts Instagram is waiting for. */
+  wanted: YoutubeFeedItem[];
+  /** Makes the Short and puts it where it stays. */
+  make(item: YoutubeFeedItem): Promise<Short>;
+  share(id: string, file: string): Promise<void>;
+  remove(file: string): Promise<void>;
+  persist(state: YoutubeState): Promise<void>;
+  log(message: string): void;
+  now?: () => Date;
+};
+
+/** Makes the next Short Instagram waits for, newest post first, and hands over the finished ones. */
+export async function runEdits(state: YoutubeState, deps: EditDeps, options: Pick<YoutubeOptions, "minAgeMinutes" | "maxAttempts">): Promise<number> {
+  const now = (deps.now ?? (() => new Date()))();
+  const made = (state.made ??= {});
+  let failures = 0;
+  const next = deps.wanted
+    .filter((item) => Date.parse(item.timestamp) <= now.getTime() - options.minAgeMinutes * 60_000)
+    .filter((item) => !made[item.id]?.short && (made[item.id]?.attempts ?? 0) < options.maxAttempts)
+    .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
+  if (next) {
+    const entry: MadeShort = { attempts: (made[next.id]?.attempts ?? 0) + 1, madeAt: now.toISOString() };
+    made[next.id] = entry;
+    try {
+      entry.short = await deps.make(next);
+      deps.log(`${next.permalink}: edited for Instagram "${entry.short.title}"`);
+    } catch (error) {
+      failures++;
+      deps.log(`${next.permalink}: not edited: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    await deps.persist(state);
+  }
+  for (const item of deps.wanted) {
+    const entry = made[item.id];
+    if (!entry?.short || entry.shared) continue;
+    try {
+      await deps.share(item.id, entry.short.file);
+      entry.shared = true;
+      deps.log(`${item.permalink}: handed over to Instagram`);
+    } catch (error) {
+      failures++;
+      deps.log(`${item.permalink}: not handed over: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    await deps.persist(state);
+  }
+  for (const [id, entry] of Object.entries(made)) {
+    if (now.getTime() - Date.parse(entry.madeAt) < KEEP_MADE) continue;
+    if (entry.short) await deps.remove(entry.short.file);
+    delete made[id];
+    await deps.persist(state);
+  }
+  return failures;
+}
+
 export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions): Promise<number> {
   const now = (deps.now ?? (() => new Date()))();
   await checkUploads(state, deps, now);
@@ -149,7 +218,7 @@ async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: Youtu
       continue;
     }
     try {
-      const short = await deps.make(item);
+      const short = state.made?.[item.id]?.short ?? (await deps.make(item));
       const title = uploadTitle(short.title);
       const videoId = await deps.target.upload(short.file, {
         title,

@@ -4,10 +4,11 @@ import os from "node:os";
 import path from "node:path";
 import { parseArgs, promisify } from "node:util";
 import { config as loadDotenv, parse as parseDotenv } from "dotenv";
-import type { YoutubeFeedItem } from "./state.js";
+import { shareShort } from "./shorts-share.js";
+import type { CrosspostState, YoutubeFeedItem } from "./state.js";
 import { accessTokenFrom, parseClientFile, signIn, YoutubeClient } from "./youtube-api.js";
 import { makeShort, type MediaConfig } from "./youtube-media.js";
-import { newYoutubeState, requireChannel, runYoutube, type YoutubeState } from "./youtube.js";
+import { newYoutubeState, requireChannel, runEdits, runYoutube, type YoutubeState } from "./youtube.js";
 
 const USAGE = `Usage: pnpm youtube <command>
 
@@ -29,6 +30,7 @@ const PLIST = path.join(os.homedir(), "Library/LaunchAgents", `${LABEL}.plist`);
 loadDotenv({ path: inHome("config.env"), quiet: true });
 const FEED_URL =
   process.env.YOUTUBE_FEED_URL ?? "https://raw.githubusercontent.com/minglelabs/surfers/threads-crosspost-state/state.json";
+const REPO = process.env.SHORTS_REPO ?? "minglelabs/surfers";
 const HANDLE = process.env.YOUTUBE_CHANNEL ?? "@surfersai";
 
 async function readJson<T>(file: string): Promise<T | undefined> {
@@ -64,10 +66,17 @@ async function mediaConfig(): Promise<MediaConfig> {
   };
 }
 
-async function loadFeed(): Promise<YoutubeFeedItem[]> {
+async function loadCrosspost(): Promise<Partial<CrosspostState>> {
   const response = await fetch(FEED_URL, { headers: { "Cache-Control": "no-cache" } });
   if (!response.ok) throw new Error(`The list of posts answered ${response.status}.`);
-  return ((await response.json()) as { youtubeFeed?: YoutubeFeedItem[] }).youtubeFeed ?? [];
+  return (await response.json()) as Partial<CrosspostState>;
+}
+
+/** Posts whose edited video the Korean Instagram account is waiting for. */
+function wantedOnInstagram({ instagram, youtubeFeed = [], editRequests = [] }: Partial<CrosspostState>): YoutubeFeedItem[] {
+  const waiting = instagram?.ko?.waitingForEdit ?? {};
+  const items = [...youtubeFeed.filter((item) => item.id in waiting && item.videos.length > 0), ...editRequests];
+  return [...new Map(items.map((item) => [item.id, item])).values()].filter((item) => instagram?.ko?.posts[item.id]?.status !== "posted");
 }
 
 async function make(item: YoutubeFeedItem, config: MediaConfig, dir: string) {
@@ -114,9 +123,9 @@ async function run(): Promise<number> {
   const state = await readJson<YoutubeState>(inHome("state.json"));
   if (!state) throw new Error("YouTube is not connected yet. Run the connect command first.");
   const config = await mediaConfig();
-  let feed: YoutubeFeedItem[];
+  let crosspost: Partial<CrosspostState>;
   try {
-    feed = await loadFeed();
+    crosspost = await loadCrosspost();
     await fetch(`${config.voiceShortsUrl}/api/projects`, { signal: AbortSignal.timeout(10_000) });
   } catch (error) {
     // Offline or voice-shorts is restarting: the next run tries again and no post loses an attempt.
@@ -125,25 +134,45 @@ async function run(): Promise<number> {
   }
   const work = inHome("work");
   await fs.rm(work, { recursive: true, force: true });
+  const log = (message: string) => console.log(`${new Date().toISOString()} ${message}`);
+  const limits = { minAgeMinutes: Number(process.env.YOUTUBE_MIN_AGE_MINUTES ?? 15), maxAttempts: 3 };
+  // First, and apart from YouTube: its upload limit or a pause must not hold up Instagram.
+  const editFailures = await runEdits(
+    state,
+    {
+      wanted: wantedOnInstagram(crosspost),
+      make: async (item) => {
+        const short = await make(item, config, path.join(work, `edit-${item.id}`));
+        const file = inHome(`made/${item.id}.mp4`);
+        await fs.mkdir(path.dirname(file), { recursive: true });
+        await fs.copyFile(short.file, file);
+        return { ...short, file };
+      },
+      share: (id, file) => shareShort(REPO, id, file),
+      remove: (file) => fs.rm(file, { force: true }),
+      persist: saveState,
+      log
+    },
+    limits
+  );
   const failures = await runYoutube(
     state,
     {
-      feed,
+      feed: crosspost.youtubeFeed ?? [],
       target: await client(),
       make: (item) => make(item, config, path.join(work, item.id)),
       persist: saveState,
       notify,
-      log: (message) => console.log(`${new Date().toISOString()} ${message}`)
+      log
     },
     {
       handle: HANDLE,
       privacy: process.env.YOUTUBE_PRIVACY ?? "public",
-      minAgeMinutes: Number(process.env.YOUTUBE_MIN_AGE_MINUTES ?? 15),
-      maxAttempts: 3,
+      ...limits,
       maxPerRun: 1
     }
   );
-  return failures > 0 ? 1 : 0;
+  return failures + editFailures > 0 ? 1 : 0;
 }
 
 async function preview(values: { post?: string | undefined; video?: string | undefined; text?: string | undefined; out?: string | undefined }) {
@@ -153,7 +182,7 @@ async function preview(values: { post?: string | undefined; video?: string | und
   if (values.video && values.text) {
     short = await makeShort(config, await fs.readFile(values.text, "utf8"), [values.video], dir);
   } else {
-    const item = (await loadFeed()).find((entry) => values.post && entry.permalink.includes(values.post) && entry.videos.length > 0);
+    const item = ((await loadCrosspost()).youtubeFeed ?? []).find((entry) => values.post && entry.permalink.includes(values.post) && entry.videos.length > 0);
     if (!item) throw new Error("No listed post with video matches. Use --video and --text for other videos.");
     short = await make(item, config, dir);
   }

@@ -6,7 +6,7 @@ import { parseClientFile, YoutubeClient, YoutubeError } from "./youtube-api.js";
 import { keepShort, steadyFetch } from "./youtube-media.js";
 import { updateYoutubeFeed } from "./youtube-feed.js";
 import { bodyLength, captionRoom, captionsFor, fitNarration, layoutFor, narrationLines, phraseRows, titleRows, uploadDescription, uploadTitle, wrap } from "./youtube-layout.js";
-import { newYoutubeState, nextPosts, nextQueued, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
+import { newYoutubeState, nextPosts, nextQueued, runEdits, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
 
 const NOW = new Date("2026-12-22T12:00:00Z");
 const options: YoutubeOptions = { handle: "@surfersai", privacy: "public", minAgeMinutes: 15, maxAttempts: 2, maxPerRun: 1 };
@@ -292,4 +292,39 @@ test("a broken connection is tried again, and gives up with the reason", async (
 test("a correction that would wrap onto the picture is dropped", () => {
   assert.equal(keepShort("One model, one model attacking us should", "One model attacking us should", 32), "One model attacking us should");
   assert.equal(keepShort("Claude Opus", "clawed opus", 32), "Claude Opus");
+});
+
+test("Shorts for Instagram are made once, handed over, and reused for YouTube", async () => {
+  const state = started();
+  const feed = [item("a", 60), item("b", 30), item("young", 5)];
+  const made: string[] = [];
+  const shared: string[] = [];
+  let offline = true;
+  const deps = {
+    wanted: feed,
+    make: async (post: YoutubeFeedItem) => {
+      made.push(post.id);
+      return { file: `made/${post.id}.mp4`, title: `제목 ${post.id}`, synthetic: false, seconds: 30, notes: [] };
+    },
+    share: async (id: string) => {
+      if (offline) throw new Error("offline");
+      shared.push(id);
+    },
+    remove: async () => undefined,
+    persist: async () => undefined,
+    log: () => undefined,
+    now: () => NOW
+  };
+  assert.equal(await runEdits(state, deps, options), 1);
+  assert.deepEqual([made, shared], [["b"], []]);
+  offline = false;
+  await runEdits(state, deps, options);
+  await runEdits(state, deps, options);
+  assert.deepEqual(made, ["b", "a"]);
+  assert.deepEqual(shared.sort(), ["a", "b"]);
+
+  const youtube = setup([feed[0]!]);
+  await runYoutube(state, youtube.deps, options);
+  assert.equal(youtube.made(), 0);
+  assert.equal(youtube.uploads[0]!.title, "제목 a");
 });

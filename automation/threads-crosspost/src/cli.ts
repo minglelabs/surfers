@@ -22,6 +22,7 @@ import { LinkedInClient } from "./linkedin-api.js";
 import { mirrorToLinkedIn, type LinkedInDeps, type LinkedInProcessed } from "./linkedin.js";
 import { updateYoutubeFeed } from "./youtube-feed.js";
 import sharp from "sharp";
+import { dropSharedShort, sharedShorts } from "./shorts-share.js";
 import { loadState, newState, pruneState, saveState, type CrosspostState, type InstagramAccount, type TokenAccount } from "./state.js";
 import { threadsLength } from "./text.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
@@ -253,6 +254,19 @@ async function runInstagram(
       }
     : undefined;
 
+  // The Shorts are in Korean, so only the Korean account takes them. Listed once, when first needed.
+  const repo = process.env.GITHUB_REPOSITORY;
+  let shorts: Promise<Map<string, string>> | undefined;
+  const edited =
+    repo && process.env.GH_TOKEN
+      ? {
+          find: async (id: string) => (await (shorts ??= sharedShorts(repo))).get(id),
+          done: async (id: string) => {
+            if ((await shorts)?.has(id)) await dropSharedShort(repo, id);
+          }
+        }
+      : undefined;
+
   for (const account of ["ko", "en"] as const) {
     const name = account === "ko" ? "Korean" : "English";
     const secret = `INSTAGRAM_${account.toUpperCase()}_TOKEN`;
@@ -274,6 +288,7 @@ async function runInstagram(
         target: dryRun ? undefined : client,
         fitImage,
         rehostMedia,
+        edited: account === "ko" ? edited : undefined,
         now: () => now,
         persist: (next) => saveState(env.stateFile, next)
       };
@@ -293,6 +308,8 @@ async function runInstagram(
         if (item.permalink) lines.push(`  Instagram: ${item.permalink}`);
         if (item.reason) lines.push(`  Reason: ${item.reason}`);
       }
+      const editing = Object.keys(state.instagram?.[account]?.waitingForEdit ?? {}).length;
+      if (editing) lines.push(`${editing} video post(s) waiting for the edited version from the Mac.`);
       if (waiting) lines.push(`${waiting} older post(s) queued for Instagram.`);
       lines.push("");
     } catch (error) {
