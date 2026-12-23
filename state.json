@@ -3419,17 +3419,17 @@
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "I2Pv7dt/e55/en2jpVNcZn2fQ8X/c2AwsaE3TRqgHYliuUjeIMPgUEkT+zzt9LPIO2yPWD+KC4WuDpP0BrZlXeqrkRyfUNfmAIK5cICJuwTzskDcMxGlBsEqQmsEnO7SIOfqqjK97MoDAB+DqJ6RvKnkQNXre1Otdkc4yMWPGYosvWeT97TIOEVKcovKdr8CMTuT8Q57Qf2rklX/m7LhSRenMR3VWZpilr+6VplclkuXVcK03RLM5MzabcAgmY3rfMLWdf6WDv7UoxCLP6CIzMcPyToBgJwV",
+      "cipher": "ZyH+WX1pbicxaSogzZ/dTmUVrSAvivjk87DuoqoGazG9Ev708PAXDIYl8n+Cru96q/4uMwPxf/fxswriCQ3VQVXWo0fhO5YUtkSsOpuXKG9WE2KT9FzwG9FGKkszgTvX62IYnjFDhcTXSS6FxwrCBElFtbH4MycAqdFE/2vzYKGToAEqj7jBgN/kLxu8TqYHlXBML7xgG/4hk3h6LC7UH02KbxcYERSgMPjryMb9UilO97KGCO1GerU4sPKgf9hK2+xwbUIk0piF0LiwOYRy7uDuwPQVGxsn",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "HAMiE8PPyMrHKHFK+ShmW8rK6fZNFSaLuLWz8mIOMB82JTyVLH4Fy02o68+XliaBSAUk38RgXmAcGCPgvXbm9g5v8TplOfTdiF8yXNBA3Aty34obEiRp8L18k8/sKwUVWzD5pxc7rpXy+s7sGjxc/qFoJcqgNrwAOKy5RvNzHToBCqQIuYK8u+EMEQhY3CRug+HR3+LhbHwjZV0f1mccr5OKqyyMtJ6jXCjrHdYG5ypTdo+rQkEbktmmvFOGPlD++s5V5h7vVO7SoSvu5cP7afjeu9tCF9yw",
+      "cipher": "Siqojop9VLE5kQS9FHhVVld6X+gutGYO/jo8WnSqNoMD38OreNxgLa18wncKpPf21JEnXNVbGXCQkUpwFenBrCvViouz6b028B1nsQRr/LsAtL+NkKA8E9nDNUMzYzWP/AFsxWjReFkd1BZ+NC74vKapDzUlMz8W2DaO3uIGhdeR8WM/w7vNBIG9wdk5vwhr4GwrVoKo0RX37MPK4PhWcEnIqeDWfzYCigCP2EDCOYz4Kad3+Qa8mMIXqCH54zz4Wcmd4RkdEZel5CskWVU9xMwi0rxXhtIp",
       "refreshedAt": "2026-12-18T17:16:49.859Z"
     },
     "ig_ko": {
       "seed": "3ddf133b308677e4",
-      "cipher": "x4iyi4dRxr9tlwr/oXfNj4RHSdkttKCfqwOTFAU/sQZ+jAstJqyRFDZD/AkJ1nkfiZYLcY0nxd9H5CQlgDCQ3UA0ZlSfuvgnxHuoaDDPlUSIowJNEnCytifIBohSOgdGHZpwfV5xAEbYm5QZZYguZAgmre14zAeafBkqMwTfPpIovjdQ6AUMN6ePh8S9gWA6C6rCbjWOotC8OMZXZOfcoH6k6EDUFhsOFPPGCIQrF98S8njdD6vwaLCl7yVbouTOnsSyfvboxMdJSQRpnMyWW9OkPlVPxVqBGdXkk47AaALzvZaAYK8=",
+      "cipher": "QtsXlVcrWNVmA/2Ra8pXz+PBnobuu3LJqKarxwjnSBfUzFHDVoPwA4UCNOBRYTJUpWtAg8LBUDUor9/qMR2PjdWzS536AKta/L08lOTRAcvFBqWpowMGWd+R/BNzbD1ugMTh/2yJ/U75FeQYDzR7viSa3Gj8ifBEGA3bcbTQoRoOctjn+V76sETt/VLnzAXqe/SHum6V+zdoQQsnJQh1eW4/0hMVeycjQZJH143/IFf1z79q3icQUUGGyVz/BjjiJF7jUaKZ5p5esVMjioQa8OaBO16CnkDi6hTMJfpiBrNX2kUjp6k=",
       "refreshedAt": "2026-12-21T08:25:34.242Z"
     }
   },
@@ -4734,14 +4734,136 @@
           "account": "ko",
           "likes": 1352,
           "timestamp": "2026-11-30T08:21:06+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DgW8rZqjWeF"
+          "permalink": "https://www.threads.com/@surfers.ai/post/DgW8rZqjWeF",
+          "first": true
         },
         {
           "id": "18351506128283358",
           "account": "ko",
           "likes": 1105,
           "timestamp": "2026-11-14T20:54:49+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DfvGhO7DSug"
+          "permalink": "https://www.threads.com/@surfers.ai/post/DfvGhO7DSug",
+          "first": true
+        },
+        {
+          "id": "18027521252876893",
+          "account": "ko",
+          "likes": 654,
+          "timestamp": "2026-11-10T06:34:47+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DfjRhZ3DTht",
+          "first": true
+        },
+        {
+          "id": "18130210906681316",
+          "account": "ko",
+          "likes": 530,
+          "timestamp": "2026-12-11T09:45:39+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DgzZ5p2DVKr",
+          "first": true
+        },
+        {
+          "id": "18151214521533479",
+          "account": "ko",
+          "likes": 476,
+          "timestamp": "2026-09-18T05:29:05+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DdarbFNDU4V",
+          "first": true
+        },
+        {
+          "id": "18064310648582053",
+          "account": "ko",
+          "likes": 416,
+          "timestamp": "2026-11-22T04:37:43+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DgB9Fg0DaQl",
+          "first": true
+        },
+        {
+          "id": "17948845593383305",
+          "account": "ko",
+          "likes": 312,
+          "timestamp": "2026-12-14T03:00:12+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dg6cCCkEtzJ",
+          "first": true
+        },
+        {
+          "id": "18104894807539162",
+          "account": "ko",
+          "likes": 16,
+          "timestamp": "2026-12-16T06:00:36+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dg_6RDmkhwV",
+          "first": true
+        },
+        {
+          "id": "18137532601706628",
+          "account": "ko",
+          "likes": 335,
+          "timestamp": "2026-12-10T11:05:21+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dgw_hPpDQZT",
+          "first": true
+        },
+        {
+          "id": "18167693017434603",
+          "account": "ko",
+          "likes": 285,
+          "timestamp": "2026-12-11T05:40:53+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dgy_6qVjV0y",
+          "first": true
+        },
+        {
+          "id": "18118304993327926",
+          "account": "ko",
+          "likes": 277,
+          "timestamp": "2026-11-16T05:35:43+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dfym-8mDaki",
+          "first": true
+        },
+        {
+          "id": "17938435761413295",
+          "account": "ko",
+          "likes": 186,
+          "timestamp": "2026-11-15T06:33:50+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DfwJbVlEtk7",
+          "first": true
+        },
+        {
+          "id": "18175708702483466",
+          "account": "ko",
+          "likes": 7,
+          "timestamp": "2026-12-16T23:30:51+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DhBydUJAYVF",
+          "first": true
+        },
+        {
+          "id": "17915375523570918",
+          "account": "ko",
+          "likes": 125,
+          "timestamp": "2026-12-08T06:47:48+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/DgrYK54jVrs",
+          "first": true
+        },
+        {
+          "id": "18033296051923165",
+          "account": "ko",
+          "likes": 7,
+          "timestamp": "2026-12-16T03:13:05+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dg_nEHLjWjs",
+          "first": true
+        },
+        {
+          "id": "18005689581013433",
+          "account": "ko",
+          "likes": 76,
+          "timestamp": "2026-12-15T12:00:15+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Dg9-oRNjb_T",
+          "first": true
+        },
+        {
+          "id": "18176747539441319",
+          "account": "ko",
+          "likes": 103,
+          "timestamp": "2026-09-26T09:22:55+0000",
+          "permalink": "https://www.threads.com/@surfers.ai/post/Ddvs-chjWkU",
+          "first": true
         },
         {
           "id": "17958254334271893",
@@ -4758,55 +4880,6 @@
           "permalink": "https://www.threads.com/@surfers.ai/post/DgB3APNkgmS"
         },
         {
-          "id": "18027521252876893",
-          "account": "ko",
-          "likes": 654,
-          "timestamp": "2026-11-10T06:34:47+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DfjRhZ3DTht"
-        },
-        {
-          "id": "18130210906681316",
-          "account": "ko",
-          "likes": 530,
-          "timestamp": "2026-12-11T09:45:39+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DgzZ5p2DVKr"
-        },
-        {
-          "id": "18151214521533479",
-          "account": "ko",
-          "likes": 476,
-          "timestamp": "2026-09-18T05:29:05+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DdarbFNDU4V"
-        },
-        {
-          "id": "18064310648582053",
-          "account": "ko",
-          "likes": 416,
-          "timestamp": "2026-11-22T04:37:43+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DgB9Fg0DaQl"
-        },
-        {
-          "id": "18137532601706628",
-          "account": "ko",
-          "likes": 335,
-          "timestamp": "2026-12-10T11:05:21+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Dgw_hPpDQZT"
-        },
-        {
-          "id": "17948845593383305",
-          "account": "ko",
-          "likes": 312,
-          "timestamp": "2026-12-14T03:00:12+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Dg6cCCkEtzJ"
-        },
-        {
-          "id": "18167693017434603",
-          "account": "ko",
-          "likes": 285,
-          "timestamp": "2026-12-11T05:40:53+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Dgy_6qVjV0y"
-        },
-        {
           "id": "17935107198389462",
           "account": "ko",
           "likes": 281,
@@ -4819,13 +4892,6 @@
           "likes": 281,
           "timestamp": "2026-09-03T10:00:35+0000",
           "permalink": "https://www.threads.com/@surfers.ai/post/Dc0jDr6DQIk"
-        },
-        {
-          "id": "18118304993327926",
-          "account": "ko",
-          "likes": 277,
-          "timestamp": "2026-11-16T05:35:43+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Dfym-8mDaki"
         },
         {
           "id": "18139826431726779",
@@ -4849,13 +4915,6 @@
           "permalink": "https://www.threads.com/@surfers.ai/post/DgAl39IEoKH"
         },
         {
-          "id": "17938435761413295",
-          "account": "ko",
-          "likes": 186,
-          "timestamp": "2026-11-15T06:33:50+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DfwJbVlEtk7"
-        },
-        {
           "id": "18108247796368448",
           "account": "ko",
           "likes": 169,
@@ -4875,13 +4934,6 @@
           "likes": 137,
           "timestamp": "2026-11-27T18:30:09+0000",
           "permalink": "https://www.threads.com/@surfers.ai/post/DgQU8Q4EoQK"
-        },
-        {
-          "id": "17915375523570918",
-          "account": "ko",
-          "likes": 125,
-          "timestamp": "2026-12-08T06:47:48+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DgrYK54jVrs"
         },
         {
           "id": "18035458298871444",
@@ -4938,13 +4990,6 @@
           "likes": 111,
           "timestamp": "2026-11-27T15:56:12+0000",
           "permalink": "https://www.threads.com/@surfers.ai/post/DgQDUtVEqW3"
-        },
-        {
-          "id": "18176747539441319",
-          "account": "ko",
-          "likes": 103,
-          "timestamp": "2026-09-26T09:22:55+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Ddvs-chjWkU"
         },
         {
           "id": "18117848162294003",
@@ -5015,13 +5060,6 @@
           "likes": 77,
           "timestamp": "2026-12-09T10:53:45+0000",
           "permalink": "https://www.threads.com/@surfers.ai/post/DguaQBUkgdL"
-        },
-        {
-          "id": "18005689581013433",
-          "account": "ko",
-          "likes": 76,
-          "timestamp": "2026-12-15T12:00:15+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Dg9-oRNjb_T"
         },
         {
           "id": "18121572275010305",
@@ -5547,13 +5585,6 @@
           "likes": 17,
           "timestamp": "2026-09-13T15:35:22+0000",
           "permalink": "https://www.threads.com/@surfers.ai/post/DdO5UizkvSr"
-        },
-        {
-          "id": "18104894807539162",
-          "account": "ko",
-          "likes": 16,
-          "timestamp": "2026-12-16T06:00:36+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Dg_6RDmkhwV"
         },
         {
           "id": "17921119956500202",
