@@ -22,6 +22,8 @@ export type InstagramContainerParams = {
   media_type?: "REELS" | "VIDEO" | "CAROUSEL";
   image_url?: string;
   video_url?: string;
+  /** Reels only: the picture shown before the video plays. Left out, Instagram takes the first frame. */
+  cover_url?: string;
   caption?: string;
   is_carousel_item?: boolean;
   children?: string[];
@@ -100,6 +102,7 @@ export class InstagramClient {
     if (params.media_type) body.media_type = params.media_type;
     if (params.image_url) body.image_url = params.image_url;
     if (params.video_url) body.video_url = params.video_url;
+    if (params.cover_url) body.cover_url = params.cover_url;
     if (params.caption) body.caption = params.caption;
     if (params.is_carousel_item) body.is_carousel_item = "true";
     if (params.children?.length) body.children = params.children.join(",");

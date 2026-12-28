@@ -28,9 +28,10 @@ function started(minutes = 600): YoutubeState {
   return newYoutubeState(new Date(NOW.getTime() - minutes * 60_000));
 }
 
-function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: string; makeError?: Error; uploadError?: Error; statuses?: object[] } = {}) {
+function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: string; makeError?: Error; uploadError?: Error; coverError?: Error; statuses?: object[] } = {}) {
   const uploads: Array<{ title: string; description: string; privacy: string; publishAt?: string | undefined }> = [];
   const notes: string[] = [];
+  const covers: string[][] = [];
   let made = 0;
   const deps: YoutubeDeps = {
     feed,
@@ -43,18 +44,22 @@ function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: str
         uploads.push(meta);
         return `yt${uploads.length}`;
       },
-      statuses: async (ids) => (extra.statuses as never) ?? ids.map((id) => ({ id, uploadStatus: "processed", blocked: false }))
+      statuses: async (ids) => (extra.statuses as never) ?? ids.map((id) => ({ id, uploadStatus: "processed", blocked: false })),
+      setCover: async (id, file) => {
+        if (extra.coverError) throw extra.coverError;
+        covers.push([id, file]);
+      }
     },
     make: async () => {
       made++;
       if (extra.makeError) throw extra.makeError;
-      return { file: "short.mp4", title: "제목 <1>", synthetic: false, seconds: 30, notes: [] };
+      return { file: "short.mp4", title: "제목 <1>", synthetic: false, seconds: 30, notes: [], cover: "cover.jpg" };
     },
     persist: async () => undefined,
     notify: async (message) => void notes.push(message),
     log: () => undefined
   };
-  return { deps, uploads, notes, made: () => made };
+  return { deps, uploads, notes, covers, made: () => made };
 }
 
 test("the feed lists posts with video and reuses carousel links", async () => {
@@ -347,4 +352,32 @@ test("Shorts for Instagram are made once, handed over, and reused for YouTube", 
   await runYoutube(state, youtube.deps, options);
   assert.equal(youtube.made(), 0);
   assert.equal(youtube.uploads[0]!.title, "제목 a");
+});
+
+test("a cover goes on once YouTube has processed the video, and only once", async () => {
+  const state = started();
+  const statuses = [{ id: "yt1", uploadStatus: "uploaded", blocked: false }];
+  const { deps, covers } = setup([item("a", 60)], { statuses });
+  await runYoutube(state, deps, options);
+  await runYoutube(state, deps, options);
+  assert.deepEqual(covers, []);
+  statuses[0]!.uploadStatus = "processed";
+  await runYoutube(state, deps, options);
+  await runYoutube(state, deps, options);
+  assert.deepEqual(covers, [["yt1", "cover.jpg"]]);
+  assert.equal(state.posts.a!.cover, undefined);
+});
+
+test("a refused cover waits hours, is given up in the end, and never stops uploads", async () => {
+  const state = started();
+  const { deps, uploads } = setup([item("a", 60), item("b", 50), item("c", 40)], { coverError: new Error("daily limit") });
+  await runYoutube(state, deps, options);
+  await runYoutube(state, deps, options);
+  assert.equal(state.coversAfter, new Date(NOW.getTime() + 3 * 3600_000).toISOString());
+  await runYoutube(state, deps, options);
+  assert.equal(uploads.length, 3);
+  assert.equal(state.posts.a!.coverTries, 1);
+  for (let i = 1; i <= 7; i++) await runYoutube(state, { ...deps, now: () => new Date(NOW.getTime() + i * 3 * 3600_000) }, options);
+  assert.equal(state.posts.a!.cover, undefined);
+  assert.equal(state.posts.b!.cover, "cover.jpg");
 });

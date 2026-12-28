@@ -16,6 +16,7 @@ import {
   type SourceApi
 } from "./crosspost.js";
 import type { InstagramContainerParams, InstagramContainerStatus } from "./instagram-api.js";
+import type { SharedShort } from "./shorts-share.js";
 import type {
   CrosspostState,
   InstagramAccount,
@@ -43,8 +44,8 @@ export type InstagramDeps = {
   fitImage?: ((url: string) => Promise<string | undefined>) | undefined;
   /** A public copy Instagram can fetch, used when it could not fetch the original (images become JPEG). */
   rehostMedia?: ((url: string, type: "IMAGE" | "VIDEO") => Promise<string>) | undefined;
-  /** Edited versions of posts' videos (the YouTube Shorts). Left out: videos go out as they are. */
-  edited?: { find(postId: string): Promise<string | undefined>; done(postId: string): Promise<void> } | undefined;
+  /** Edited versions of posts' videos (the YouTube Shorts) with their covers. Left out: videos go out as they are. */
+  edited?: { find(postId: string): Promise<SharedShort | undefined>; done(postId: string): Promise<void> } | undefined;
   now?: () => Date;
   persist?: (state: CrosspostState) => Promise<void>;
 };
@@ -143,7 +144,7 @@ export async function mirrorNewPosts(
     const edit = await editFor(post, bucket, deps, options, now);
     // A post waiting for its edit does not hold up the ones after it.
     if (edit.wait) continue;
-    processed.push(await processForInstagram(post, account, bucket, state, deps, options, now, edit.url));
+    processed.push(await processForInstagram(post, account, bucket, state, deps, options, now, edit.short));
   }
   await deps.persist?.(state);
   return processed;
@@ -156,15 +157,15 @@ async function editFor(
   deps: InstagramDeps,
   options: Pick<InstagramOptions, "dryRun">,
   now: Date
-): Promise<{ url?: string | undefined; wait?: string[] | undefined }> {
+): Promise<{ short?: SharedShort | undefined; wait?: string[] | undefined }> {
   if (!deps.edited || options.dryRun || post.media_type === "IMAGE") return {};
   // Already handed to Instagram by a run that stopped halfway.
   if (bucket.posts[post.id]?.status === "publishing") return {};
   try {
     const videos = videosOnly(await planMedia(post, deps.source));
     if (!videos) return {};
-    const url = await deps.edited.find(post.id);
-    if (url) return { url };
+    const short = await deps.edited.find(post.id);
+    if (short) return { short };
     const since = ((bucket.waitingForEdit ??= {})[post.id] ??= now.toISOString());
     return now.getTime() - Date.parse(since) < EDIT_WAIT_HOURS * 3600_000 ? { wait: videos } : {};
   } catch {
@@ -286,7 +287,7 @@ export async function releaseInstagramQueue(
       }
       continue;
     }
-    const result = await processForInstagram(post, account, bucket, state, deps, options, now, edit.url);
+    const result = await processForInstagram(post, account, bucket, state, deps, options, now, edit.short);
     processed.push({ ...result, fromQueue: true });
     if (result.outcome === "failed") queue.push(next);
     if (result.outcome === "posted" || result.outcome === "dry_run" || result.outcome === "failed") {
@@ -299,7 +300,7 @@ export async function releaseInstagramQueue(
   return processed;
 }
 
-type PostablePlan = Exclude<MediaPlan, { kind: "unsupported" | "text" }>;
+type PostablePlan = Exclude<MediaPlan, { kind: "unsupported" | "text" }> & { cover?: string | undefined };
 
 async function processForInstagram(
   post: ThreadsPost,
@@ -309,7 +310,7 @@ async function processForInstagram(
   deps: InstagramDeps,
   options: InstagramOptions,
   now: Date,
-  editedVideo?: string | undefined
+  edited?: SharedShort | undefined
 ): Promise<InstagramProcessed> {
   const existing = bucket.posts[post.id];
   const base = { account, sourceId: post.id, sourcePermalink: post.permalink };
@@ -353,7 +354,9 @@ async function processForInstagram(
       // Expired or failed: start over with a new container below.
     }
 
-    const plan: MediaPlan = editedVideo ? { kind: "video", url: editedVideo } : await planMedia(post, deps.source);
+    const plan: MediaPlan & { cover?: string | undefined } = edited
+      ? { kind: "video", url: edited.video, cover: edited.cover }
+      : await planMedia(post, deps.source);
     if (plan.kind === "unsupported") {
       await record("skipped", { reason: plan.reason });
       return { ...base, outcome: "skipped", reason: plan.reason };
@@ -378,7 +381,8 @@ async function processForInstagram(
       containerId = await buildContainer(target, fitted, caption);
     } catch (error) {
       if (!deps.rehostMedia) throw error;
-      // Instagram could not fetch or use the original files; give it copies on a host it accepts.
+      // Instagram could not fetch or use the original files; give it copies on a host it accepts. The
+      // copy goes without a cover, in case that was what it refused.
       containerId = await buildContainer(target, await rehostPlan(plan, deps.rehostMedia), caption);
     }
     await record("publishing", { containerId });
@@ -423,7 +427,12 @@ async function buildContainer(target: InstagramTarget, plan: PostablePlan, capti
       containerId = await target.createContainer({ image_url: plan.url, ...withCaption });
       break;
     case "video":
-      containerId = await target.createContainer({ media_type: "REELS", video_url: plan.url, ...withCaption });
+      containerId = await target.createContainer({
+        media_type: "REELS",
+        video_url: plan.url,
+        ...(plan.cover ? { cover_url: plan.cover } : {}),
+        ...withCaption
+      });
       break;
     case "carousel": {
       const children: string[] = [];
