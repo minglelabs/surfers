@@ -204,6 +204,8 @@ test("likes are the first count on the embed page", async () => {
       .map((count) => `<span class="ActionBarIcon"><svg></svg>${count && `<span class="ActionBarCount">${count}</span>`}</span>`)
       .join("")}</div>`;
   assert.deepEqual([likesIn(page("469", "84")), likesIn(page("", "3")), likesIn(page("1,234", "")), likesIn(page("1.2K", "5"))], [469, 0, 1234, 1200]);
+  // The post we quote comes first, with its own counts.
+  assert.deepEqual([likesIn(page("2.4K", "101") + page("1", "1")), likesIn(page("2.4K", "101") + page("", "1"))], [1, 0]);
   assert.throws(() => likesIn("<html></html>"), /no counts/);
   assert.throws(() => likesIn(page("many")), /unknown count: many/);
   const urls: string[] = [];

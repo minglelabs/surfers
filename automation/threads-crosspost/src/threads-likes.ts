@@ -9,9 +9,9 @@ export async function embedLikes(permalink: string, fetchImpl: typeof fetch = fe
   return likesIn(await response.text());
 }
 
-/** Likes are the first count under the post. Without any like the number is left out. */
+/** Likes are the first count under the post. Without any like the number is left out. A quoted post comes with its own counts, above ours. */
 export function likesIn(html: string): number {
-  const likes = html.split('class="ActionBarContainer"')[1]?.split('class="ActionBarIcon"')[1];
+  const likes = html.split('class="ActionBarContainer"').slice(1).at(-1)?.split('class="ActionBarIcon"')[1];
   if (likes === undefined) throw new Error("The embed page shows no counts.");
   const shown = /class="ActionBarCount">([^<]*)</.exec(likes)?.[1]?.trim();
   if (!shown) return 0;
