@@ -59,6 +59,9 @@ export type YoutubeFeedItem = {
   /** Links to the post's videos, in order. They expire, so they are renewed while the post is listed. */
   videos: string[];
   fetchedAt: string;
+  /** Likes on Threads when last counted; missing until they could be read. */
+  likes?: number | undefined;
+  likesAt?: string | undefined;
 };
 
 export type TokenAccount = "ko" | "en" | "ig_ko" | "ig_en";
