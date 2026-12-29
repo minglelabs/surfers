@@ -19,8 +19,9 @@ const envSchema = z.object({
   THREADS_APP_SECRET: optionalString,
   CROSSPOST_STATE_KEY: optionalString,
   THREADS_API_BASE: z.string().url().default("https://graph.threads.com/v1.0"),
-  ANTHROPIC_MODEL: z.string().min(1).default("claude-opus-5-5"),
-  ANTHROPIC_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
+  /** Models the Claude app uses, comma-separated; the next one gets only what the one before declines. */
+  CLAUDE_MODELS: z.string().min(1).default("claude-opus-5-6,claude-opus-5-5"),
+  CLAUDE_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default("medium"),
   CROSSPOST_DRY_RUN: booleanish.default(true),
   CROSSPOST_START_AT: optionalString,
   CROSSPOST_MIN_AGE_MINUTES: z.coerce.number().min(0).default(1),
@@ -81,7 +82,7 @@ export type CrosspostEnv = {
   appSecret?: string | undefined;
   stateKey?: string | undefined;
   threadsApiBase: string;
-  model: string;
+  models: string[];
   effort: "low" | "medium" | "high" | "xhigh" | "max";
   dryRun: boolean;
   startAt?: Date | undefined;
@@ -137,8 +138,8 @@ export function loadEnv(rawEnv: NodeJS.ProcessEnv = process.env): CrosspostEnv {
     appSecret: parsed.THREADS_APP_SECRET,
     stateKey: parsed.CROSSPOST_STATE_KEY,
     threadsApiBase: parsed.THREADS_API_BASE.replace(/\/$/, ""),
-    model: parsed.ANTHROPIC_MODEL,
-    effort: parsed.ANTHROPIC_EFFORT,
+    models: parsed.CLAUDE_MODELS.split(",").map((model) => model.trim()),
+    effort: parsed.CLAUDE_EFFORT,
     dryRun: parsed.CROSSPOST_DRY_RUN,
     startAt,
     minAgeMinutes: parsed.CROSSPOST_MIN_AGE_MINUTES,

@@ -1,6 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import type { AskClaude, Effort } from "./claude-cli.js";
 import { containsHangul, extractLinks, normalizePostText, THREADS_TEXT_LIMIT, threadsLength } from "./text.js";
 
 export const LocalizedPostSchema = z.object({
@@ -30,82 +29,42 @@ export type LocalizeResult =
   | { decision: "skip"; reason: string }
   | { decision: "failed"; reason: string; lastDraft?: string; length?: number };
 
-/** One call to the model. Injected so tests can run without the API. */
-export type ModelCall = (request: {
-  system: string;
-  messages: Anthropic.Beta.BetaMessageParam[];
-}) => Promise<{
-  parsed: LocalizedPost | null;
-  content: Anthropic.Beta.BetaContentBlock[];
-  stopReason: string | null;
-}>;
-
 export type LocalizeOptions = {
   styleGuide: string;
+  effort: Effort;
   targetLength: number;
   hardLimit?: number;
   maxRevisions: number;
 };
 
-export function createClaudeCall(
-  client: Anthropic,
-  options: { model: string; effort: "low" | "medium" | "high" | "xhigh" | "max" }
-): ModelCall {
-  return async ({ system, messages }) => {
-    const response = await client.beta.messages.parse({
-      model: options.model,
-      max_tokens: 16000,
-      // On a policy refusal, the API retries on its default fallback model inside the same call.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
-      messages,
-      output_config: {
-        effort: options.effort,
-        format: betaZodOutputFormat(LocalizedPostSchema)
-      }
-    });
-    return {
-      parsed: response.parsed_output,
-      content: response.content,
-      stopReason: response.stop_reason
-    };
-  };
-}
-
 export async function localizePost(
   input: LocalizeInput,
-  call: ModelCall,
+  ask: AskClaude,
   options: LocalizeOptions
 ): Promise<LocalizeResult> {
   const hardLimit = options.hardLimit ?? THREADS_TEXT_LIMIT;
   const sourceText = normalizePostText(input.text);
-  const messages: Anthropic.Beta.BetaMessageParam[] = [
-    { role: "user", content: buildRequest({ ...input, text: sourceText }, options.targetLength, hardLimit) }
-  ];
+  const request = buildRequest({ ...input, text: sourceText }, options.targetLength, hardLimit);
 
+  let prompt = request;
   let lastDraft: string | undefined;
   for (let revision = 0; revision <= options.maxRevisions; revision++) {
-    const result = await call({ system: options.styleGuide, messages });
-    if (result.stopReason === "refusal") {
+    const answer = await ask({ system: options.styleGuide, prompt, schema: LocalizedPostSchema, effort: options.effort });
+    if (!answer) {
       return { decision: "failed", reason: "The model declined this post." };
     }
-    if (!result.parsed) {
-      return { decision: "failed", reason: `The model returned no usable answer (stop reason: ${result.stopReason}).` };
-    }
-    if (result.parsed.decision === "skip") {
-      return { decision: "skip", reason: result.parsed.skip_reason.trim() || "Skipped by the model." };
+    if (answer.decision === "skip") {
+      return { decision: "skip", reason: answer.skip_reason.trim() || "Skipped by the model." };
     }
 
-    const draft = normalizePostText(result.parsed.english_post);
+    const draft = normalizePostText(answer.english_post);
     lastDraft = draft;
     const problems = checkDraft(draft, sourceText, options.targetLength, hardLimit);
     if (problems.length === 0) {
       return { decision: "post", text: draft, length: threadsLength(draft), revisions: revision };
     }
 
-    messages.push({ role: "assistant", content: result.content });
-    messages.push({ role: "user", content: revisionRequest(problems) });
+    prompt = [request, "", "<your_draft>", draft, "</your_draft>", "", revisionRequest(problems)].join("\n");
   }
 
   return {

@@ -16,6 +16,7 @@ import {
 import type { LocalizeInput, LocalizeResult } from "./localize.js";
 import { newState, pruneState, type CrosspostState } from "./state.js";
 import type { ContainerParams, ThreadsPost } from "./threads-api.js";
+import type { Translation, TranslationDesk } from "./translate.js";
 
 const NOW = new Date("2026-12-12T12:00:00Z");
 const options: CrosspostOptions = { dryRun: false, minAgeMinutes: 15, maxAgeHours: 24, maxPerRun: 3, maxAttempts: 2 };
@@ -71,6 +72,18 @@ function localizer(result: (input: LocalizeInput) => LocalizeResult) {
   };
 }
 
+/** A desk where every English version is ready. */
+function desk(localize: (input: LocalizeInput) => Promise<LocalizeResult>, image: (url: string) => string | undefined = () => undefined): TranslationDesk {
+  return {
+    async find({ input, images }) {
+      const result: LocalizeResult = input.text ? await localize(input) : { decision: "post", text: "", length: 0, revisions: 0 };
+      const swapped = images.flatMap((url, i) => (url && image(url) ? [[i, image(url)!] as const] : []));
+      return { source: input.text, result, images: Object.fromEntries(swapped) };
+    },
+    async drop() {}
+  };
+}
+
 const english = (text = "English version.") => (): LocalizeResult => ({ decision: "post", text, length: text.length, revisions: 0 });
 const startedLongAgo = (): CrosspostState => newState(new Date(NOW.getTime() - 48 * 3600_000));
 
@@ -107,13 +120,13 @@ test("new posts outside the posting hours are held, and go out once the hours op
   assert.equal(held.waiting, 1);
 
   const { target, published } = fakeTarget();
-  const early = await runCrosspost(state, { source: fakeSource(posts), target, localize: localizer(english()).localize, now: () => NOW }, { ...options, postHours: hours });
+  const early = await runCrosspost(state, { source: fakeSource(posts), target, translations: desk(localizer(english()).localize), now: () => NOW }, { ...options, postHours: hours });
   assert.equal(early.processed.length, 0);
   assert.equal(early.held, 1);
   assert.equal(published.length, 0);
 
   const nineAm = new Date("2026-12-12T14:05:00Z");
-  const later = await runCrosspost(state, { source: fakeSource(posts), target, localize: localizer(english()).localize, now: () => nineAm }, { ...options, postHours: hours });
+  const later = await runCrosspost(state, { source: fakeSource(posts), target, translations: desk(localizer(english()).localize), now: () => nineAm }, { ...options, postHours: hours });
   assert.deepEqual(later.processed.map((item) => item.sourceId), ["evening-kst", "young"]);
   assert.equal(published.length, 2);
 });
@@ -140,7 +153,7 @@ test("selectRequestedPost finds an older post by link, and not one already poste
 test("a dry run records drafts but never touches the English account", async () => {
   const state = startedLongAgo();
   const { localize } = localizer(english("Dry run draft."));
-  const report = await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), localize, now: () => NOW }, { ...options, dryRun: true });
+  const report = await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), translations: desk(localize), now: () => NOW }, { ...options, dryRun: true });
   assert.equal(report.processed[0]!.outcome, "dry_run");
   assert.equal(report.processed[0]!.englishText, "Dry run draft.");
   assert.equal(state.posts.p1!.status, "dry_run");
@@ -150,7 +163,7 @@ test("a text post is published once with the topic tag, and not again on the nex
   const state = startedLongAgo();
   const { target, containers, published } = fakeTarget();
   const { localize, calls } = localizer(english());
-  const deps = { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW };
+  const deps = { source: fakeSource([koPost("p1", 30)]), target, translations: desk(localize), now: () => NOW };
   const report = await runCrosspost(state, deps, { ...options, topicTag: "AI Threads" });
   assert.equal(report.processed[0]!.outcome, "posted");
   assert.deepEqual(containers, [{ media_type: "TEXT", text: "English version.", topic_tag: "AI Threads" }]);
@@ -173,7 +186,7 @@ test("video and carousel media are re-posted from the Korean post", async () => 
     c1: { media_type: "IMAGE", media_url: "https://cdn/1.jpg" },
     c2: { media_type: "VIDEO", media_url: "https://cdn/2.mp4" }
   });
-  await runCrosspost(state, { source, target, localize: localizer(english()).localize, now: () => NOW }, options);
+  await runCrosspost(state, { source, target, translations: desk(localizer(english()).localize), now: () => NOW }, options);
   assert.deepEqual(containers, [
     { media_type: "VIDEO", video_url: "https://cdn/video.mp4", text: "English version." },
     { media_type: "IMAGE", image_url: "https://cdn/1.jpg", is_carousel_item: true },
@@ -187,7 +200,7 @@ test("image-only posts go out without calling the model", async () => {
   const { target, containers } = fakeTarget();
   const { localize, calls } = localizer(english());
   const post = koPost("img", 30, { media_type: "IMAGE", media_url: "https://cdn/i.jpg", text: "" });
-  await runCrosspost(state, { source: fakeSource([post]), target, localize, now: () => NOW }, options);
+  await runCrosspost(state, { source: fakeSource([post]), target, translations: desk(localize), now: () => NOW }, options);
   assert.equal(calls.length, 0);
   assert.deepEqual(containers, [{ media_type: "IMAGE", image_url: "https://cdn/i.jpg" }]);
 });
@@ -196,7 +209,7 @@ test("skipped posts are recorded and never published", async () => {
   const state = startedLongAgo();
   const { target, containers } = fakeTarget();
   const { localize } = localizer(() => ({ decision: "skip", reason: "About Surfers recruiting." }));
-  const report = await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW }, options);
+  const report = await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), target, translations: desk(localize), now: () => NOW }, options);
   assert.equal(report.processed[0]!.outcome, "skipped");
   assert.equal(containers.length, 0);
   assert.equal(state.posts.p1!.status, "skipped");
@@ -206,7 +219,7 @@ test("a post that keeps failing is retried once, then given up", async () => {
   const state = startedLongAgo();
   const { target } = fakeTarget();
   const { localize, calls } = localizer(() => ({ decision: "failed", reason: "Too long", lastDraft: "x", length: 600 }));
-  const deps = { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW };
+  const deps = { source: fakeSource([koPost("p1", 30)]), target, translations: desk(localize), now: () => NOW };
   const first = await runCrosspost(state, deps, options);
   assert.equal(first.newFailures, 1);
   assert.equal(state.posts.p1!.status, "failed");
@@ -221,7 +234,7 @@ test("an interrupted publish is finished from the saved container, without re-lo
   state.posts.p1 = { status: "publishing", containerId: "saved-container", englishLength: 120, sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
   const { target, containers, published } = fakeTarget();
   const { localize, calls } = localizer(english());
-  await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), target, localize, now: () => NOW }, options);
+  await runCrosspost(state, { source: fakeSource([koPost("p1", 30)]), target, translations: desk(localize), now: () => NOW }, options);
   assert.equal(calls.length, 0);
   assert.equal(containers.length, 0);
   assert.deepEqual(published, ["saved-container"]);
@@ -233,7 +246,7 @@ test("a quote of an own cross-posted post quotes its English version; links beco
   state.posts.older = { status: "posted", targetId: "en-older", sourceTimestamp: NOW.toISOString(), attempts: 0, updatedAt: NOW.toISOString() };
   const { target, containers } = fakeTarget();
   const post = koPost("q", 30, { is_quote_post: true, quoted_post: { id: "older" }, link_attachment_url: "https://example.com/a" });
-  await runCrosspost(state, { source: fakeSource([post]), target, localize: localizer(english()).localize, now: () => NOW }, options);
+  await runCrosspost(state, { source: fakeSource([post]), target, translations: desk(localizer(english()).localize), now: () => NOW }, options);
   assert.deepEqual(containers, [
     { media_type: "TEXT", text: "English version.", quote_post_id: "en-older", link_attachment: "https://example.com/a" }
   ]);
@@ -251,7 +264,7 @@ test("a video Threads cannot fetch is retried once with a re-hosted copy", async
     {
       source: fakeSource([koPost("v", 30, { media_type: "VIDEO", media_url: "https://cdn.example/v.mp4" })]),
       target,
-      localize: localizer(english()).localize,
+      translations: desk(localizer(english()).localize),
       now: () => NOW,
       rehostMedia: async (url) => {
         rehosted.push(url);
@@ -276,7 +289,7 @@ test("min likes picks liked posts from before setup, skips cross-posted ones, an
   };
   const { target, published } = fakeTarget();
   const { localize, calls } = localizer(english());
-  const report = await runCrosspost(state, { source, target, localize, now: () => NOW }, { ...options, minLikes: 10 });
+  const report = await runCrosspost(state, { source, target, translations: desk(localize), now: () => NOW }, { ...options, minLikes: 10 });
   assert.deepEqual(report.processed.map((p) => p.sourceId), ["popular"]);
   assert.equal(calls[0]!.requested, true);
   assert.equal(published.length, 1);
@@ -316,7 +329,7 @@ test("the queue releases one post per slot, inside the hours, and skips stale on
   const { localize, calls } = localizer((input) =>
     input.text.includes("stale") ? { decision: "skip", reason: "Old news." } : english()()
   );
-  const deps = { source: queueSource(posts, {}), target, localize, now: () => NOW };
+  const deps = { source: queueSource(posts, {}), target, translations: desk(localize), now: () => NOW };
 
   const first = await releaseFromQueue(state, deps, options, schedule);
   assert.deepEqual(first.map((item) => item.outcome), ["skipped", "posted"]);
@@ -353,9 +366,8 @@ test("images with Korean text in a carousel are swapped for their English versio
     {
       source,
       target,
-      localize: localizer(english()).localize,
-      now: () => NOW,
-      translateImage: async (url) => (url.endsWith("i1.jpg") ? "https://github.com/i1-en.png" : undefined)
+      translations: desk(localizer(english()).localize, (url) => (url.endsWith("i1.jpg") ? "https://github.com/i1-en.png" : undefined)),
+      now: () => NOW
     },
     options
   );
@@ -392,11 +404,8 @@ test("a queued English post goes out again with its own text, read from the Engl
       source: queueSource([], {}),
       englishSource: queueSource([enPost], {}),
       target,
-      localize,
-      now: () => NOW,
-      translateImage: async () => {
-        throw new Error("not for English posts");
-      }
+      translations: desk(localize, () => "never"),
+      now: () => NOW
     },
     options,
     schedule
@@ -404,5 +413,87 @@ test("a queued English post goes out again with its own text, read from the Engl
   assert.equal(report[0]!.outcome, "posted");
   assert.equal(calls[0]!.alreadyEnglish, true);
   assert.equal(containers[0]!.text, "An old English hit.");
+  assert.equal(containers[0]!.media_type, "TEXT");
   assert.equal(state.posts["en-old"]!.status, "posted");
+});
+
+/** A desk that starts empty, as while the Mac is still writing. */
+function slowDesk() {
+  const ready = new Map<string, Translation>();
+  const desk: TranslationDesk = {
+    find: async ({ id }) => ready.get(id),
+    drop: async (id) => void ready.delete(id)
+  };
+  const write = (id: string, source: string, result: LocalizeResult = english()()) => ready.set(id, { source, result, images: {} });
+  return { desk, ready, write };
+}
+
+test("a post is asked of the Mac, waits without counting as a failure, and goes out once written", async () => {
+  const state = startedLongAgo();
+  const { target, published } = fakeTarget();
+  const { desk: translations, ready, write } = slowDesk();
+  const post = koPost("p1", 30, { media_type: "IMAGE", media_url: "https://cdn/i.jpg" });
+  const deps = { source: fakeSource([post]), target, translations, now: () => NOW };
+  const first = await runCrosspost(state, deps, options);
+  assert.deepEqual([first.processed.length, first.newFailures, first.translating], [0, 0, 1]);
+  assert.equal(state.posts.p1, undefined);
+  assert.deepEqual(state.translationRequests!.map(({ id, images }) => [id, images]), [["p1", ["https://cdn/i.jpg"]]]);
+
+  const later = new Date(NOW.getTime() + 600_000);
+  await runCrosspost(state, { ...deps, now: () => later }, options);
+  assert.equal(state.translationRequests![0]!.askedAt, NOW.toISOString(), "still the same request");
+
+  write("p1", post.text!);
+  const last = await runCrosspost(state, deps, options);
+  assert.equal(last.processed[0]!.outcome, "posted");
+  assert.equal(published.length, 1);
+  assert.deepEqual(state.translationRequests, []);
+  assert.equal(ready.size, 0);
+});
+
+test("a post edited after it was written is asked for again; so is one the model failed on", async () => {
+  const state = startedLongAgo();
+  const { target, published } = fakeTarget();
+  const { desk: translations, ready, write } = slowDesk();
+  const deps = { source: fakeSource([koPost("p1", 30)]), target, translations, now: () => NOW };
+  write("p1", "예전 글");
+  assert.equal((await runCrosspost(state, deps, options)).translating, 1);
+  assert.equal(ready.size, 0);
+  write("p1", "한국어 글 p1", { decision: "failed", reason: "Too long" });
+  assert.equal((await runCrosspost(state, deps, options)).newFailures, 1);
+  assert.deepEqual([ready.size, state.translationRequests!.length], [0, 0]);
+  assert.equal((await runCrosspost(state, deps, options)).translating, 1);
+  assert.equal(published.length, 0);
+});
+
+test("a post the Mac took too long for, or one picked by hand, still goes out; a deleted one is forgotten", async () => {
+  const state = startedLongAgo();
+  const { target } = fakeTarget();
+  const { desk: translations, write } = slowDesk();
+  const old = koPost("old", 40 * 60);
+  const picked = koPost("picked", 50 * 60);
+  const ask = (id: string, requested: boolean) => ({ id, askedAt: NOW.toISOString(), input: { text: `한국어 글 ${id}`, media: "text" as const, requested }, images: [] });
+  state.translationRequests = [ask("old", false), ask("picked", true), ask("deleted", false)];
+  const deps = { source: { ...queueSource([old, picked], {}), listOwnPosts: async () => [] }, target, translations, now: () => NOW };
+  assert.equal((await runCrosspost(state, deps, options)).translating, 2);
+  const [first, second] = state.translationRequests!;
+  assert.ok(first!.input.publishedAt, "the model may skip it as old news");
+  assert.deepEqual([second!.input.requested, second!.input.publishedAt], [true, undefined]);
+  write("old", old.text!);
+  write("picked", picked.text!);
+  assert.deepEqual((await runCrosspost(state, deps, options)).processed.map((item) => item.outcome), ["posted", "posted"]);
+});
+
+test("a queued post waits at the front for its English version without using up the slot", async () => {
+  const state = newState(NOW);
+  const posts = [koPost("a", 9000), koPost("b", 8000)];
+  state.queue = posts.map((post) => ({ id: post.id, likes: 10, timestamp: post.timestamp }));
+  const { target } = fakeTarget();
+  const { desk: translations, write } = slowDesk();
+  const deps = { source: queueSource(posts, {}), target, translations, now: () => NOW };
+  assert.deepEqual(await releaseFromQueue(state, deps, options, schedule), []);
+  assert.deepEqual([state.queue.map((item) => item.id), state.lastQueuedPostAt], [["a", "b"], undefined]);
+  assert.equal((await runCrosspost(state, { ...deps, source: fakeSource([]) }, options)).translating, 0, "left to the queue");
+  write("a", posts[0]!.text!);
+  assert.equal((await releaseFromQueue(state, deps, options, schedule))[0]!.outcome, "posted");
 });

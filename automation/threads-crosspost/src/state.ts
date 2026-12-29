@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import type { LocalizeInput } from "./localize.js";
 import type { StoredToken } from "./tokens.js";
 
 export type PostStatus = "posted" | "skipped" | "dry_run" | "failed" | "gave_up" | "publishing";
@@ -49,6 +50,20 @@ export type CrosspostState = {
   youtubeFeed?: YoutubeFeedItem[] | undefined;
   /** Older posts due on Instagram whose video the Mac has yet to edit (see instagram.ts). */
   editRequests?: YoutubeFeedItem[] | undefined;
+  /** Posts whose English version the Mac has yet to write (see translate.ts). */
+  translationRequests?: TranslationRequest[] | undefined;
+};
+
+export type TranslationRequest = {
+  id: string;
+  permalink?: string | undefined;
+  /** When it was first asked for: a new date means it has to be written again. */
+  askedAt: string;
+  input: LocalizeInput;
+  /** Links to the post's pictures by position, null for a video. They expire, so every run renews them. */
+  images: Array<string | null>;
+  /** From the queue of older posts, which holds the post until its slot. */
+  fromQueue?: boolean | undefined;
 };
 
 export type YoutubeFeedItem = {

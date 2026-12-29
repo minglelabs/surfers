@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import sharp from "sharp";
+import { ClaudeUnavailable } from "./claude-cli.js";
 import { boxToPixels, createImageTranslator, layoutText, overlayRedraw, type ImageTextDeps, type TextReplacement } from "./image-text.js";
 
 function withFetch(handler: (url: string, init?: RequestInit) => Response, body: () => Promise<void>): Promise<void> {
@@ -55,6 +56,18 @@ test("no Korean text, or any failure, keeps the original image", async () => {
     assert.deepEqual(calls, [], "nothing to redraw");
     const failing = { ...base, findKoreanText: async () => [breaking] };
     assert.equal(await createImageTranslator(failing)("https://cdn/x.jpg", "Post"), undefined);
+  });
+});
+
+test("when Claude is unavailable the post waits instead of going out with Korean pictures", async () => {
+  const wait = async () => {
+    throw new ClaudeUnavailable("limit");
+  };
+  const deps: ImageTextDeps = { findKoreanText: wait, redraw: async (image) => image, upload: async () => "never" };
+  await withFetch(jpeg, async () => {
+    await assert.rejects(createImageTranslator(deps)("https://cdn/x.jpg", "Post"), ClaudeUnavailable);
+    const rebuild = { ...deps, findKoreanText: async () => [breaking], recreateScreen: wait };
+    await assert.rejects(createImageTranslator(rebuild)("https://cdn/x.jpg", "Post"), ClaudeUnavailable);
   });
 });
 

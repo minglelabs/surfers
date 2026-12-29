@@ -1,9 +1,8 @@
-import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
-import os from "node:os";
 import path from "node:path";
-import { parseArgs, promisify } from "node:util";
+import { parseArgs } from "node:util";
 import { config as loadDotenv, parse as parseDotenv } from "dotenv";
+import { inHome, installJob, notify as notifyOwner, readJson, removeJob, writePrivate } from "./mac-job.js";
 import { shareShort } from "./shorts-share.js";
 import type { CrosspostState, YoutubeFeedItem } from "./state.js";
 import { embedLikes } from "./threads-likes.js";
@@ -22,33 +21,13 @@ const USAGE = `Usage: pnpm youtube <command>
   install | uninstall            Run every 10 minutes in the background on this Mac
 `;
 
-const exec = promisify(execFile);
-const HOME = process.env.SURFERS_YOUTUBE_HOME ?? path.join(os.homedir(), ".surfers-youtube");
-const inHome = (name: string) => path.join(HOME, name);
 const LABEL = "com.minglelabs.surfers-youtube";
-const PLIST = path.join(os.homedir(), "Library/LaunchAgents", `${LABEL}.plist`);
 
 loadDotenv({ path: inHome("config.env"), quiet: true });
 const FEED_URL =
   process.env.YOUTUBE_FEED_URL ?? "https://raw.githubusercontent.com/minglelabs/surfers/threads-crosspost-state/state.json";
 const REPO = process.env.SHORTS_REPO ?? "minglelabs/surfers";
 const HANDLE = process.env.YOUTUBE_CHANNEL ?? "@surfersai";
-
-async function readJson<T>(file: string): Promise<T | undefined> {
-  try {
-    return JSON.parse(await fs.readFile(file, "utf8")) as T;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
-    throw error;
-  }
-}
-
-/** Written whole and readable by the owner only: one of these files holds the YouTube sign-in. */
-async function writePrivate(file: string, value: string): Promise<void> {
-  await fs.mkdir(HOME, { recursive: true, mode: 0o700 });
-  await fs.writeFile(`${file}.tmp`, value, { mode: 0o600 });
-  await fs.rename(`${file}.tmp`, file);
-}
 
 const saveState = (state: YoutubeState) => writePrivate(inHome("state.json"), `${JSON.stringify(state, null, 2)}\n`);
 
@@ -122,11 +101,7 @@ async function client(): Promise<YoutubeClient> {
   return new YoutubeClient(await accessTokenFrom(parseClientFile(raw), token.refreshToken));
 }
 
-async function notify(message: string): Promise<void> {
-  // The text is passed as an argument, so nothing in it can run as a script.
-  const script = 'on run argv\ndisplay notification (item 1 of argv) with title "Surfers 유튜브"\nend run';
-  await exec("osascript", ["-e", script, message]).catch(() => undefined);
-}
+const notify = (message: string) => notifyOwner("Surfers 유튜브", message);
 
 async function connect(file: string): Promise<void> {
   const raw = await fs.readFile(file, "utf8");
@@ -215,44 +190,9 @@ async function preview(values: { post?: string | undefined; video?: string | und
   console.log(JSON.stringify(short, null, 2));
 }
 
-const xml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-/** Copies this package to the home folder, so switching branches or deleting a worktree does not stop it. */
 async function install(): Promise<void> {
   if (!(await readJson(inHome("token.json")))) throw new Error("Run the connect command first.");
-  const app = inHome("app");
-  await fs.mkdir(app, { recursive: true });
-  for (const name of ["src", "package.json", "pnpm-lock.yaml", "tsconfig.json"]) {
-    await fs.cp(name, path.join(app, name), { recursive: true, force: true });
-  }
-  await exec("pnpm", ["install", "--frozen-lockfile", "--ignore-workspace"], { cwd: app });
-  // caffeinate: the Mac does not doze off halfway through a video.
-  const args = ["/usr/bin/caffeinate", "-i", process.execPath, path.join(app, "node_modules/tsx/dist/cli.mjs"), path.join(app, "src/youtube-cli.ts"), "run"];
-  const log = inHome("run.log");
-  await fs.writeFile(
-    PLIST,
-    `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>${LABEL}</string>
-  <key>ProgramArguments</key>
-  <array>${args.map((arg) => `<string>${xml(arg)}</string>`).join("")}</array>
-  <key>WorkingDirectory</key><string>${xml(app)}</string>
-  <key>EnvironmentVariables</key>
-  <dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
-  <key>RunAtLoad</key><true/>
-  <key>StartInterval</key><integer>600</integer>
-  <key>StandardOutPath</key><string>${xml(log)}</string>
-  <key>StandardErrorPath</key><string>${xml(log)}</string>
-</dict>
-</plist>
-`
-  );
-  const domain = `gui/${process.getuid?.()}`;
-  await exec("launchctl", ["bootout", `${domain}/${LABEL}`]).catch(() => undefined);
-  await exec("launchctl", ["bootstrap", domain, PLIST]);
-  console.log(`Runs every 10 minutes. Log: ${log}`);
+  await installJob({ label: LABEL, script: "youtube-cli.ts", everySeconds: 600, log: "run.log" });
 }
 
 async function main(): Promise<number> {
@@ -291,9 +231,7 @@ async function main(): Promise<number> {
       await install();
       return 0;
     case "uninstall":
-      await exec("launchctl", ["bootout", `gui/${process.getuid?.()}/${LABEL}`]).catch(() => undefined);
-      await fs.rm(PLIST, { force: true });
-      console.log("No longer runs in the background.");
+      await removeJob(LABEL);
       return 0;
     default:
       console.log(USAGE);
