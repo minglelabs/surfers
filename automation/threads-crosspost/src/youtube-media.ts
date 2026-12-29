@@ -365,11 +365,8 @@ export async function makeShort(config: MediaConfig, post: string, sources: stri
   const [look, voices, cover] = await Promise.all([
     askJson(config, lookSchema, lookPrompt(post, shape.duration, lines), small),
     readAloud(config, lines, dir),
-    // Without a cover the video still goes out.
-    makeCover(config, post, source, shape.duration, dir).catch((error: unknown) => {
-      notes.push(`no cover: ${error instanceof Error ? error.message : String(error)}`);
-      return undefined;
-    })
+    // Nothing goes out without a cover: if this fails twice, the whole video is made again on a later run.
+    makeCover(config, post, source, shape.duration, dir).catch(() => makeCover(config, post, source, shape.duration, dir))
   ]);
   const spoken = look.speech_matters && look.speech_language !== "none";
   notes.push(spoken ? `speech: ${look.speech_language}` : "no speech");
