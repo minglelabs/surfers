@@ -10,9 +10,6 @@ import type { ThreadsPost } from "./threads-api.js";
 export const FEED_DAYS = 7;
 /** Carousel items take one request each, so their links are reused for this long. */
 const REFRESH_HOURS = 6;
-/** Likes take one request per post, so they are counted again only this often. */
-const LIKES_HOURS = 1;
-const LIKES_AT_ONCE = 8;
 
 export async function updateYoutubeFeed(state: CrosspostState, source: SourceApi, now: Date): Promise<number> {
   const since = new Date(now.getTime() - FEED_DAYS * 24 * 60 * 60 * 1000);
@@ -29,34 +26,12 @@ export async function updateYoutubeFeed(state: CrosspostState, source: SourceApi
       text: post.text ?? "",
       timestamp: new Date(parseThreadsTime(post.timestamp)).toISOString(),
       videos: reuse ? before.videos : await videoUrls(post, source),
-      fetchedAt: reuse ? before.fetchedAt : now.toISOString(),
-      likes: before?.likes,
-      likesAt: before?.likesAt
+      fetchedAt: reuse ? before.fetchedAt : now.toISOString()
     });
   }
-  await countLikes(feed, source, now);
   // Carousels of pictures only stay listed (with no videos) so they are not looked up again every run.
   state.youtubeFeed = feed;
   return feed.filter((item) => item.videos.length > 0).length;
-}
-
-/** Only posts that did well go to YouTube, and the Mac has no Threads token to count likes itself. */
-async function countLikes(feed: YoutubeFeedItem[], source: SourceApi, now: Date): Promise<void> {
-  const { likeCount } = source;
-  if (!likeCount) return;
-  const due = feed.filter((item) => item.videos.length > 0 && !(now.getTime() - Date.parse(item.likesAt ?? "") < LIKES_HOURS * 60 * 60 * 1000));
-  for (let i = 0; i < due.length; i += LIKES_AT_ONCE) {
-    await Promise.all(
-      due.slice(i, i + LIKES_AT_ONCE).map(async (item) => {
-        try {
-          item.likes = await likeCount.call(source, item.id);
-          item.likesAt = now.toISOString();
-        } catch {
-          // The last count stays; the next run tries again.
-        }
-      })
-    );
-  }
 }
 
 async function videoUrls(post: ThreadsPost, source: SourceApi): Promise<string[]> {

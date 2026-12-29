@@ -6,6 +6,7 @@ import { parseArgs, promisify } from "node:util";
 import { config as loadDotenv, parse as parseDotenv } from "dotenv";
 import { shareShort } from "./shorts-share.js";
 import type { CrosspostState, YoutubeFeedItem } from "./state.js";
+import { embedLikes } from "./threads-likes.js";
 import { accessTokenFrom, parseClientFile, signIn, YoutubeClient } from "./youtube-api.js";
 import { makeShort, type MediaConfig, type Short } from "./youtube-media.js";
 import { newYoutubeState, requireChannel, runEdits, runYoutube, type YoutubeState } from "./youtube.js";
@@ -15,7 +16,7 @@ const USAGE = `Usage: pnpm youtube <command>
   connect --client <file.json>   Sign in to the YouTube channel once (the JSON of a "Desktop app" OAuth client)
   preview --post <part of link>  Make the Short of a listed post, upload nothing
   preview --video <file> --text <file>   Same, from local files
-  run                            Upload the next new post with video
+  run                            Upload the next post with video and enough likes (YOUTUBE_MIN_LIKES, default 10)
   resume                         Go on after uploads were paused
   status                         What was uploaded, and whether uploads are paused
   install | uninstall            Run every 10 minutes in the background on this Mac
@@ -184,6 +185,7 @@ async function run(): Promise<number> {
       feed: crosspost.youtubeFeed ?? [],
       target: await client(),
       make: async (item) => keepCover(item.id, await make(item, config, path.join(work, item.id))),
+      likes: (permalink) => embedLikes(permalink),
       persist: saveState,
       notify,
       log
@@ -192,6 +194,7 @@ async function run(): Promise<number> {
       handle: HANDLE,
       privacy: process.env.YOUTUBE_PRIVACY ?? "public",
       ...limits,
+      minLikes: Number(process.env.YOUTUBE_MIN_LIKES ?? 10),
       maxPerRun: 1
     }
   );
