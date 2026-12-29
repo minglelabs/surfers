@@ -2,12 +2,12 @@
 // screenshot (screen-recreate.ts). Anything else gets the overlay: Claude finds each piece of
 // text, where it sits and the English for it, and the English is painted over the original
 // pixels here. Neither is an AI-generated image. The copy goes up as a release asset.
-// Any failure keeps the original image, so a post is never held up by this step.
+// Any failure keeps the original image, so a post is never held up by this step; only when Claude
+// itself is unavailable does the whole post wait.
 
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import sharp, { type OverlayOptions } from "sharp";
 import { z } from "zod";
+import { ClaudeUnavailable, type AskClaude } from "./claude-cli.js";
 
 export type LoadedImage = { bytes: Buffer; mediaType: string };
 
@@ -36,7 +36,7 @@ export type ImageTextDeps = {
   redraw(image: LoadedImage, replacements: TextReplacement[]): Promise<LoadedImage>;
   /** A clean English screenshot rebuilt from a picture of a screen; undefined when it is not one. */
   recreateScreen?(image: LoadedImage, englishPost: string): Promise<LoadedImage | undefined>;
-  /** A public URL Threads can fetch. */
+  /** Where the copy is kept: returns its link or file name. */
   upload(image: LoadedImage): Promise<string>;
   log?: (message: string) => void;
 };
@@ -45,7 +45,7 @@ export type ImageTextDeps = {
 const READABLE_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/webp"]);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-/** Returns a URL for an English version of the image, or undefined to keep the original. */
+/** Returns where the English version is kept of the image, or undefined to keep the original. */
 export function createImageTranslator(deps: ImageTextDeps) {
   const log = deps.log ?? (() => {});
   return async (url: string, englishPost: string): Promise<string | undefined> => {
@@ -61,6 +61,7 @@ export function createImageTranslator(deps: ImageTextDeps) {
       // A screen is rebuilt as a fresh screenshot; anything else, or a failed rebuild, gets the overlay.
       const screen = deps.recreateScreen
         ? await deps.recreateScreen(image, englishPost).catch((error: unknown) => {
+            if (error instanceof ClaudeUnavailable) throw error;
             log(`Screen rebuild failed, painting over instead: ${error instanceof Error ? error.message : error}`);
             return undefined;
           })
@@ -74,6 +75,7 @@ export function createImageTranslator(deps: ImageTextDeps) {
       );
       return copy;
     } catch (error) {
+      if (error instanceof ClaudeUnavailable) throw error;
       log(`Kept the original image: ${error instanceof Error ? error.message : error}`);
       return undefined;
     }
@@ -97,51 +99,33 @@ const KoreanTextSchema = z.object({
   )
 });
 
-export function claudeKoreanTextFinder(client: Anthropic, model: string): ImageTextDeps["findKoreanText"] {
+export function claudeKoreanTextFinder(ask: AskClaude): ImageTextDeps["findKoreanText"] {
   return async (image, englishPost) => {
-    const response = await client.beta.messages.parse({
-      model,
-      max_tokens: 4000,
-      messages: [
-        {
-          role: "user",
-          content: [
-            {
-              type: "image",
-              source: {
-                type: "base64",
-                media_type: image.mediaType as "image/jpeg" | "image/png" | "image/gif" | "image/webp",
-                data: image.bytes.toString("base64")
-              }
-            },
-            {
-              type: "text",
-              text: [
-                "This image goes with a Threads post for English readers:",
-                "<post>",
-                englishPost,
-                "</post>",
-                "",
-                "List the Korean text in the image that a reader needs to get the image: captions, headlines, labels, speech or chat bubbles, chart text, and interface text that is part of the joke or the point.",
-                "Leave out small incidental text: watermarks, usernames, logos, brand names, signs in the background.",
-                "For each piece give:",
-                "- korean: the exact Korean text.",
-                "- english: a natural English replacement in the post's tone, short enough to fit the same space.",
-                "- box: the tight rectangle around just that text's letters, as x0, y0, x1, y1 in thousandths of the image width and height (0 to 1000, origin top left). One box per line of text.",
-                "- textColor: the color of the letters, as #rrggbb.",
-                "- bold: whether the letters are bold.",
-                "- align: whether the text lines up on the left, center or right of its space (a right-side chat bubble is right).",
-                "- space: the rectangle the text could grow into without crossing into anything else: the inside of its bubble, panel or button, or the empty area around a caption. Same units as box, and it contains box.",
-                "- letterHeight: the height of the letters themselves in thousandths of the image height; smaller than the box when the text is tilted or curved.",
-                "If there is no such text, return an empty list."
-              ].join("\n")
-            }
-          ]
-        }
-      ],
-      output_config: { effort: "low", format: betaZodOutputFormat(KoreanTextSchema) }
+    const answer = await ask({
+      image,
+      schema: KoreanTextSchema,
+      effort: "low",
+      prompt: [
+        "This image goes with a Threads post for English readers:",
+        "<post>",
+        englishPost,
+        "</post>",
+        "",
+        "List the Korean text in the image that a reader needs to get the image: captions, headlines, labels, speech or chat bubbles, chart text, and interface text that is part of the joke or the point.",
+        "Leave out small incidental text: watermarks, usernames, logos, brand names, signs in the background.",
+        "For each piece give:",
+        "- korean: the exact Korean text.",
+        "- english: a natural English replacement in the post's tone, short enough to fit the same space.",
+        "- box: the tight rectangle around just that text's letters, as x0, y0, x1, y1 in thousandths of the image width and height (0 to 1000, origin top left). One box per line of text.",
+        "- textColor: the color of the letters, as #rrggbb.",
+        "- bold: whether the letters are bold.",
+        "- align: whether the text lines up on the left, center or right of its space (a right-side chat bubble is right).",
+        "- space: the rectangle the text could grow into without crossing into anything else: the inside of its bubble, panel or button, or the empty area around a caption. Same units as box, and it contains box.",
+        "- letterHeight: the height of the letters themselves in thousandths of the image height; smaller than the box when the text is tilted or curved.",
+        "If there is no such text, return an empty list."
+      ].join("\n")
     });
-    return response.parsed_output?.replacements.filter((item) => item.korean.trim() && item.english.trim()) ?? [];
+    return answer?.replacements.filter((item) => item.korean.trim() && item.english.trim()) ?? [];
   };
 }
 

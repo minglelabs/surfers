@@ -1,6 +1,7 @@
-import type { LocalizeInput, LocalizeResult, MediaKind } from "./localize.js";
-import type { CrosspostState, PostRecord, PostStatus, QueuedPost } from "./state.js";
+import type { MediaKind } from "./localize.js";
+import type { CrosspostState, PostRecord, PostStatus, QueuedPost, TranslationRequest } from "./state.js";
 import type { ContainerParams, ThreadsPost } from "./threads-api.js";
+import type { TranslationDesk } from "./translate.js";
 import { POST_FIELDS as POST_FIELDS_FOR_QUEUE, ThreadsApiError } from "./threads-api.js";
 
 export type SourceApi = {
@@ -46,15 +47,14 @@ export type CrosspostDeps = {
   source: SourceApi;
   /** Required unless dryRun. */
   target?: TargetApi | undefined;
-  localize: (input: LocalizeInput) => Promise<LocalizeResult>;
+  /** The English versions, written on the Mac. */
+  translations: TranslationDesk;
   now?: () => Date;
   /**
    * Copies a media file to a public URL Threads accepts. Threads rejects its own CDN URLs for
    * video (container status ERROR), so a media post that fails is retried once with copies.
    */
   rehostMedia?: ((url: string) => Promise<string>) | undefined;
-  /** An English version of an image with Korean text in it, or undefined to keep the original. */
-  translateImage?: ((url: string, englishPost: string) => Promise<string | undefined>) | undefined;
   /** The English account read as a source, for posting its own past posts again from the queue. */
   englishSource?: SourceApi | undefined;
   /** Called after every state change so an interrupted run never posts twice. */
@@ -64,7 +64,8 @@ export type CrosspostDeps = {
 export type ProcessedPost = {
   sourceId: string;
   sourcePermalink?: string | undefined;
-  outcome: Exclude<PostStatus, "publishing">;
+  /** "waiting": the Mac has yet to write its English version. */
+  outcome: Exclude<PostStatus, "publishing"> | "waiting";
   englishText?: string | undefined;
   englishLength?: number | undefined;
   targetPermalink?: string | undefined;
@@ -81,6 +82,8 @@ export type RunReport = {
   waiting: number;
   /** New posts held until the posting hours open (US daytime by default). */
   held?: number | undefined;
+  /** Posts asked of the Mac whose English version is not there yet. */
+  translating?: number | undefined;
   /** Older posts still in the queue. */
   queued?: number | undefined;
 };
@@ -121,8 +124,14 @@ export async function runCrosspost(
 
   const processed: ProcessedPost[] = [];
   let newFailures = 0;
+  let translating = 0;
+  if (!requested) candidates.push(...(await postsStillAskedFor(state, candidates, deps)));
   for (const post of candidates) {
     const result = await processPost(post, state, deps, options, now);
+    if (result.outcome === "waiting") {
+      translating++;
+      continue;
+    }
     if (result.outcome === "failed" || result.outcome === "gave_up") {
       newFailures++;
     }
@@ -131,7 +140,28 @@ export async function runCrosspost(
 
   state.lastRunAt = now.toISOString();
   await deps.persist?.(state);
-  return { processed, newFailures, waiting, held };
+  return { processed, newFailures, waiting, held, translating };
+}
+
+/** Posts the Mac was asked for that no longer come up by themselves: picked by hand, or too old by now. */
+async function postsStillAskedFor(state: CrosspostState, candidates: ThreadsPost[], deps: CrosspostDeps): Promise<ThreadsPost[]> {
+  const found: ThreadsPost[] = [];
+  for (const { id, fromQueue } of state.translationRequests ?? []) {
+    if (fromQueue || candidates.some((post) => post.id === id)) continue;
+    const post = alreadyCrossPosted(state, id)
+      ? undefined
+      : await deps.source.getMedia<ThreadsPost>(id, POST_FIELDS_FOR_QUEUE).catch(() => undefined);
+    // Posted meanwhile, deleted, or no longer readable.
+    if (post) found.push(post);
+    else await forgetTranslation(state, deps, id);
+  }
+  return found;
+}
+
+async function forgetTranslation(state: CrosspostState, deps: CrosspostDeps, id: string): Promise<void> {
+  state.translationRequests = (state.translationRequests ?? []).filter((request) => request.id !== id);
+  // A leftover file is harmless, so failing to delete it must not stop the run.
+  await deps.translations.drop(id).catch((error: unknown) => console.log(`English version of ${id} not deleted: ${error}`));
 }
 
 const ONLY_POST_LOOKBACK_DAYS = 7;
@@ -329,8 +359,13 @@ export async function releaseFromQueue(
       // Deleted or no longer readable: drop it.
       continue;
     }
-    const postDeps = english ? { ...deps, source, translateImage: undefined } : deps;
+    const postDeps = english ? { ...deps, source } : deps;
     const result = await processPost(post, state, postDeps, options, now, { fromQueue: true, alreadyEnglish: english });
+    if (result.outcome === "waiting") {
+      // Keeps its place and the slot stays open until the Mac has written it.
+      state.queue.unshift(next);
+      break;
+    }
     processed.push(result);
     if (result.outcome === "failed") state.queue.push(next);
     if (result.outcome === "posted" || result.outcome === "dry_run" || result.outcome === "failed") {
@@ -347,7 +382,15 @@ export function parseThreadsTime(timestamp: string): number {
   return Date.parse(timestamp.replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
 }
 
-async function processPost(
+async function processPost(...args: Parameters<typeof crossPost>): Promise<ProcessedPost> {
+  const [post, state, deps] = args;
+  const result = await crossPost(...args);
+  // After a failure to publish, the English version is kept for the next try.
+  if (result.outcome !== "waiting" && result.outcome !== "failed") await forgetTranslation(state, deps, post.id);
+  return result;
+}
+
+async function crossPost(
   post: ThreadsPost,
   state: CrosspostState,
   deps: CrosspostDeps,
@@ -392,29 +435,55 @@ async function processPost(
     const sourceText = post.text?.trim() ?? "";
     let englishText = "";
     let englishLength = 0;
-    if (sourceText !== "") {
-      const localized = await deps.localize({
+    if (sourceText === "" && plan.kind === "text") {
+      await record("skipped", { reason: "The post has no text or media." });
+      return { ...base, outcome: "skipped", reason: "The post has no text or media." };
+    }
+    const earlier = state.translationRequests?.find((request) => request.id === post.id);
+    const requested = Boolean(options.onlyPost) || options.minLikes !== undefined || Boolean(earlier?.input.requested);
+    // An older post is told apart so that news nobody needs any more is skipped.
+    const publishedAt = parseThreadsTime(post.timestamp);
+    const late = mode.fromQueue || (!requested && now.getTime() - publishedAt > options.maxAgeHours * 3600_000);
+    const request: TranslationRequest = {
+      id: post.id,
+      permalink: post.permalink,
+      askedAt: earlier?.input.text === sourceText ? earlier.askedAt : now.toISOString(),
+      input: {
         text: sourceText,
         media: plan.kind as MediaKind,
         linkAttachment: post.link_attachment_url,
         isQuote: Boolean(post.is_quote_post),
-        requested: Boolean(options.onlyPost) || options.minLikes !== undefined,
-        publishedAt: mode.fromQueue ? new Date(parseThreadsTime(post.timestamp)).toISOString() : undefined,
+        requested,
+        publishedAt: late ? new Date(publishedAt).toISOString() : undefined,
         alreadyEnglish: mode.alreadyEnglish
-      });
+      },
+      images: mode.alreadyEnglish ? [] : imagesOf(plan),
+      fromQueue: mode.fromQueue
+    };
+    let images: Record<string, string> = {};
+    if (sourceText !== "" || request.images.some(Boolean)) {
+      const translation = await deps.translations.find(request);
+      if (translation?.source !== sourceText) {
+        // Not written yet, or the post was edited since.
+        if (translation) await forgetTranslation(state, deps, post.id);
+        state.translationRequests = [...(state.translationRequests ?? []).filter(({ id }) => id !== post.id), request];
+        await deps.persist?.(state);
+        return { ...base, outcome: "waiting" };
+      }
+      const localized = translation.result;
       if (localized.decision === "skip") {
         await record("skipped", { reason: localized.reason });
         return { ...base, outcome: "skipped", reason: localized.reason };
       }
       if (localized.decision === "failed") {
+        // The Mac writes a new one for the next try.
+        await forgetTranslation(state, deps, post.id);
         const detail = localized.lastDraft ? ` Last draft (${localized.length} chars): ${localized.lastDraft}` : "";
         return await recordFailure(localized.reason, detail);
       }
       englishText = localized.text;
       englishLength = localized.length;
-    } else if (plan.kind === "text") {
-      await record("skipped", { reason: "The post has no text or media." });
-      return { ...base, outcome: "skipped", reason: "The post has no text or media." };
+      images = translation.images;
     }
 
     if (options.dryRun) {
@@ -429,8 +498,7 @@ async function processPost(
         ? post.link_attachment_url
         : undefined;
     const extras = { quotePostId, linkAttachment, topicTag: options.topicTag };
-    const translated = deps.translateImage ? await translateImages(plan, englishText, deps.translateImage) : undefined;
-    const finalPlan = translated?.plan ?? plan;
+    const finalPlan = withEnglishImages(plan, images);
     let containerId: string;
     try {
       containerId = await buildContainer(target, finalPlan, englishText, extras);
@@ -451,7 +519,7 @@ async function processPost(
     const targetPermalink = await publishContainer(target, containerId, async (targetId, permalink) =>
       record("posted", { containerId, englishLength, targetId, targetPermalink: permalink })
     );
-    return { ...base, outcome: "posted", englishText, englishLength, targetPermalink, imagesTranslated: translated?.count };
+    return { ...base, outcome: "posted", englishText, englishLength, targetPermalink, imagesTranslated: Object.keys(images).length };
   } catch (error) {
     return await recordFailure(error instanceof Error ? error.message : String(error), "");
   }
@@ -543,24 +611,16 @@ async function buildContainer(
   return containerId;
 }
 
-async function translateImages(
-  plan: Exclude<MediaPlan, { kind: "unsupported" }>,
-  englishText: string,
-  translate: (url: string, englishPost: string) => Promise<string | undefined>
-): Promise<{ plan: Exclude<MediaPlan, { kind: "unsupported" }>; count: number } | undefined> {
-  if (plan.kind === "image") {
-    const url = await translate(plan.url, englishText);
-    return url ? { plan: { kind: "image", url }, count: 1 } : undefined;
-  }
-  if (plan.kind !== "carousel") return undefined;
-  let count = 0;
-  const items = [];
-  for (const item of plan.items) {
-    const url = item.type === "IMAGE" ? await translate(item.url, englishText) : undefined;
-    if (url) count++;
-    items.push(url ? { ...item, url } : item);
-  }
-  return count > 0 ? { plan: { kind: "carousel", items }, count } : undefined;
+/** Links to the plan's pictures by position, null for a video. */
+function imagesOf(plan: Exclude<MediaPlan, { kind: "unsupported" }>): Array<string | null> {
+  if (plan.kind === "image") return [plan.url];
+  return plan.kind === "carousel" ? plan.items.map((item) => (item.type === "IMAGE" ? item.url : null)) : [];
+}
+
+function withEnglishImages<T extends Exclude<MediaPlan, { kind: "unsupported" }>>(plan: T, images: Record<string, string>): T {
+  if (plan.kind === "image") return { ...plan, url: images[0] ?? plan.url };
+  if (plan.kind !== "carousel") return plan;
+  return { ...plan, items: plan.items.map((item, i) => ({ ...item, url: images[i] ?? item.url })) };
 }
 
 async function rehostPlan(

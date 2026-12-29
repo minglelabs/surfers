@@ -6,7 +6,6 @@ import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import readline from "node:readline";
 import { Writable } from "node:stream";
-import Anthropic from "@anthropic-ai/sdk";
 import { exchangeForLongLivedToken, ThreadsClient } from "./threads-api.js";
 
 const muted = new Writable({
@@ -61,25 +60,13 @@ async function main(): Promise<void> {
   const repo = process.env.CROSSPOST_REPO ?? gh(["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"]);
   console.log(`저장소: ${repo}\n입력한 값은 화면에 안 보입니다. 붙여넣고 Enter 치면 됩니다.\n`);
 
-  let anthropicKey: string;
-  for (;;) {
-    anthropicKey = await ask("1) Claude API 키 (sk-ant-...): ", { hidden: true });
-    try {
-      await new Anthropic({ apiKey: anthropicKey, maxRetries: 1 }).models.list({ limit: 1 });
-      console.log("  ✓ Claude 키 확인");
-      break;
-    } catch (error) {
-      console.log(`  ✗ 키가 안 먹힙니다 (${error instanceof Anthropic.APIError ? error.status : "연결 실패"}). 다시 붙여넣어 주세요.`);
-    }
-  }
-
   // The dashboard's token generator already gives 60-day tokens. A 1-hour token is exchanged
   // only when THREADS_APP_SECRET is set in the environment.
   const appSecret = process.env.THREADS_APP_SECRET || undefined;
 
-  const ko = await askThreadsToken("2) 한국어 계정(@surfers.ai)", appSecret);
+  const ko = await askThreadsToken("1) 한국어 계정(@surfers.ai)", appSecret);
   console.log(`  ✓ @${ko.username}`);
-  const en = await askThreadsToken("3) 영어 계정(@surfers.ai.global)", appSecret);
+  const en = await askThreadsToken("2) 영어 계정(@surfers.ai.global)", appSecret);
   console.log(`  ✓ @${en.username}`);
   if (ko.username === en.username) {
     throw new Error("두 토큰이 같은 계정입니다. 한국어·영어 계정 토큰을 각각 넣어주세요.");
@@ -90,7 +77,6 @@ async function main(): Promise<void> {
   const secrets: Array<[string, string]> = [
     ["THREADS_KO_TOKEN", ko.token],
     ["THREADS_EN_TOKEN", en.token],
-    ["ANTHROPIC_API_KEY", anthropicKey],
     // Encrypts the refreshed Threads tokens kept in the state branch (see tokens.ts).
     ["CROSSPOST_STATE_KEY", crypto.randomBytes(32).toString("base64")]
   ];
@@ -105,6 +91,7 @@ async function main(): Promise<void> {
 ✓ 저장 완료. 미리보기 모드로 켰습니다(아직 아무것도 안 올립니다).
   지금부터 쓰는 한국어 글의 영어 초안이 여기 쌓입니다:
   https://github.com/${repo}/actions/workflows/threads-crosspost.yml
+  영어 번역은 이 맥의 Claude 앱이 합니다. 백그라운드 실행을 켜세요: pnpm translate install
   괜찮으면 실제 게시로 전환:
   gh variable set THREADS_CROSSPOST_DRY_RUN --body false --repo ${repo}`);
 }

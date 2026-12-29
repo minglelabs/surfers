@@ -1,12 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import Anthropic from "@anthropic-ai/sdk";
+import { claudeCli } from "./claude-cli.js";
 import { fillQueue, releaseFromQueue, runCrosspost, type CrosspostOptions, type RunReport } from "./crosspost.js";
 import { loadEnv, requireValue, type CrosspostEnv } from "./env.js";
-import { createClaudeCall, localizePost, type LocalizeInput, type MediaKind } from "./localize.js";
-import { claudeKoreanTextFinder, createImageTranslator, overlayRedraw } from "./image-text.js";
-import { claudeScreenRecreator, renderScreen } from "./screen-recreate.js";
+import type { LocalizeInput, MediaKind } from "./localize.js";
 import { githubReleaseHost, type MediaHost } from "./media-host.js";
 import { InstagramClient, instagramApiBaseFor, isFacebookToken, refreshInstagramToken } from "./instagram-api.js";
 import {
@@ -26,6 +24,7 @@ import sharp from "sharp";
 import { dropSharedShort, sharedShorts, type SharedShort } from "./shorts-share.js";
 import { loadState, newState, pruneState, saveState, type CrosspostState, type InstagramAccount, type TokenAccount } from "./state.js";
 import { threadsLength } from "./text.js";
+import { makeLocalizer, translationDesk } from "./translate.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
 import { parseStateKey, resolveToken } from "./tokens.js";
 
@@ -57,18 +56,7 @@ async function main(): Promise<number> {
   }
 }
 
-function makeLocalizer(env: CrosspostEnv, styleGuide: string): (input: LocalizeInput) => ReturnType<typeof localizePost> {
-  const call = createClaudeCall(new Anthropic(), { model: env.model, effort: env.effort });
-  return (input) =>
-    localizePost(input, call, {
-      styleGuide,
-      targetLength: env.targetLength,
-      maxRevisions: env.maxRevisions
-    });
-}
-
 async function run(env: CrosspostEnv): Promise<number> {
-  const styleGuide = await fs.readFile(env.styleGuideFile, "utf8");
   const now = new Date();
   const loaded = await loadState(env.stateFile);
   const state = pruneState(loaded ?? newState(env.startAt ?? now), now);
@@ -156,29 +144,12 @@ async function run(env: CrosspostEnv): Promise<number> {
   }
 
   const mediaHost = githubReleaseHost(process.env.GITHUB_REPOSITORY);
-  // Korean text in images: screens are rebuilt as English screenshots, the rest painted over (no AI redraw).
-  const anthropic = new Anthropic();
-  const rebuildScreen = claudeScreenRecreator(anthropic, env.model);
-  const translateImage =
-    mediaHost
-      ? createImageTranslator({
-          findKoreanText: claudeKoreanTextFinder(anthropic, env.model),
-          recreateScreen: async (image, englishPost) => {
-            const screen = await rebuildScreen(image, englishPost);
-            return screen ? renderScreen(screen) : undefined;
-          },
-          redraw: overlayRedraw,
-          upload: (image) => mediaHost.upload(image.bytes, image.mediaType),
-          log: console.log
-        })
-      : undefined;
   const deps = {
     source,
     target,
     rehostMedia: mediaHost?.rehost,
-    translateImage,
     englishSource: englishReader,
-    localize: makeLocalizer(env, styleGuide),
+    translations: translationDesk(requireValue(process.env.GITHUB_REPOSITORY, "GITHUB_REPOSITORY")),
     now: () => now,
     persist: (next: typeof state) => saveState(env.stateFile, next)
   };
@@ -414,6 +385,9 @@ function formatReport(report: RunReport, dryRun: boolean): string {
   if (report.waiting > 0) {
     lines.push(`${report.waiting} newer post(s) are waiting for the minimum age before cross-posting.`);
   }
+  if (report.translating) {
+    lines.push(`${report.translating} post(s) are waiting for their English version from the Mac.`);
+  }
   if (report.held) {
     lines.push(`${report.held} new post(s) are held until the posting hours open.`);
   }
@@ -434,7 +408,7 @@ async function preview(env: CrosspostEnv, args: string[]): Promise<number> {
     }
   });
   const styleGuide = await fs.readFile(env.styleGuideFile, "utf8");
-  const localize = makeLocalizer(env, styleGuide);
+  const localize = makeLocalizer(env, styleGuide, claudeCli(env.models));
 
   const inputs: Array<{ label: string; input: LocalizeInput }> = [];
   if (values.text || values.file) {
