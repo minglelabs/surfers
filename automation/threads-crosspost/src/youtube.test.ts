@@ -426,6 +426,35 @@ test("a cover goes on once YouTube has processed the video, and only once", asyn
   assert.equal(state.posts.a!.cover, undefined);
 });
 
+test("the newest covers go first, and too many at once only means a pause", async () => {
+  const state = started();
+  for (const [id, minutes] of [["old", 900], ["new", 100]] as const) {
+    state.posts[id] = { status: "uploaded", permalink: id, videoId: `v-${id}`, attempts: 1, updatedAt: minutesAgo(minutes), uploadedAt: minutesAgo(minutes), cover: `${id}.jpg` };
+  }
+  const { deps, covers } = setup([], { statuses: ["v-old", "v-new"].map((id) => ({ id, uploadStatus: "processed", blocked: false })) });
+  const setCover = deps.target.setCover;
+  deps.target.setCover = async (id, file) => {
+    if (covers.length > 0) throw new YoutubeError("too many", 429, "uploadRateLimitExceeded");
+    await setCover(id, file);
+  };
+  await runYoutube(state, deps, options);
+  assert.deepEqual(covers, [["v-new", "new.jpg"]]);
+  assert.deepEqual([state.posts.old!.cover, state.posts.old!.coverTries], ["old.jpg", undefined]);
+  assert.equal(state.coversAfter, new Date(NOW.getTime() + 3600_000).toISOString());
+  deps.target.setCover = setCover;
+  await runYoutube(state, { ...deps, now: () => new Date(NOW.getTime() + 61 * 60_000) }, options);
+  assert.deepEqual(covers[1], ["v-old", "old.jpg"]);
+});
+
+test("a video YouTube never finishes processing is reported once", async () => {
+  const state = started();
+  const { deps, notes } = setup([item("a", 60)], { statuses: [{ id: "yt1", uploadStatus: "uploaded", blocked: false }] });
+  for (const hours of [0, 1, 25, 26]) await runYoutube(state, { ...deps, now: () => new Date(NOW.getTime() + hours * 3600_000) }, options);
+  assert.equal(notes.length, 1);
+  assert.match(notes[0]!, /처리하다 멈춘 영상.*제목/);
+  assert.equal(state.paused, undefined);
+});
+
 test("a refused cover waits hours, is given up in the end, and never stops uploads", async () => {
   const state = started();
   const { deps, uploads } = setup([item("a", 60), item("b", 50), item("c", 40)], { coverError: new Error("daily limit") });

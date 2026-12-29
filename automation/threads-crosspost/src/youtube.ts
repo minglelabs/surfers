@@ -113,9 +113,13 @@ const LIKES_AT_ONCE = 4;
 /** Without likes nothing new goes up, so the owner hears about it after this long. */
 const LIKES_ALARM = 24 * HOUR;
 const COVERS_PER_RUN = 10;
-/** After a refusal (daily limit, channel not verified) the next try is this much later. */
+/** After a refusal (channel not verified, say) the next try is this much later. */
 const COVER_PAUSE = 3 * HOUR;
+/** Shorter when YouTube has just had enough: it takes about ten covers in a row. */
+const COVER_LIMIT_PAUSE = HOUR;
 const COVER_TRIES = 8;
+/** Processing takes minutes. A video still at it after this long never finishes and never appears. */
+const STUCK_AFTER = 24 * HOUR;
 
 export function newYoutubeState(now: Date): YoutubeState {
   return { version: 1, startedAt: now.toISOString(), posts: {} };
@@ -379,22 +383,31 @@ async function uploadQueued(state: YoutubeState, deps: YoutubeDeps, options: You
   }
 }
 
+const tooManyCovers = (error: unknown) => error instanceof YoutubeError && error.reason === "uploadRateLimitExceeded";
+
 /** Puts the covers on videos YouTube has finished processing. A missing cover never holds up an upload. */
 async function setCovers(state: YoutubeState, deps: YoutubeDeps, now: Date): Promise<void> {
   if (state.coversAfter && Date.parse(state.coversAfter) > now.getTime()) return;
+  // The newest first: those are the ones people are about to see.
   const waiting = Object.values(state.posts)
     .filter((record) => record.cover && record.videoId && record.status === "uploaded")
+    .sort((a, b) => Date.parse(b.uploadedAt ?? b.updatedAt) - Date.parse(a.uploadedAt ?? a.updatedAt))
     .slice(0, 50);
   if (waiting.length === 0) return;
   try {
     const statuses = await deps.target.statuses(waiting.map((record) => record.videoId!));
     const processed = new Set(statuses.filter((status) => status.uploadStatus === "processed").map((status) => status.id));
     for (const record of waiting.filter((entry) => processed.has(entry.videoId!)).slice(0, COVERS_PER_RUN)) {
-      record.coverTries = (record.coverTries ?? 0) + 1;
-      const last = record.coverTries >= COVER_TRIES;
-      const file = record.cover!;
-      if (last) record.cover = undefined;
-      await deps.target.setCover(record.videoId!, file);
+      try {
+        await deps.target.setCover(record.videoId!, record.cover!);
+      } catch (error) {
+        // Too many covers at once says nothing about this one.
+        if (!tooManyCovers(error)) {
+          record.coverTries = (record.coverTries ?? 0) + 1;
+          if (record.coverTries >= COVER_TRIES) record.cover = undefined;
+        }
+        throw error;
+      }
       record.cover = record.coverTries = undefined;
       await deps.persist(state);
       deps.log(`${record.permalink}: cover set`);
@@ -402,7 +415,7 @@ async function setCovers(state: YoutubeState, deps: YoutubeDeps, now: Date): Pro
     state.coversAfter = undefined;
   } catch (error) {
     // The others would be refused for the same reason.
-    state.coversAfter = new Date(now.getTime() + COVER_PAUSE).toISOString();
+    state.coversAfter = new Date(now.getTime() + (tooManyCovers(error) ? COVER_LIMIT_PAUSE : COVER_PAUSE)).toISOString();
     await deps.persist(state);
     deps.log(`Covers are not set for now, next try after ${state.coversAfter}: ${error instanceof Error ? error.message : String(error)}`);
   }
@@ -434,6 +447,11 @@ async function checkUploads(state: YoutubeState, deps: YoutubeDeps, now: Date): 
       record.reason = "blocked in some countries (usually a copyright claim)";
       await deps.persist(state);
       await deps.notify("유튜브 영상 하나가 일부 나라에서 막혔어요 (저작권 신고일 수 있어요).");
+    } else if (status?.uploadStatus === "uploaded" && !record.reason && now.getTime() - Date.parse(record.updatedAt) >= STUCK_AFTER) {
+      record.reason = "YouTube never finished processing it";
+      await deps.persist(state);
+      deps.log(`${record.permalink}: ${record.reason} (${record.videoId})`);
+      await deps.notify(`유튜브가 처리하다 멈춘 영상이 있어요. 다시 올려야 해요: ${record.title ?? record.permalink}`);
     }
   }
 }
