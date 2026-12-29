@@ -6,8 +6,9 @@ import { parseArgs, promisify } from "node:util";
 import { config as loadDotenv, parse as parseDotenv } from "dotenv";
 import { shareShort } from "./shorts-share.js";
 import type { CrosspostState, YoutubeFeedItem } from "./state.js";
+import { embedLikes } from "./threads-likes.js";
 import { accessTokenFrom, parseClientFile, signIn, YoutubeClient } from "./youtube-api.js";
-import { makeShort, type MediaConfig } from "./youtube-media.js";
+import { makeShort, type MediaConfig, type Short } from "./youtube-media.js";
 import { newYoutubeState, requireChannel, runEdits, runYoutube, type YoutubeState } from "./youtube.js";
 
 const USAGE = `Usage: pnpm youtube <command>
@@ -15,7 +16,7 @@ const USAGE = `Usage: pnpm youtube <command>
   connect --client <file.json>   Sign in to the YouTube channel once (the JSON of a "Desktop app" OAuth client)
   preview --post <part of link>  Make the Short of a listed post, upload nothing
   preview --video <file> --text <file>   Same, from local files
-  run                            Upload the next new post with video
+  run                            Upload the next post with video and enough likes (YOUTUBE_MIN_LIKES, default 10)
   resume                         Go on after uploads were paused
   status                         What was uploaded, and whether uploads are paused
   install | uninstall            Run every 10 minutes in the background on this Mac
@@ -92,6 +93,28 @@ async function make(item: YoutubeFeedItem, config: MediaConfig, dir: string) {
   return makeShort(config, item.text, files, dir);
 }
 
+/** The working folder is emptied with every run, but a cover is needed until YouTube has processed the video. */
+async function keepCover(id: string, short: Short): Promise<Short> {
+  if (!short.cover) return short;
+  const cover = inHome(`covers/${id}.jpg`);
+  await fs.mkdir(path.dirname(cover), { recursive: true });
+  await fs.copyFile(short.cover, cover);
+  return { ...short, cover };
+}
+
+/** Covers no video is waiting for. The young ones stay: the video they belong to may still be on its way. */
+async function dropOldCovers(state: YoutubeState): Promise<void> {
+  const waiting = new Set([
+    ...Object.values(state.posts).map((record) => record.cover),
+    ...(state.queue ?? []).map((item) => item.cover),
+    ...Object.values(state.made ?? {}).map((entry) => entry.short?.cover)
+  ]);
+  for (const name of await fs.readdir(inHome("covers")).catch(() => [])) {
+    const file = inHome(`covers/${name}`);
+    if (!waiting.has(file) && Date.now() - (await fs.stat(file)).mtimeMs > 30 * 24 * 3600_000) await fs.rm(file, { force: true });
+  }
+}
+
 async function client(): Promise<YoutubeClient> {
   const raw = await fs.readFile(inHome("client.json"), "utf8").catch(() => undefined);
   const token = await readJson<{ refreshToken: string }>(inHome("token.json"));
@@ -134,6 +157,7 @@ async function run(): Promise<number> {
   }
   const work = inHome("work");
   await fs.rm(work, { recursive: true, force: true });
+  await dropOldCovers(state);
   const log = (message: string) => console.log(`${new Date().toISOString()} ${message}`);
   const limits = { minAgeMinutes: Number(process.env.YOUTUBE_MIN_AGE_MINUTES ?? 15), maxAttempts: 3 };
   // First, and apart from YouTube: its upload limit or a pause must not hold up Instagram.
@@ -142,13 +166,13 @@ async function run(): Promise<number> {
     {
       wanted: wantedOnInstagram(crosspost),
       make: async (item) => {
-        const short = await make(item, config, path.join(work, `edit-${item.id}`));
+        const short = await keepCover(item.id, await make(item, config, path.join(work, `edit-${item.id}`)));
         const file = inHome(`made/${item.id}.mp4`);
         await fs.mkdir(path.dirname(file), { recursive: true });
         await fs.copyFile(short.file, file);
         return { ...short, file };
       },
-      share: (id, file) => shareShort(REPO, id, file),
+      share: (id, file, cover) => shareShort(REPO, id, file, cover),
       remove: (file) => fs.rm(file, { force: true }),
       persist: saveState,
       log
@@ -160,7 +184,8 @@ async function run(): Promise<number> {
     {
       feed: crosspost.youtubeFeed ?? [],
       target: await client(),
-      make: (item) => make(item, config, path.join(work, item.id)),
+      make: async (item) => keepCover(item.id, await make(item, config, path.join(work, item.id))),
+      likes: (permalink) => embedLikes(permalink),
       persist: saveState,
       notify,
       log
@@ -169,6 +194,7 @@ async function run(): Promise<number> {
       handle: HANDLE,
       privacy: process.env.YOUTUBE_PRIVACY ?? "public",
       ...limits,
+      minLikes: Number(process.env.YOUTUBE_MIN_LIKES ?? 10),
       maxPerRun: 1
     }
   );

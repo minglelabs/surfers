@@ -11,6 +11,7 @@ const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API = "https://www.googleapis.com/youtube/v3";
 const UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos";
+const COVER = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set";
 
 export type OAuthClient = { client_id: string; client_secret?: string | undefined };
 
@@ -173,6 +174,16 @@ export class YoutubeClient {
     });
     if (!done.ok) throw await failure(done);
     return ((await done.json()) as { id: string }).id;
+  }
+
+  /** YouTube wants the video processed first, and a channel verified by phone. */
+  async setCover(videoId: string, file: string): Promise<void> {
+    const response = await this.fetchImpl(`${COVER}?${new URLSearchParams({ uploadType: "media", videoId })}`, {
+      method: "POST",
+      headers: { ...this.auth(), "Content-Type": "image/jpeg" },
+      body: await fs.readFile(file)
+    });
+    if (!response.ok) throw await failure(response);
   }
 
   /** Videos YouTube has removed are missing from the answer. */

@@ -23,7 +23,7 @@ import { LinkedInClient } from "./linkedin-api.js";
 import { mirrorToLinkedIn, type LinkedInDeps, type LinkedInProcessed } from "./linkedin.js";
 import { updateYoutubeFeed } from "./youtube-feed.js";
 import sharp from "sharp";
-import { dropSharedShort, sharedShorts } from "./shorts-share.js";
+import { dropSharedShort, sharedShorts, type SharedShort } from "./shorts-share.js";
 import { loadState, newState, pruneState, saveState, type CrosspostState, type InstagramAccount, type TokenAccount } from "./state.js";
 import { threadsLength } from "./text.js";
 import { exchangeForLongLivedToken, refreshLongLivedToken, ThreadsClient } from "./threads-api.js";
@@ -263,13 +263,14 @@ async function runInstagram(
 
   // The Shorts are in Korean, so only the Korean account takes them. Listed once, when first needed.
   const repo = process.env.GITHUB_REPOSITORY;
-  let shorts: Promise<Map<string, string>> | undefined;
+  let shorts: Promise<Map<string, SharedShort>> | undefined;
   const edited =
     repo && process.env.GH_TOKEN
       ? {
           find: async (id: string) => (await (shorts ??= sharedShorts(repo))).get(id),
           done: async (id: string) => {
-            if ((await shorts)?.has(id)) await dropSharedShort(repo, id);
+            const short = (await shorts)?.get(id);
+            if (short) await dropSharedShort(repo, id, short);
           }
         }
       : undefined;

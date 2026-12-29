@@ -12,6 +12,7 @@ import {
 } from "./instagram.js";
 import { InstagramClient, refreshInstagramToken } from "./instagram-api.js";
 import { fitForInstagram } from "./instagram-media.js";
+import { pairShorts, type SharedShort } from "./shorts-share.js";
 import { newState, pruneState, type CrosspostState } from "./state.js";
 import type { InstagramContainerParams } from "./instagram-api.js";
 import type { ThreadsPost } from "./threads-api.js";
@@ -344,7 +345,7 @@ test("a video waits for its edited version, holds nothing up, and goes out as is
   const state = stateStartedEarlier();
   const { target, containers } = fakeInstagram();
   const source = fakeSource([post("vid", 50, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" }), post("img", 20)]);
-  const ready = new Map<string, string>();
+  const ready = new Map<string, SharedShort>();
   const done: string[] = [];
   const edited = { find: async (id: string) => ready.get(id), done: async (id: string) => void done.push(id) };
   const first = await mirrorNewPosts(state, "ko", { source, target, edited, now: () => NOW }, options);
@@ -352,9 +353,10 @@ test("a video waits for its edited version, holds nothing up, and goes out as is
   assert.deepEqual(Object.keys(state.instagram!.ko!.waitingForEdit!), ["vid"]);
 
   const late = structuredClone(state);
-  ready.set("vid", "https://github.com/short.mp4");
+  ready.set("vid", { video: "https://github.com/short.mp4", cover: "https://github.com/short.jpg" });
   await mirrorNewPosts(state, "ko", { source, target, edited, now: () => NOW }, options);
   assert.equal(containers.at(-1)!.video_url, "https://github.com/short.mp4");
+  assert.equal(containers.at(-1)!.cover_url, "https://github.com/short.jpg");
   assert.equal(containers.at(-1)!.media_type, "REELS");
   assert.ok(done.includes("vid"));
   assert.deepEqual(state.instagram!.ko!.waitingForEdit, {});
@@ -363,6 +365,32 @@ test("a video waits for its edited version, holds nothing up, and goes out as is
   const halfDayLater = new Date(NOW.getTime() + 12 * 3600_000);
   await mirrorNewPosts(late, "ko", { source, target, edited, now: () => halfDayLater }, options);
   assert.equal(containers.at(-1)!.video_url, "https://cdn.threads/v.mp4");
+  assert.equal(containers.at(-1)!.cover_url, undefined);
+});
+
+test("a cover Instagram refuses does not keep the video from going out", async () => {
+  const state = stateStartedEarlier();
+  const { target, containers } = fakeInstagram();
+  const create = target.createContainer.bind(target);
+  target.createContainer = async (params) => {
+    if (params.cover_url) throw new Error("bad cover");
+    return create(params);
+  };
+  const source = fakeSource([post("vid", 50, { media_type: "VIDEO", media_url: "https://cdn.threads/v.mp4" })]);
+  const edited = { find: async () => ({ video: "https://github.com/short.mp4", cover: "https://github.com/short.jpg" }), done: async () => undefined };
+  const rehostMedia = async (url: string) => `${url}?copy`;
+  const [result] = await mirrorNewPosts(state, "ko", { source, target, edited, rehostMedia, now: () => NOW }, options);
+  assert.equal(result!.outcome, "posted");
+  assert.equal(containers.at(-1)!.video_url, "https://github.com/short.mp4?copy");
+});
+
+test("a shared video is paired with its cover, and ready without one", () => {
+  const asset = (name: string, state = "uploaded") => ({ name, state, url: `https://github.com/${name}` });
+  const pairs = pairShorts([asset("1.jpg"), asset("1.mp4"), asset("2.mp4"), asset("3.jpg"), asset("4.mp4", "starter")]);
+  assert.deepEqual([...pairs], [
+    ["1", { video: "https://github.com/1.mp4", cover: "https://github.com/1.jpg" }],
+    ["2", { video: "https://github.com/2.mp4", cover: undefined }]
+  ]);
 });
 
 test("the original stays back when it is unknown whether the edit is ready; pictures in a carousel keep it as it is", async () => {

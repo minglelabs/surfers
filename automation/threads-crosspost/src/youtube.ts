@@ -1,5 +1,5 @@
-// Uploads new Korean Threads posts with video to YouTube as Shorts, one per run, oldest first, and
-// finished Shorts of older posts from a queue.
+// Uploads Korean Threads posts with video to YouTube as Shorts once they have enough likes on Threads,
+// one per run, oldest first, and finished Shorts of older posts from a queue.
 // If YouTube takes a video down, uploads stop until the owner has looked: three copyright strikes
 // can close a channel.
 
@@ -18,6 +18,9 @@ export type YoutubeRecord = {
   reason?: string | undefined;
   uploadedAt?: string | undefined;
   updatedAt: string;
+  /** Cover still to be put on the video: YouTube takes it only after processing. */
+  cover?: string | undefined;
+  coverTries?: number | undefined;
 };
 
 export type YoutubeState = {
@@ -33,6 +36,12 @@ export type YoutubeState = {
   limitedUntil?: string | undefined;
   /** Shorts made ahead for Instagram, by post id; the YouTube upload uses the same file. */
   made?: Record<string, MadeShort> | undefined;
+  /** YouTube refused a cover; none is tried before this moment. */
+  coversAfter?: string | undefined;
+  /** Likes on Threads of the posts that wait for enough of them. */
+  likes?: Record<string, { count: number; at: string }> | undefined;
+  /** Since when no likes could be read at all, and whether the owner was told. */
+  likesUnread?: { since: string; told?: boolean | undefined } | undefined;
 };
 
 export type MadeShort = {
@@ -56,6 +65,7 @@ export type QueuedShort = {
   /** Goes up before new posts once its time is close (older posts that did well). */
   first?: boolean | undefined;
   attempts?: number | undefined;
+  cover?: string | undefined;
 };
 
 export type YoutubeTarget = {
@@ -63,19 +73,30 @@ export type YoutubeTarget = {
   findUpload(channel: Channel, permalink: string): Promise<string | undefined>;
   upload(file: string, meta: { title: string; description: string; synthetic: boolean; privacy: string; publishAt?: string | undefined }): Promise<string>;
   statuses(ids: string[]): Promise<VideoStatus[]>;
+  setCover(videoId: string, file: string): Promise<void>;
 };
 
 export type YoutubeDeps = {
   feed: YoutubeFeedItem[];
   target: YoutubeTarget;
   make(item: YoutubeFeedItem): Promise<Short>;
+  /** Likes a post has on Threads right now. */
+  likes(permalink: string): Promise<number>;
   persist(state: YoutubeState): Promise<void>;
   notify(message: string): Promise<void>;
   log(message: string): void;
   now?: () => Date;
 };
 
-export type YoutubeOptions = { handle: string; privacy: string; minAgeMinutes: number; maxAttempts: number; maxPerRun: number };
+export type YoutubeOptions = {
+  handle: string;
+  privacy: string;
+  minAgeMinutes: number;
+  /** A post waits until it has this many likes on Threads. */
+  minLikes: number;
+  maxAttempts: number;
+  maxPerRun: number;
+};
 
 /** Uploads are watched for takedowns this long. */
 const WATCH_DAYS = 14;
@@ -86,12 +107,22 @@ const QUEUE_LEAD = 48 * HOUR;
 const LIMIT_PAUSE = 3 * HOUR;
 /** Shorter when a finished Short is next in line: trying it again costs nothing. */
 const LIMIT_PAUSE_URGENT = HOUR;
+/** Likes of waiting posts are read again this often. */
+const LIKES_EVERY = HOUR;
+const LIKES_AT_ONCE = 4;
+/** Without likes nothing new goes up, so the owner hears about it after this long. */
+const LIKES_ALARM = 24 * HOUR;
+const COVERS_PER_RUN = 10;
+/** After a refusal (daily limit, channel not verified) the next try is this much later. */
+const COVER_PAUSE = 3 * HOUR;
+const COVER_TRIES = 8;
 
 export function newYoutubeState(now: Date): YoutubeState {
   return { version: 1, startedAt: now.toISOString(), posts: {} };
 }
 
-export function nextPosts(feed: YoutubeFeedItem[], state: YoutubeState, options: YoutubeOptions, now: Date): YoutubeFeedItem[] {
+/** Listed posts with video that are not on YouTube yet, whatever their likes. */
+function notUploaded(feed: YoutubeFeedItem[], state: YoutubeState, options: YoutubeOptions, now: Date): YoutubeFeedItem[] {
   const started = Date.parse(state.startedAt);
   const newest = now.getTime() - options.minAgeMinutes * 60_000;
   // A queued post has its own time to go public.
@@ -102,7 +133,12 @@ export function nextPosts(feed: YoutubeFeedItem[], state: YoutubeState, options:
     .filter((item) => {
       const record = state.posts[item.id];
       return !queued.has(item.id) && (!record || record.status === "failed");
-    })
+    });
+}
+
+export function nextPosts(feed: YoutubeFeedItem[], state: YoutubeState, options: YoutubeOptions, now: Date): YoutubeFeedItem[] {
+  return notUploaded(feed, state, options, now)
+    .filter((item) => (state.likes?.[item.id]?.count ?? 0) >= options.minLikes)
     .sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp))
     .slice(0, options.maxPerRun);
 }
@@ -124,7 +160,7 @@ export type EditDeps = {
   wanted: YoutubeFeedItem[];
   /** Makes the Short and puts it where it stays. */
   make(item: YoutubeFeedItem): Promise<Short>;
-  share(id: string, file: string): Promise<void>;
+  share(id: string, file: string, cover?: string | undefined): Promise<void>;
   remove(file: string): Promise<void>;
   persist(state: YoutubeState): Promise<void>;
   log(message: string): void;
@@ -156,7 +192,7 @@ export async function runEdits(state: YoutubeState, deps: EditDeps, options: Pic
     const entry = made[item.id];
     if (!entry?.short || entry.shared) continue;
     try {
-      await deps.share(item.id, entry.short.file);
+      await deps.share(item.id, entry.short.file, entry.short.cover);
       entry.shared = true;
       deps.log(`${item.permalink}: handed over to Instagram`);
     } catch (error) {
@@ -181,11 +217,13 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
     deps.log(`Uploads are paused: ${state.paused}`);
     return 0;
   }
+  await setCovers(state, deps, now);
   if (state.limitedUntil && Date.parse(state.limitedUntil) > now.getTime()) {
     deps.log(`YouTube's daily limit is reached; next try after ${state.limitedUntil}.`);
     return 0;
   }
   state.limitedUntil = undefined;
+  await countLikes(state, deps, options, now);
   try {
     return await uploadNext(state, deps, options, now);
   } catch (error) {
@@ -197,12 +235,53 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
   }
 }
 
+/** Reads the likes of posts that are not on YouTube yet, until they have enough. */
+async function countLikes(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<void> {
+  const waiting = notUploaded(deps.feed, state, options, now);
+  const before = state.likes ?? {};
+  const likes: NonNullable<YoutubeState["likes"]> = {};
+  for (const { id } of waiting) if (before[id]) likes[id] = before[id];
+  state.likes = likes;
+  const due = waiting.filter(({ id }) => {
+    const last = likes[id];
+    return !last || (last.count < options.minLikes && now.getTime() - Date.parse(last.at) >= LIKES_EVERY);
+  });
+  if (due.length === 0) return;
+
+  const problems: string[] = [];
+  for (let i = 0; i < due.length; i += LIKES_AT_ONCE) {
+    await Promise.all(
+      due.slice(i, i + LIKES_AT_ONCE).map(async ({ id, permalink }) => {
+        let count = likes[id]?.count ?? 0;
+        try {
+          count = await deps.likes(permalink);
+        } catch (error) {
+          problems.push(error instanceof Error ? error.message : String(error));
+        }
+        likes[id] = { count, at: now.toISOString() };
+      })
+    );
+  }
+  if (problems.length > 0) deps.log(`Likes not read for ${problems.length} of ${due.length} posts: ${problems[0]}`);
+  if (problems.length < due.length) {
+    state.likesUnread = undefined;
+  } else {
+    const unread = (state.likesUnread ??= { since: now.toISOString() });
+    if (!unread.told && now.getTime() - Date.parse(unread.since) >= LIKES_ALARM) {
+      unread.told = true;
+      await deps.notify("스레드 좋아요 수를 하루째 못 읽어서 유튜브에 새 글이 안 올라가고 있어요.");
+    }
+  }
+  await deps.persist(state);
+}
+
 async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<number> {
   const queued = nextQueued(state, now);
   const due = nextPosts(deps.feed, state, options, now);
   if (queued && (urgent(state) || due.length === 0)) return uploadQueued(state, deps, options, now);
   if (due.length === 0) {
-    deps.log("Nothing to upload.");
+    const waiting = notUploaded(deps.feed, state, options, now).length;
+    deps.log(waiting ? `Nothing to upload: ${waiting} posts have fewer than ${options.minLikes} likes.` : "Nothing to upload.");
     return 0;
   }
   const channel = await deps.target.channel();
@@ -231,7 +310,7 @@ async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: Youtu
         synthetic: short.synthetic,
         privacy: options.privacy
       });
-      await save({ status: "uploaded", videoId, title, uploadedAt: now.toISOString() });
+      await save({ status: "uploaded", videoId, title, uploadedAt: now.toISOString(), cover: short.cover });
       deps.log(`${item.permalink}: uploaded https://www.youtube.com/shorts/${videoId} "${title}" (${short.notes.join(", ")})`);
     } catch (error) {
       // Sign-in and quota problems are not this post's fault: it stays in line.
@@ -276,11 +355,11 @@ async function uploadQueued(state: YoutubeState, deps: YoutubeDeps, options: You
     await deps.persist(state);
   };
   try {
-    const { title, description, synthetic, publishAt } = item;
+    const { title, description, synthetic, publishAt, cover } = item;
     const videoId =
       (await deps.target.findUpload(channel, item.permalink)) ??
       (await deps.target.upload(item.file, { title, description, synthetic, publishAt, privacy: options.privacy }));
-    await finish({ status: "uploaded", videoId, uploadedAt: publishAt ?? now.toISOString() });
+    await finish({ status: "uploaded", videoId, uploadedAt: publishAt ?? now.toISOString(), cover });
     deps.log(`${item.permalink}: goes public ${publishAt ?? "now"} https://www.youtube.com/shorts/${videoId} "${title}"`);
     return 0;
   } catch (error) {
@@ -297,6 +376,35 @@ async function uploadQueued(state: YoutubeState, deps: YoutubeDeps, options: You
       await deps.persist(state);
     }
     return 1;
+  }
+}
+
+/** Puts the covers on videos YouTube has finished processing. A missing cover never holds up an upload. */
+async function setCovers(state: YoutubeState, deps: YoutubeDeps, now: Date): Promise<void> {
+  if (state.coversAfter && Date.parse(state.coversAfter) > now.getTime()) return;
+  const waiting = Object.values(state.posts)
+    .filter((record) => record.cover && record.videoId && record.status === "uploaded")
+    .slice(0, 50);
+  if (waiting.length === 0) return;
+  try {
+    const statuses = await deps.target.statuses(waiting.map((record) => record.videoId!));
+    const processed = new Set(statuses.filter((status) => status.uploadStatus === "processed").map((status) => status.id));
+    for (const record of waiting.filter((entry) => processed.has(entry.videoId!)).slice(0, COVERS_PER_RUN)) {
+      record.coverTries = (record.coverTries ?? 0) + 1;
+      const last = record.coverTries >= COVER_TRIES;
+      const file = record.cover!;
+      if (last) record.cover = undefined;
+      await deps.target.setCover(record.videoId!, file);
+      record.cover = record.coverTries = undefined;
+      await deps.persist(state);
+      deps.log(`${record.permalink}: cover set`);
+    }
+    state.coversAfter = undefined;
+  } catch (error) {
+    // The others would be refused for the same reason.
+    state.coversAfter = new Date(now.getTime() + COVER_PAUSE).toISOString();
+    await deps.persist(state);
+    deps.log(`Covers are not set for now, next try after ${state.coversAfter}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
