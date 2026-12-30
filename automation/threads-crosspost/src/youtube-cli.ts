@@ -3,9 +3,9 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { config as loadDotenv, parse as parseDotenv } from "dotenv";
 import { inHome, installJob, notify as notifyOwner, readJson, removeJob, writePrivate } from "./mac-job.js";
+import { LIKES_FILE, URGENT_FILE, type LikesState } from "./likes.js";
 import { shareShort } from "./shorts-share.js";
 import type { CrosspostState, YoutubeFeedItem } from "./state.js";
-import { embedLikes } from "./threads-likes.js";
 import { accessTokenFrom, parseClientFile, signIn, YoutubeClient } from "./youtube-api.js";
 import { makeShort, type MediaConfig, type Short } from "./youtube-media.js";
 import { newYoutubeState, requireChannel, runEdits, runYoutube, type YoutubeState } from "./youtube.js";
@@ -15,7 +15,7 @@ const USAGE = `Usage: pnpm youtube <command>
   connect --client <file.json>   Sign in to the YouTube channel once (the JSON of a "Desktop app" OAuth client)
   preview --post <part of link>  Make the Short of a listed post, upload nothing
   preview --video <file> --text <file>   Same, from local files
-  run                            Upload the next post with video and enough likes (YOUTUBE_MIN_LIKES, default 10)
+  run                            Upload the next post with video that did well (see pnpm likes)
   resume                         Go on after uploads were paused
   status                         What was uploaded, and whether uploads are paused
   install | uninstall            Run every 10 minutes in the background on this Mac
@@ -52,10 +52,10 @@ async function loadCrosspost(): Promise<Partial<CrosspostState>> {
   return (await response.json()) as Partial<CrosspostState>;
 }
 
-/** Posts whose edited video the Korean Instagram account is waiting for. */
-function wantedOnInstagram({ instagram, youtubeFeed = [], editRequests = [] }: Partial<CrosspostState>): YoutubeFeedItem[] {
+/** Posts whose edited video the Korean Instagram account is waiting for. Without one a post never goes there, so posts that did not do well are left out here. */
+function wantedOnInstagram({ instagram, youtubeFeed = [], editRequests = [] }: Partial<CrosspostState>, passed: (id: string) => boolean): YoutubeFeedItem[] {
   const waiting = instagram?.ko?.waitingForEdit ?? {};
-  const items = [...youtubeFeed.filter((item) => item.id in waiting && item.videos.length > 0), ...editRequests];
+  const items = [...youtubeFeed.filter((item) => item.id in waiting && item.videos.length > 0 && passed(item.id)), ...editRequests];
   return [...new Map(items.map((item) => [item.id, item])).values()].filter((item) => instagram?.ko?.posts[item.id]?.status !== "posted");
 }
 
@@ -135,11 +135,14 @@ async function run(): Promise<number> {
   await dropOldCovers(state);
   const log = (message: string) => console.log(`${new Date().toISOString()} ${message}`);
   const limits = { minAgeMinutes: Number(process.env.YOUTUBE_MIN_AGE_MINUTES ?? 15), maxAttempts: 3 };
+  const likes = (await readJson<LikesState>(inHome(LIKES_FILE)))?.posts ?? {};
+  const urgent = new Set(await readJson<string[]>(inHome(URGENT_FILE)));
+  const passed = (id: string) => Boolean(likes[id]?.passed) || urgent.has(id);
   // First, and apart from YouTube: its upload limit or a pause must not hold up Instagram.
   const editFailures = await runEdits(
     state,
     {
-      wanted: wantedOnInstagram(crosspost),
+      wanted: wantedOnInstagram(crosspost, passed),
       make: async (item) => {
         const short = await keepCover(item.id, await make(item, config, path.join(work, `edit-${item.id}`)));
         const file = inHome(`made/${item.id}.mp4`);
@@ -160,7 +163,7 @@ async function run(): Promise<number> {
       feed: crosspost.youtubeFeed ?? [],
       target: await client(),
       make: async (item) => keepCover(item.id, await make(item, config, path.join(work, item.id))),
-      likes: (permalink) => embedLikes(permalink),
+      passed,
       persist: saveState,
       notify,
       log
@@ -169,7 +172,6 @@ async function run(): Promise<number> {
       handle: HANDLE,
       privacy: process.env.YOUTUBE_PRIVACY ?? "public",
       ...limits,
-      minLikes: Number(process.env.YOUTUBE_MIN_LIKES ?? 10),
       maxPerRun: 1
     }
   );

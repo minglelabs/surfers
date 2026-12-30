@@ -10,7 +10,7 @@ import { bodyLength, captionRoom, captionsFor, fitNarration, layoutFor, narratio
 import { newYoutubeState, nextPosts, nextQueued, runEdits, runYoutube, type YoutubeDeps, type YoutubeOptions, type YoutubeState } from "./youtube.js";
 
 const NOW = new Date("2026-12-22T12:00:00Z");
-const options: YoutubeOptions = { handle: "@surfersai", privacy: "public", minAgeMinutes: 15, minLikes: 10, maxAttempts: 2, maxPerRun: 1 };
+const options: YoutubeOptions = { handle: "@surfersai", privacy: "public", minAgeMinutes: 15, maxAttempts: 2, maxPerRun: 1 };
 const minutesAgo = (minutes: number) => new Date(NOW.getTime() - minutes * 60_000).toISOString();
 
 function item(id: string, minutes: number, extra: Partial<YoutubeFeedItem> = {}): YoutubeFeedItem {
@@ -29,7 +29,7 @@ function started(minutes = 600): YoutubeState {
   return newYoutubeState(new Date(NOW.getTime() - minutes * 60_000));
 }
 
-function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: string; makeError?: Error; uploadError?: Error; coverError?: Error; statuses?: object[]; likes?: (permalink: string) => number } = {}) {
+function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: string; makeError?: Error; uploadError?: Error; coverError?: Error; statuses?: object[]; passed?: string[] } = {}) {
   const uploads: Array<{ title: string; description: string; privacy: string; publishAt?: string | undefined }> = [];
   const notes: string[] = [];
   const covers: string[][] = [];
@@ -56,7 +56,7 @@ function setup(feed: YoutubeFeedItem[], extra: { handle?: string; existing?: str
       if (extra.makeError) throw extra.makeError;
       return { file: "short.mp4", title: "제목 <1>", synthetic: false, seconds: 30, notes: [], cover: "cover.jpg" };
     },
-    likes: async (permalink) => (extra.likes ? extra.likes(permalink) : 10),
+    passed: (id) => extra.passed?.includes(id) ?? true,
     persist: async () => undefined,
     notify: async (message) => void notes.push(message),
     log: () => undefined
@@ -157,45 +157,15 @@ test("only new posts with video are due, oldest first", () => {
   const state = started(120);
   state.posts.done = { status: "uploaded", permalink: "", attempts: 1, updatedAt: NOW.toISOString() };
   const feed = [item("young", 5), item("b", 30), item("a", 60), item("done", 70), item("old", 500), item("pictures", 40, { videos: [] })];
-  state.likes = Object.fromEntries(feed.map((entry) => [entry.id, { count: 10, at: NOW.toISOString() }]));
-  assert.deepEqual(nextPosts(feed, state, { ...options, maxPerRun: 9 }, NOW).map((entry) => entry.id), ["a", "b"]);
+  assert.deepEqual(nextPosts(feed, state, { ...options, maxPerRun: 9 }, NOW, () => true).map((entry) => entry.id), ["a", "b"]);
 });
 
-test("a post waits until it has enough likes, read once an hour", async () => {
+test("a post that did not do well stays off YouTube", async () => {
   const state = started();
-  const counts: Record<string, number> = { few: 9, liked: 10 };
-  const asked: string[] = [];
-  const { deps, uploads } = setup([item("few", 90), item("liked", 60)], {
-    likes: (permalink) => {
-      const id = permalink.split("/").pop()!;
-      asked.push(id);
-      return counts[id]!;
-    }
-  });
-  const runAfter = (minutes: number) => runYoutube(state, { ...deps, now: () => new Date(NOW.getTime() + minutes * 60_000) }, options);
-  await runAfter(0);
-  counts.few = 12;
-  await runAfter(10);
-  assert.deepEqual([Object.keys(state.posts), asked], [["liked"], ["few", "liked"]]);
-  await runAfter(61);
-  assert.deepEqual([Object.keys(state.posts), uploads.length], [["liked", "few"], 2]);
-  await runAfter(130);
-  assert.deepEqual([asked.length, state.likes], [3, {}]);
-});
-
-test("likes that cannot be read keep the last count, and are reported once after a day", async () => {
-  const state = started();
-  state.likes = { a: { count: 4, at: minutesAgo(90) } };
-  const { deps, uploads, notes } = setup([item("a", 100)], {
-    likes: () => {
-      throw new Error("The embed page answered 429.");
-    }
-  });
-  for (const hours of [0, 12, 25, 27]) await runYoutube(state, { ...deps, now: () => new Date(NOW.getTime() + hours * 3600_000) }, options);
-  assert.equal(state.likes.a?.count, 4);
-  assert.deepEqual([uploads.length, notes.length], [0, 1]);
-  await runYoutube(state, { ...deps, likes: async () => 30, now: () => new Date(NOW.getTime() + 29 * 3600_000) }, options);
-  assert.deepEqual([uploads.length, state.likesUnread], [1, undefined]);
+  const { deps, uploads } = setup([item("few", 90), item("liked", 60)], { passed: ["liked"] });
+  await runYoutube(state, deps, options);
+  await runYoutube(state, deps, options);
+  assert.deepEqual([Object.keys(state.posts), uploads.length], [["liked"], 1]);
 });
 
 test("likes are the first count on the embed page", async () => {

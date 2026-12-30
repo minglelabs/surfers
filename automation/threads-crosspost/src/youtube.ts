@@ -38,10 +38,6 @@ export type YoutubeState = {
   made?: Record<string, MadeShort> | undefined;
   /** YouTube refused a cover; none is tried before this moment. */
   coversAfter?: string | undefined;
-  /** Likes on Threads of the posts that wait for enough of them. */
-  likes?: Record<string, { count: number; at: string }> | undefined;
-  /** Since when no likes could be read at all, and whether the owner was told. */
-  likesUnread?: { since: string; told?: boolean | undefined } | undefined;
 };
 
 export type MadeShort = {
@@ -80,8 +76,8 @@ export type YoutubeDeps = {
   feed: YoutubeFeedItem[];
   target: YoutubeTarget;
   make(item: YoutubeFeedItem): Promise<Short>;
-  /** Likes a post has on Threads right now. */
-  likes(permalink: string): Promise<number>;
+  /** Whether a post did well enough on Threads (likes.ts). */
+  passed(id: string): boolean;
   persist(state: YoutubeState): Promise<void>;
   notify(message: string): Promise<void>;
   log(message: string): void;
@@ -92,8 +88,6 @@ export type YoutubeOptions = {
   handle: string;
   privacy: string;
   minAgeMinutes: number;
-  /** A post waits until it has this many likes on Threads. */
-  minLikes: number;
   maxAttempts: number;
   maxPerRun: number;
 };
@@ -107,11 +101,6 @@ const QUEUE_LEAD = 48 * HOUR;
 const LIMIT_PAUSE = 3 * HOUR;
 /** Shorter when a finished Short is next in line: trying it again costs nothing. */
 const LIMIT_PAUSE_URGENT = HOUR;
-/** Likes of waiting posts are read again this often. */
-const LIKES_EVERY = HOUR;
-const LIKES_AT_ONCE = 4;
-/** Without likes nothing new goes up, so the owner hears about it after this long. */
-const LIKES_ALARM = 24 * HOUR;
 const COVERS_PER_RUN = 10;
 /** After a refusal (channel not verified, say) the next try is this much later. */
 const COVER_PAUSE = 3 * HOUR;
@@ -140,9 +129,9 @@ function notUploaded(feed: YoutubeFeedItem[], state: YoutubeState, options: Yout
     });
 }
 
-export function nextPosts(feed: YoutubeFeedItem[], state: YoutubeState, options: YoutubeOptions, now: Date): YoutubeFeedItem[] {
+export function nextPosts(feed: YoutubeFeedItem[], state: YoutubeState, options: YoutubeOptions, now: Date, passed: YoutubeDeps["passed"]): YoutubeFeedItem[] {
   return notUploaded(feed, state, options, now)
-    .filter((item) => (state.likes?.[item.id]?.count ?? 0) >= options.minLikes)
+    .filter((item) => passed(item.id))
     .sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp))
     .slice(0, options.maxPerRun);
 }
@@ -227,7 +216,6 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
     return 0;
   }
   state.limitedUntil = undefined;
-  await countLikes(state, deps, options, now);
   try {
     return await uploadNext(state, deps, options, now);
   } catch (error) {
@@ -239,53 +227,13 @@ export async function runYoutube(state: YoutubeState, deps: YoutubeDeps, options
   }
 }
 
-/** Reads the likes of posts that are not on YouTube yet, until they have enough. */
-async function countLikes(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<void> {
-  const waiting = notUploaded(deps.feed, state, options, now);
-  const before = state.likes ?? {};
-  const likes: NonNullable<YoutubeState["likes"]> = {};
-  for (const { id } of waiting) if (before[id]) likes[id] = before[id];
-  state.likes = likes;
-  const due = waiting.filter(({ id }) => {
-    const last = likes[id];
-    return !last || (last.count < options.minLikes && now.getTime() - Date.parse(last.at) >= LIKES_EVERY);
-  });
-  if (due.length === 0) return;
-
-  const problems: string[] = [];
-  for (let i = 0; i < due.length; i += LIKES_AT_ONCE) {
-    await Promise.all(
-      due.slice(i, i + LIKES_AT_ONCE).map(async ({ id, permalink }) => {
-        let count = likes[id]?.count ?? 0;
-        try {
-          count = await deps.likes(permalink);
-        } catch (error) {
-          problems.push(error instanceof Error ? error.message : String(error));
-        }
-        likes[id] = { count, at: now.toISOString() };
-      })
-    );
-  }
-  if (problems.length > 0) deps.log(`Likes not read for ${problems.length} of ${due.length} posts: ${problems[0]}`);
-  if (problems.length < due.length) {
-    state.likesUnread = undefined;
-  } else {
-    const unread = (state.likesUnread ??= { since: now.toISOString() });
-    if (!unread.told && now.getTime() - Date.parse(unread.since) >= LIKES_ALARM) {
-      unread.told = true;
-      await deps.notify("스레드 좋아요 수를 하루째 못 읽어서 유튜브에 새 글이 안 올라가고 있어요.");
-    }
-  }
-  await deps.persist(state);
-}
-
 async function uploadNext(state: YoutubeState, deps: YoutubeDeps, options: YoutubeOptions, now: Date): Promise<number> {
   const queued = nextQueued(state, now);
-  const due = nextPosts(deps.feed, state, options, now);
+  const due = nextPosts(deps.feed, state, options, now, deps.passed);
   if (queued && (urgent(state) || due.length === 0)) return uploadQueued(state, deps, options, now);
   if (due.length === 0) {
     const waiting = notUploaded(deps.feed, state, options, now).length;
-    deps.log(waiting ? `Nothing to upload: ${waiting} posts have fewer than ${options.minLikes} likes.` : "Nothing to upload.");
+    deps.log(waiting ? `Nothing to upload: ${waiting} posts do not have enough likes.` : "Nothing to upload.");
     return 0;
   }
   const channel = await deps.target.channel();

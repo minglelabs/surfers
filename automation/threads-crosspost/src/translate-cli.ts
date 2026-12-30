@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { claudeCli, ClaudeUnavailable } from "./claude-cli.js";
+import { loadCrosspostState, REPO } from "./crosspost-state.js";
 import { loadEnv } from "./env.js";
 import { claudeKoreanTextFinder, createImageTranslator, overlayRedraw } from "./image-text.js";
 import { inHome, installJob, notify, readJson, removeJob, writePrivate } from "./mac-job.js";
@@ -20,7 +21,6 @@ const USAGE = `Usage: pnpm translate <command>
 const exec = promisify(execFile);
 const LABEL = "com.minglelabs.surfers-translate";
 const TITLE = "Surfers 영어 번역";
-const REPO = process.env.CROSSPOST_REPO ?? "minglelabs/surfers";
 const STATE_FILE = inHome("translate-state.json");
 /** How long to wait when Claude does not say when it is back. */
 const PAUSE_MINUTES = 10;
@@ -38,12 +38,7 @@ type WriterState = {
 const log = (message: string) => console.log(`${new Date().toISOString()} ${message}`);
 
 async function loadRequests(): Promise<NonNullable<CrosspostState["translationRequests"]>> {
-  const { stdout } = await exec(
-    "gh",
-    ["api", `repos/${REPO}/contents/state.json?ref=threads-crosspost-state`, "-H", "Accept: application/vnd.github.raw"],
-    { encoding: "utf8", maxBuffer: 100 * 1024 * 1024 }
-  );
-  return (JSON.parse(stdout) as CrosspostState).translationRequests ?? [];
+  return (await loadCrosspostState()).translationRequests ?? [];
 }
 
 async function writer(): Promise<WriterDeps> {
