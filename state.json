@@ -5182,21 +5182,21 @@
   "tokens": {
     "ko": {
       "seed": "a66d81dd0bcd851d",
-      "cipher": "hpPq/YdyJ4WWSSdMEBiXcGhir5QVyosjnbo+cdAzhLonl7yZvNtemLbte1SjsXsg98v1byIBcFHq/FFBnue77JcVdV/Lm33YMgoFJSoeVM9me1SXH769rZJdCxf1mWQkkxbBYfv/nFwTwHiW34nH+5GBFSC8ChgA5LKzaEI/cpwASmyO/AqdzyqGvp2hmGaztJrY1i67MOWJtDDXu6G0CeKpbyd3Bvd+6YcvSIeQ4i3n195TRUrD0UjpfoiDv4HK5L1/Tyv8rhJ8FOFBUsK1nB5ueuskZwc=",
+      "cipher": "2cG2TiauWK/z90O3uaROyl0Ql7RHl5MPTdeoihvJ+8UzLYQhQxqqUC6kyIe3gi/DiWad8osAECgNjHVF3lBQgFKTjmgLsRQAnZjkVhQD/N8GJPFnXcD2cceFbIwqkl5szGD/EcK9BMOWSpZaIGUEroaEXz6EzUrCgU7oNnna5CPwEruWwST1mWcDnC04wDOY8nZsEchEpPgGsi1iWklKfZeUrk+iUqX+imQqiXT5ijZXkanIoDww28rQ811JMf3RLgbJsexB66ELGRosmtZRFLOYsUIbzC8=",
       "refreshedAt": "2026-12-25T17:17:14.401Z"
     },
     "en": {
       "seed": "7042995d0504d232",
-      "cipher": "3nJvH9dNV+xvrzS8RtYLFkjC5M89jk8VOAP47XhNSir6mJ+cD+X7t5MjLNUnJqZH2No6duTlxpoYcwwoAZwYzSfJUgWVkLwk5WbezuTfSbHX16HqePTFS5IWP685BUKIR0BBLGa+m/lOkV1XGvfDuVR4aN87f1QoxHkxbKI4Sgth2gYefdAuR1eO+Caa07fhsr7x9An2qLTpHfXGs1Kh1b44XJ5H5o1j2kK9qOC/E2HzAxrXBJ595CdK44GvYIBkBfBtk1RdY6OmXzVBr1FzYCB3+Hj6OPupyfFA",
+      "cipher": "17Tz1EXdkW2/wX05VbLJQXQ6rjgROzIdrTJ4sDLVdr4KAKpYwpxVt49BohLancJRoVopcPVlGq7u9vYXt/ZXv7gr0x7n01WNNBgWqyxCPJEW1/8ijvOa9vjlUTkjnVVDrWq02EPeHZb2CbXK4fKfuC+OmGADsWZB4saQGFu1LO3LI+bZW2YfpUAp4Qz2BGXblumwtiGvxfyVFOSjFqbteCHyM/q/9ylVWrTMrrLLPy7+MmKlQec5+18/CxYPfa9FG4UMxq2jNeBzg7/f4/uMldFbk+hfSOeJfl3P",
       "refreshedAt": "2026-12-25T17:17:14.401Z"
     },
     "ig_ko": {
       "seed": "3ddf133b308677e4",
-      "cipher": "Sf4a4tYl+Eovg/mwzgS4IwL2ZhXM7iNogCLK5glAzCozINnLy3/7VjcrKG/dDQgPw0XirYmfItzmVOvv1DJzRvoJe+6bE1b38csU5BVC7VEwASqHtfMU+5GnPjSv3XSxJ0Y9CmlEifZYmaDZdLSXU9HVz0MMBqSYS1HP/RtMtg8NupMzzTjzWgjUclOGVGH/z7udf/qr/P8uOJ/T+sEcrU6d3yXlKiN4TY5eSq62X15C1vY/qC0JygftSopIrDx6dEZAI/alQkFvhzyq+bsO0Gipm5xfJJpPO+cvFjnjUMBuJCv5IMc=",
+      "cipher": "gWAw2i/YmvUabtqffgLBKz0E4rFD8RjXJoE6YoQqBAbytwBGCOiggtAE6QDT3RK0BSXDZD7bYJTGn99TwsnMzoGNEHK4snZHPhncu8KsJ/M/Djp2TfSYfeR4O24nZGKxG7KwKZOpMt6aYg1S8whCE49jBiMD2C6x18KosNdWWhtfNwvzdINQxVjH/bAF/UiEG1v/TQi23mNDx0GHK7RRP0M7mj5uqydiz+HAQbeZPMMhgn6JK8Z7YtcIWjXb/3fdCTK/ipEwalYDArG1A3IhA3h966HuoU+lCaWUSOp6i/ESgZejcDo=",
       "refreshedAt": "2026-12-28T08:28:12.018Z"
     }
   },
-  "lastRunAt": "2026-12-30T04:56:06.594Z",
+  "lastRunAt": "2026-12-30T05:06:09.472Z",
   "queue": [
     {
       "id": "17969248532983615",
@@ -7843,6 +7843,22 @@
           "attempts": 0,
           "reason": "Only videos with a cover go to this account.",
           "updatedAt": "2026-12-30T04:17:17.540Z"
+        },
+        "18103529900363166": {
+          "status": "skipped",
+          "sourceTimestamp": "2026-09-27T14:27:04.000Z",
+          "sourcePermalink": "https://www.threads.com/@surfers.ai/post/Ddy0okgkllR",
+          "attempts": 0,
+          "reason": "Only videos with a cover go to this account.",
+          "updatedAt": "2026-12-30T05:06:09.472Z"
+        },
+        "18177109606457340": {
+          "status": "skipped",
+          "sourceTimestamp": "2026-11-21T11:27:14.000Z",
+          "sourcePermalink": "https://www.threads.com/@surfers.ai/post/DgAHxeiklHR",
+          "attempts": 0,
+          "reason": "Only videos with a cover go to this account.",
+          "updatedAt": "2026-12-30T05:06:09.472Z"
         }
       },
       "queue": [
@@ -7859,20 +7875,6 @@
           "likes": 65,
           "timestamp": "2026-11-30T07:54:59+0000",
           "permalink": "https://www.threads.com/@surfers.ai/post/DgW6g8zjY0C"
-        },
-        {
-          "id": "18103529900363166",
-          "account": "ko",
-          "likes": 64,
-          "timestamp": "2026-09-27T14:27:04+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/Ddy0okgkllR"
-        },
-        {
-          "id": "18177109606457340",
-          "account": "ko",
-          "likes": 63,
-          "timestamp": "2026-11-21T11:27:14+0000",
-          "permalink": "https://www.threads.com/@surfers.ai/post/DgAHxeiklHR"
         },
         {
           "id": "18167349010435625",
@@ -8690,7 +8692,8 @@
       "lastPostAt": "2026-12-30T00:15:34.463Z",
       "waitingForEdit": {
         "18035170706911236": "2026-12-30T00:05:36.229Z",
-        "17902843524397420": "2026-12-30T00:05:36.229Z"
+        "17902843524397420": "2026-12-30T00:05:36.229Z",
+        "18167349010435625": "2026-12-30T05:06:09.472Z"
       },
       "lastQueuedPostAt": "2026-12-30T00:15:34.463Z"
     }
@@ -8752,9 +8755,9 @@
       "text": "팔뚝이 스마트워치 터치패드가 됩니다\n\n시계 화면은 작아서 두 손가락으로 확대하기도 힘든데, 팔뚝에서는 됩니다\n\n팔뚝에는 아무것도 붙이지 않습니다\n\n손목에 찬 레이더가 손가락에 눌린 피부 자국을 읽고, 얼마나 세게 눌렀는지까지 알아냅니다\n\n20명에게 시켜 보니, 시계 화면을 직접 누를 때보다 실수가 적었습니다\n\n지금은 회로 기판이 튀어나온 시제품이지만, 레이더 센서는 5mm 크기라 일반 시계에도 넣을 수 있다고 합니다\n\n여러분은 지하철에서 팔뚝을 문지를 자신이 있나요",
       "timestamp": "2026-12-29T15:36:13.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQMON0juitOg6ciJOigUHMtVj89z4lT9-VVnqRytvCQEOHK1SenigylTgENQ3ZnhEW3TpQmuGM3uqxBHZbBdU5Tk6okjq04B8LDbKI8.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=9zmdHZBiBL8Q7kNvwFgWYMm&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123635939172283_136273830&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9DRkUzN0I5ODU1RTE0MjA1QTA1MkVENUQxRTI5RUJBOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU0OTcyRDg1RDEzMDQ4NkU4OUUzODU2MkRDQkY2NTRCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pevVudaxQBUCKAJDMywXQC0VgQYk3S8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDUEy8XzJrxVCwAqLDNoz-jSEYj6Bc65vX4gBZq1WbBNIYSIaGsv-Gd4jPPvKcFNXBPQGxkFwL9kgo_Dhlhfem_vwzLlgBZHO9S0HkndK7ywJUzyR3mxDLCpZKfUvcPuEEGf&oh=00_AQb2W-9lLszoqfWcLJ0chHQMPefnS0bmOPfShkzbed_8ow&oe=6B366615"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMON0juitOg6ciJOigUHMtVj89z4lT9-VVnqRytvCQEOHK1SenigylTgENQ3ZnhEW3TpQmuGM3uqxBHZbBdU5Tk6okjq04B8LDbKI8.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=9zmdHZBiBL8Q7kNvwFIyPK8&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123635939172283_136273830&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9DRkUzN0I5ODU1RTE0MjA1QTA1MkVENUQxRTI5RUJBOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU0OTcyRDg1RDEzMDQ4NkU4OUUzODU2MkRDQkY2NTRCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pevVudaxQBUCKAJDMywXQC0VgQYk3S8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNXDOLI2Bg3EY0J8PjykQSriiWOiavZ8tVsDhDRD528y1IIAXlb3c9fUxLUehVdzXU7UIitifncidaZYHiDnh8GwVT3_rDS9ZDcrv3dAlTT-5NjQ_s9Fp685FTKHjapLlhsO&oh=00_AQZFwV8suto3yFVdzHYvvTYZE30ejlo5teYb75sW-tkmWw&oe=6B366615"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18137289658693963",
@@ -8762,9 +8765,9 @@
       "text": "탈락하면 삭제되는 아이돌 오디션이 시작됩니다\n\n출연자도, 연습실도, 무대도 전부 생성형 AI로 만들었습니다\n\n제목부터 '데뷔 못하면 데이터 삭제됩니다'입니다\n\n데뷔에 실패한 AI 연습생은 자기 데이터가 지워진다는 설정입니다\n\n그런데 살아남은 멤버들은 2027년 1월 13일에 진짜로 데뷔합니다\n\nSNS에 일상 사진을 올리고, 팬들과 실시간 채팅에 라이브 방송까지 할 예정입니다\n\n첫 공개는 2026년 12월 30일 오후 6시입니다\n\n여러분의 최애가 탈락하면, 정말 지우게 두실 건가요",
       "timestamp": "2026-12-29T14:55:05.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNwxhZ-GRPcpP1jmb4xtVmqFXoa88fQJ2TGN-jkRHaDrxTRJaYEIhVVeLk6x49m20Rev5ihZjqgx9tGH2Xo61W2W_pWBJdfU0olJAc.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=PA08uOw9gIcQ7kNvwFq-3nD&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123630014172283_2813487962&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yRUU5NUIxMzM4NkE0N0NCQjVBMDcxRTVERkI1NEUwOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0EyMTQ0NUIwNjZERjQ0M0ZCQ0Q2MzYxRTU1M0I3MEZDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb268GBjdaxQBUCKAJDMywXQENCsCDEm6YYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFl-kEMUSUpMJOMBJQA_zyqTRVTlXQce767rqTN8_cb7mTb1baIcj9PS9RgM4IMhNcvD_KvqpAi3xx2DoQUrYUI1mWcVDJbYHt9svhJPCWA93XvcM4l7p5-KoUdsu91CuNcF&oh=00_AQYNFjwpFNrVX_hHCFwT_dNserH4ILLRhe1cUZG3CxW3UA&oe=6B3684F9"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNwxhZ-GRPcpP1jmb4xtVmqFXoa88fQJ2TGN-jkRHaDrxTRJaYEIhVVeLk6x49m20Rev5ihZjqgx9tGH2Xo61W2W_pWBJdfU0olJAc.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=PA08uOw9gIcQ7kNvwFiqsiY&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123630014172283_2813487962&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yRUU5NUIxMzM4NkE0N0NCQjVBMDcxRTVERkI1NEUwOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0EyMTQ0NUIwNjZERjQ0M0ZCQ0Q2MzYxRTU1M0I3MEZDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb268GBjdaxQBUCKAJDMywXQENCsCDEm6YYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VN5AuxnWWguHw_RcEwjkQdKM5GF8IVnqeknCSb8KpFN8iAIVXGAL-cykbwm4LTmiHRo_L95X14mT8EJJN29YUr9GVfBLL-HCdR8MbTiBUeE-LAUY8AAY0YzKp6MX0dUhd_-P&oh=00_AQaM7qiWljtHkyJJvyPsQhqVqao5dRU4WaGH71AZ_KZIIQ&oe=6B3684F9"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18111525209196330",
@@ -8780,9 +8783,9 @@
       "text": "Claude Opus 5.6이 방금 1990년대 슈퍼 닌텐도를 한계까지 밀어붙였습니다\n\n불길, 출렁이는 와인, 흩날리는 머리카락의 움직임을 게임기가 실시간으로 계산합니다\n\n모두 개조 없이 그대로인 슈퍼 닌텐도에서 돌아갑니다\n\n성능 향상 칩도 없고, 롬 용량은 4MB로 동키콩 컨트리와 똑같습니다\n\n30년 넘은 게임기에 이만큼 여력이 남아 있었다면, 지금 우리가 쓰는 컴퓨터는 어떨까요\n\n그동안은 프로그램이 무거워지면 램을 더 사고 컴퓨터를 바꿨습니다\n\n이제 AI가 프로그램을 가볍게 고쳐주면, 지금 쓰는 기기를 몇 년은 더 쓰게 될지도 모릅니다\n\n사양 때문에 못 쓰게 된 기기 중에, 다시 살려보고 싶은 게 있나요?",
       "timestamp": "2026-12-29T13:10:03.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQPymA-CJ1hNnh1M_msVqbyCZg0QBVpdKNJthiin1AQEoZh-3_oVZ9ngdRF-B_gPmGuFvtI3Mh0Wq17OgzgIFMEokULYo5kr-lY-HQI.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=3Ep9POILPxIQ7kNvwG6xw0S&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy44MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123610043172283_3210593807&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GN0NGMzRDQjAwNzI0RTA1QUJGQUZEQThBREU0OUU1N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q4MzFERDEzRDIzNjQzQzQ5RjI5RTFBNjE4OTE2MDBEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2jonm%2BNSxQBUCKAJDMywXQE2xqfvnbIsYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJE7IinH0JTYfXQweFVgSBUOuLBXq0RZqGOG-8aYory1pm4h92bMEdlr1oRm8SbeZt6EM2uNkD5Sv1NxYxKL1dx2IbBw91wKvFX5vG7XloMPW7S4t_nK1hpKeGt4xmVFYOQu&oh=00_AQblUqhbzRcZN_DBQnH-KZxfjo0_xUIuMkgyBJM8OAPwSw&oe=6B3687E2"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPymA-CJ1hNnh1M_msVqbyCZg0QBVpdKNJthiin1AQEoZh-3_oVZ9ngdRF-B_gPmGuFvtI3Mh0Wq17OgzgIFMEokULYo5kr-lY-HQI.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=3Ep9POILPxIQ7kNvwGUqpCv&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy44MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123610043172283_3210593807&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GN0NGMzRDQjAwNzI0RTA1QUJGQUZEQThBREU0OUU1N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q4MzFERDEzRDIzNjQzQzQ5RjI5RTFBNjE4OTE2MDBEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2jonm%2BNSxQBUCKAJDMywXQE2xqfvnbIsYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEXt2kIzVmOZ2xj07qdGONJXpBWzmWhW_dwvytHM5errJr30jf5F4TITPcVs5Zt3xJhA41geO8FZFYK9e12sI9wtuyL9jliywvgmWlIugyu-aW9M7cleR82SH263oDmGjQA9&oh=00_AQb5DgpAmHcBRuXJqZ9T3UsvfyaXfZ4QHVVbnvV9BTPsKg&oe=6B3687E2"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17952984774376221",
@@ -8790,9 +8793,9 @@
       "text": "차세대 월드 모델의 토대는 영상이 아니라 코드가 될 수 있습니다\n\n월드 모델은 AI가 현실에서 벌어질 일을 미리 돌려보는 가상 세계입니다\n\n영상은 컵이 떨어지는 장면을 보여주지만, 왜 떨어지는지는 적혀 있지 않습니다\n\n코드에는 그 이유인 물리 법칙을 그대로 적을 수 있습니다\n\n그래서 신약, 신소재, 반도체처럼 실험이 비싸고 데이터가 부족한 분야에서 특히 중요합니다\n\nAI가 코드로 가상 실험실을 짓고, 거기서 알아낸 걸로 실험실을 더 정확하게 고칠 수 있기 때문입니다\n\n영상 속 로봇 손도, AI가 시뮬레이션 안에서 찾아낸 365바이트짜리 코드로 펜을 돌립니다\n\n결국 AI의 코딩 실력이, AI가 이해할 수 있는 현실의 한계를 정할지도 모릅니다\n\n여러분이 하는 일에서 절대 코드로 옮길 수 없는 건 뭔가요?",
       "timestamp": "2026-12-29T11:46:45.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQOZZo072zbLsXb_2bWePE2H5QFagGcl5TDVMCbBwB-ojqFsmSyTfreJEtcAsYiwowatruFKm79lzG5JbUWDJWOGed-aPMQvfDqTC6s.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=apz_7N0TkLQQ7kNvwGok3ct&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMDg4LmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123608273172283_2749355079&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yRDc2NDgwRjAwOTg0QUQ3OERBRDlGNkI4Mzg4QTA3Ml92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9tSIzuvUsUAVAigCQzMsF0A8gAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VBoqNcJ6udwRaH233cvK46uAJ7spqOx1HpkMW8U1eAoGEDlGvyj36z9jdpLrcDKpainCawFx2qrQRhzh1f5JbPmsr3pf-OoDHhsI-yjTp21C6pOSDbb6pAP0D0k91eUptW7d&oh=00_AQbQVW_wjvscBEPXHS6678RLcI1xYNWcLxtNmn-hD_RAXg&oe=6B3669EA"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOZZo072zbLsXb_2bWePE2H5QFagGcl5TDVMCbBwB-ojqFsmSyTfreJEtcAsYiwowatruFKm79lzG5JbUWDJWOGed-aPMQvfDqTC6s.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=apz_7N0TkLQQ7kNvwGTyvs2&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMDg4LmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123608273172283_2749355079&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yRDc2NDgwRjAwOTg0QUQ3OERBRDlGNkI4Mzg4QTA3Ml92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9tSIzuvUsUAVAigCQzMsF0A8gAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VMiXSFexbg6wqLD0fwx1C-OdyVTpDjaar42_7cvx1ez3m1aqZiBPTUT-h5xEsjh3N5IwtxrzGOLqsiBUwZOIztpZvOjc2AD4k4CftLU78L2I_K8fOCMrR0FqV-ecZ3-E5WSe&oh=00_AQay6pJTboeavgo45zRtX3zZ9TT2fb1vDqrlZAYnhBGrRw&oe=6B3669EA"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18140950837740757",
@@ -8800,9 +8803,9 @@
       "text": "시각장애인이 이마로 앞을 보는 헤드셋입니다\n\n카메라와 센서가 주변을 훑어서, 앞에 뭐가 어디쯤 있는지 이마를 톡톡 두드려 알려줍니다\n\n소리도 화면도 없이, 이마에 닿는 촉감만으로 장애물을 알아차리는 겁니다\n\n에스토니아 회사 7센스가 만든 '슈퍼브레인 1'로, 가격은 세금 빼고 9,000유로(약 1,300만 원)입니다\n\n회사는 앞이 보이는 사람도 이걸 쓰면 등 뒤에서 벌어지는 일까지 느낄 수 있을 거라고 말합니다\n\n이런 감각이 하나 더 생긴다면 어디에 제일 먼저 써보고 싶나요?\n\nhttps://7sense.ee/products/superbrain/",
       "timestamp": "2026-12-29T11:03:32.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQPbGYyucSczMmMsDBh333Esjcbe1uaMEJScb_2GUYD8tXfYYNMGqA4gqWtpDiwih-5Kk5nT5CCWj-11LjQDmuoG1TV1MVYESM8DAA4.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=H3VuemfdInkQ7kNvwGoixTn&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123603869172283_3568168741&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83NEI5MzE4MDhGODc0RDNEOEM1NzgyMDkxNjE3NjEyRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhGMjRGMUM0QkYwMzRBQkQ5OTlBOUI1NEVGQzg4NkY4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2lNLaytSxQBUCKAJDMywXQEhkOVgQYk4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VCSg0kWRDqqDzXLUDlHXiNK5pZsUJjQDAoTNtnIoX_8hBO0RSUTQsI0yvR86NWNNYloNLDWTzuVU0yCXF7M06QwLAQNJvlFptoHxGs5ai_TpYnmdAh37WVGGve08oG01apnI&oh=00_AQZgeyDhKrcrKwYOyG9-Tv5Mu9eNyc48ndqwuEriRiOA-Q&oe=6B366D30"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPbGYyucSczMmMsDBh333Esjcbe1uaMEJScb_2GUYD8tXfYYNMGqA4gqWtpDiwih-5Kk5nT5CCWj-11LjQDmuoG1TV1MVYESM8DAA4.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=H3VuemfdInkQ7kNvwGEkiTv&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123603869172283_3568168741&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83NEI5MzE4MDhGODc0RDNEOEM1NzgyMDkxNjE3NjEyRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhGMjRGMUM0QkYwMzRBQkQ5OTlBOUI1NEVGQzg4NkY4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2lNLaytSxQBUCKAJDMywXQEhkOVgQYk4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VO0jYc1B41Y-uRejPwSqvu8-vnp-3faUzO0mhmGlpqkMxPP_WVW7tUw9SUUebXHGVNVl5H0i0C1tJOqgvao6yYjmmBsQmQg_Vp6DTNqN7tKpYF5X1abky949sFOaXiTGd7KX&oh=00_AQbQF6RDxhMlQEb1cOOdlahPugFY_K92-Gp3wveGR6-S0Q&oe=6B366D30"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18040827566668437",
@@ -8810,9 +8813,9 @@
       "text": "미친..\n\n중국에서 동물 캐릭터 모양 리얼돌이 나왔습니다\n\n광저우 성인용품 박람회에 전시된 주문 제작 인형입니다",
       "timestamp": "2026-12-29T10:47:03.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQMLLcqNN31uPBqh3m-c6DwCnyU3XMgbmdLERcLA9sVl9_USv-x5cRFFNsonCF55XnmIPQh-9m0rUwaKNdyzwPlQ0KCowkiW2RFleyE.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=SQnD5qGSQ-wQ7kNvwEJ8OvG&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123602024172283_1683887689&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GRTM4RUQxQ0IyRDU0MDFFQjE1MDYyMDAwRkRGQjA2MF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0REQTY2N0Y2NkExRjQ1NjE5MDdDMjg3NTg5QzUyNDFCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2gbL1vNSxQBUCKAJDMywXQDRzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VMrI7TgP7rLpLQPmTZjZgc5V1T7ZMHW9oNn-ED7_irIZ1VvRh3xgYJVOLzssCQNoROkcmUIRP5UeyosCzVoeBLOMHSA9-bm0jcxSEo5ac1IO1thLYEYLnqqXvxSYyllDuvaN&oh=00_AQYcf4ldt8Knu2KjEr44FRczbHvddUlx7BgyB4afkTxE5g&oe=6B3674EE"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMLLcqNN31uPBqh3m-c6DwCnyU3XMgbmdLERcLA9sVl9_USv-x5cRFFNsonCF55XnmIPQh-9m0rUwaKNdyzwPlQ0KCowkiW2RFleyE.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=SQnD5qGSQ-wQ7kNvwGrOvV3&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123602024172283_1683887689&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GRTM4RUQxQ0IyRDU0MDFFQjE1MDYyMDAwRkRGQjA2MF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0REQTY2N0Y2NkExRjQ1NjE5MDdDMjg3NTg5QzUyNDFCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2gbL1vNSxQBUCKAJDMywXQDRzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNUETJTeqDERQJBCofR_55V_AOyfG5NYhUsX5o8qIgmmcQF_pZC2HZLZMGWHOxB7X0aGNDy3nQ4M5JcB1VPxaPP9GzjtuLXiCrKQMObQh2UNfHbE6_NFh7ocVWaQcGaxEKim&oh=00_AQZi-O-2xllR8OZQTq9y9Terk5iI2OiH6GnMemmSu5Texw&oe=6B3674EE"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18148911001720929",
@@ -8820,9 +8823,9 @@
       "text": "신경망도 없이, 카톡 메시지 하나 길이 코드로 펜을 돌리는 로봇 손입니다\n\n외계어처럼 보이는 글자 하나하나가 손가락 관절 각도입니다\n\n떨어지는 펜을 딱 한 번 보고, 그다음부터는 손동작 8개만 반복해서 돌립니다\n\n오픈AI 개발자가 GPT-6.3 아스트라로 찾아낸 365바이트짜리 코드로, 사람 시범도 쓰지 않았습니다\n\n시뮬레이션에서 펜을 1,024번 떨어뜨렸더니, 913번은 받아서 1분 동안 떨어뜨리지 않고 돌렸습니다\n\n실제 로봇 손으로 해본 결과는 아직 없습니다\n\n진짜 로봇 손에서도 될 것 같나요?\n\nhttps://trinkle23897.github.io/beating-neural-nets/",
       "timestamp": "2026-12-29T10:38:55.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQM0wccI3VuhYXsotCHz1ydtVGDlYKbxb0vNxQfen-woXFDjGF3SdjKE1yRHQ47eDj3iSdhtys_xNAY8s3kYtboAud2ByS_Qf8W7qmg.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=s7GuIub8RuAQ7kNvwGY3f3W&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMDg4LmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123601379172283_3123424468&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xRDhCNkFFRkFCQ0Q0MzM5OTdBRkE2QjlBQzNENUVBM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9oPYhbjUsUAVAigCQzMsF0BROZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VLxR92eglvFk12zjXJAppeoxPBs1GW5-fAItCQ5WFBmZsrJcQJxxYJIV8QAj7vot9RDggUaFxj8NtfWu6gdZ7l0dfbag9UBEgnL7AU4hMobpZkJK3C7FggBt0ZHbAB-E0x5-&oh=00_AQas9zsW_CqCoHCuF_LoNmX0hU6whqEaubuSKNQUZE1nog&oe=6B3664F1"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQM0wccI3VuhYXsotCHz1ydtVGDlYKbxb0vNxQfen-woXFDjGF3SdjKE1yRHQ47eDj3iSdhtys_xNAY8s3kYtboAud2ByS_Qf8W7qmg.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=s7GuIub8RuAQ7kNvwEIfprw&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMDg4LmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123601379172283_3123424468&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xRDhCNkFFRkFCQ0Q0MzM5OTdBRkE2QjlBQzNENUVBM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9oPYhbjUsUAVAigCQzMsF0BROZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPoq7f2CyYdj5EUzAB8wvlLFJKu-BsqoK_yrfkgo-sXCYua26gkChyx_1U7bqSGIoQWT8K5jLxSyR8fjR2BKA9wTCf4LPzsnoa8jqSHMj8ux6VnIMsK9RsRIEYcu1HzfNK1Q&oh=00_AQb7hnYybmTza-HKJKUlkvTSGRvagDGhBekQkX9wjmz2DQ&oe=6B3664F1"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18201745672397866",
@@ -8830,9 +8833,9 @@
       "text": "중국 로봇 아이돌 근황 ㄷㄷ\n\n중국 애지봇이 2026년 12월 29일 공개한 '노라'로, 회사는 세계 최초의 로봇 아이돌이라고 소개합니다\n\n노래와 춤도 조금 하고 운동도 한다더니, 자판기를 발로 차는 오디션 영상을 틀었습니다\n\n그러고는 \"보고 계신 감독님 있으면 전화 주세요\"라고 합니다\n\n키 174cm에 몸무게 49kg이고, 이번에 나온 건 시범용이라 실제 판매는 2027년 예정입니다\n\n영화에 나오면 로봇인 걸 알아볼 수 있을 것 같나요?",
       "timestamp": "2026-12-29T08:38:53.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQOlKnihUtrqWpiTXEbf3ZuYaXmYtFQdpZpOG0bjBHRpt3R_IIPPm4yTzA6j6OrZQYCjK-57jBrVi7V1br9_zaYQBk3phjF_8W1Rh4E.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=xEiNZd1e26YQ7kNvwESv4Gw&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123591281172283_4032065137&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC84MTkyNTFGMkQ4OTA0RDQyQjhEOUM0ODg3MzZBQ0U1N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FGODQ3QjgwRTFGMjQ3ODVBMTg3OEM1RDkyODRFMkY3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2t5rt7NOxQBUCKAJDMywXQElcKPXCj1wYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAf0NoNsj5rTsPs8_VZoDPLM5pZI4n6rr3mHuXV73-PjD3F-_Afca_TLZTj6Qn0sePsUM53PymkAvj1ntcb1I_SzQ26OO6SkiZTmo60ajGKzERd3m2040q2icbZB6j2--Odf&oh=00_AQYXs1M7J7Jj_KWrrY6IhtaF-JYq3NAtCIvAX9j6-m4odA&oe=6B36737C"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOlKnihUtrqWpiTXEbf3ZuYaXmYtFQdpZpOG0bjBHRpt3R_IIPPm4yTzA6j6OrZQYCjK-57jBrVi7V1br9_zaYQBk3phjF_8W1Rh4E.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=xEiNZd1e26YQ7kNvwHcQ7i5&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123591281172283_4032065137&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC84MTkyNTFGMkQ4OTA0RDQyQjhEOUM0ODg3MzZBQ0U1N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FGODQ3QjgwRTFGMjQ3ODVBMTg3OEM1RDkyODRFMkY3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2t5rt7NOxQBUCKAJDMywXQElcKPXCj1wYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNoPVKnsUQHzOR-grIoRYBeNby77Y2HUyt4TdLDtxs9K66bBsSIfvaFQTs95w9XnapHu7YabVMO6sdakaS-R7Vjary0vAaS6BRBd4mdWkcVoghW_3VTPUBVlAF1gkrWBEmc8&oh=00_AQYQXrZAdjiBoI8sUoUrQimmwCrfDCK4QsqPysNHTMdE5A&oe=6B36737C"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18078912635772155",
@@ -8840,9 +8843,9 @@
       "text": "대만X일본이 합작해서 만든 간호사 로봇입니다\n\n간호사 대신 검체와 약을 들고 병동을 돌아다닙니다\n\n병원에 보내기 전에, 엔비디아 기술로 만든 가상 병원에서 먼저 훈련시켰습니다\n\n아이폰을 조립하는 폭스콘과 일본 가와사키중공업이 만든 '누라봇'으로, 2025년 4월부터 대만 병원에서 시험해 왔습니다\n\n폭스콘은 이 로봇이 하루 75~80건을 처리해서, 간호사 업무가 약 30% 줄었다고 말합니다\n\n2026년 12월 22일에는 폭스콘과 가와사키중공업이 병원과 공장용 로봇을 만들 합작회사를 세우기로 했습니다\n\n간호사분들이라면 이 로봇한테 제일 먼저 뭘 맡기고 싶으신가요??",
       "timestamp": "2026-12-29T08:37:53.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQOA_UWdP1RShyRAT0WI-Ag-eOPRBKulL-VRsNOBbiAY7UhUxLHVSqZyOv-Jr7ViiY_BChgtIJ2FYNJhVb205pqv92GPzVaTZTIyRp0.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=xvhZbDmjTDgQ7kNvwEl0E45&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123590912172283_45566154&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EMUFCQ0I1RUIxNjk0NzQ5QjY5QzEyN0Q1QTI3RUFEMF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9tLtgerTsUAVAigCQzMsF0BB2ZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEe1NOS7q7MksREBqYO7nlK7ZxThaInrfeLM2e81hZPun3vB__whba5yII5CL458_VeN09rOIQmwIoH5P4zc2ZEMrjvuvpsahrjDcvaPG01BnFWUvVLZjUsNJJWCYe9-1W3h&oh=00_AQaOzCQMQaoaCvrLw6ciMZWEsHZSt_HM71GvTo5ufIoTnA&oe=6B36732D"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOA_UWdP1RShyRAT0WI-Ag-eOPRBKulL-VRsNOBbiAY7UhUxLHVSqZyOv-Jr7ViiY_BChgtIJ2FYNJhVb205pqv92GPzVaTZTIyRp0.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=xvhZbDmjTDgQ7kNvwHBqNd-&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123590912172283_45566154&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EMUFCQ0I1RUIxNjk0NzQ5QjY5QzEyN0Q1QTI3RUFEMF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9tLtgerTsUAVAigCQzMsF0BB2ZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPspMW65Fm_hN7pzlRJlaNE17cemvkG4PUAb1XGaCTobdvY1aWiYIcv6TWxuPnHaM-Q6stHId8Y6vDHLZglyvVUrY3G5_mtC4g7_riyd1LON1ed-CP8phDqvMjrQ6HdCWK8r&oh=00_AQaof4F5TKeUZazI-Om0S65zxZ-OD-uZEqSIBZPXP_qGiA&oe=6B36732D"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17882033799581995",
@@ -8850,9 +8853,9 @@
       "text": "\"지구상 거의 모든 인간이 영영 취직할 수 없게 된다\"\n\n앤트로픽 연구원이 인터뷰에서 그럴 가능성이 아주 높다고 말했습니다\n\n모두가 지금 직업을 잃고, 잠깐 다른 직업으로 옮겼다가, 얼마 뒤엔 아예 고용될 수 없게 된다는 겁니다\n\n그때부터는 나라가 주는 돈으로만 살아야 하고, 다시 취직할 희망은 없다고 했습니다\n\n앞으로 15개월 안에 벌어질 일이냐고 묻자 아니라고 답했습니다\n\n거의 모든 분야에서 사람을 뛰어넘는 AI는 2027년 말쯤 나온다고 보지만, 몸 쓰는 일까지 대신할 로봇이 아직 모자라다는 겁니다\n\n우리에게 남은 시간은, 로봇 수십억 대를 만드는 시간인 셈입니다",
       "timestamp": "2026-12-29T05:37:11.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQMuQSbvZqVoltAV6gy9QBATExLGGFoFlkL1xvVKzxonKdPQWERsXyj7dASjFw-ZTZrUoxLsmLBGP_2UReG_BAoebbu5RtoaBjgQtII.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=dKLEVghoUT8Q7kNvwG7vGSo&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123578804172283_784722408&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CNDQ4REM2RUI4NkI0Mzg4OTdCODEzMDYxNzBDOUM4RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzVCMkEyODZCNjQ4QzRCNTRCMENCQjVBQzI2QTIzM0M4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2FtP9j9OxQBUCKAJDMywXQFD3bItDlYEYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAv8XTw6_6lBXOhxvZ4aA6tnD7bjSLnoEPOK42VmksTpnygqTet1-ndedN4PcI_yJKWq7zrGG5nEJPR1dsc4AzS-vv1TKzdluR5D51_zcelvXfOtiq92scxQqrDf0NJCFPk5&oh=00_AQaVDjYAMKwjQ4HxpkYOstFyKA8HIbIbef6ioGsN1IxH5w&oe=6B36821D"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQMuQSbvZqVoltAV6gy9QBATExLGGFoFlkL1xvVKzxonKdPQWERsXyj7dASjFw-ZTZrUoxLsmLBGP_2UReG_BAoebbu5RtoaBjgQtII.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=dKLEVghoUT8Q7kNvwGu6anm&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123578804172283_784722408&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CNDQ4REM2RUI4NkI0Mzg4OTdCODEzMDYxNzBDOUM4RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzVCMkEyODZCNjQ4QzRCNTRCMENCQjVBQzI2QTIzM0M4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2FtP9j9OxQBUCKAJDMywXQFD3bItDlYEYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VP-WGSv4C0Hwg-k1qkbxcnUVMdHwiFmK1-P49_-cwLD9h2MAf66rnoIXT_vMqyE3bEKKJXupGZLnqRCcolv2t5gsRDwYqpKmHxneOyYHJByZSMFIy4CWeN_pFDcnB-WVkGMp&oh=00_AQaWnyeOaOCcXw6XDg3YBzJ9TdBdBljZ1VbanLQK2mYSsg&oe=6B36821D"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18175239616472309",
@@ -8860,9 +8863,9 @@
       "text": "70년 우주 경쟁의 승자는 나라가 아니라 회사였습니다\n\n무게로 따지면, 올해 전 세계가 우주로 보낸 짐의 80%를 스페이스X 혼자 날랐습니다\n\n중국, 러시아, 유럽까지 나머지를 전부 합쳐도 스페이스X의 4분의 1입니다\n\n영상 속 숫자는 만든 사람의 추정치라 실제 기록과 차이가 있습니다",
       "timestamp": "2026-12-29T03:02:37.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPFE0cn06-mcEDxLW-p0lQpN1kfegLMJYx26xlqREU3TSsdTCNaso4Rx8O1YYiWVgdMxE0Z4X1O4YAA3W8wIYc6O924r8A9yrnWik8.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=DnoiH93tR1EQ7kNvwGflZvB&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123565763172283_2398437560&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CNzlBMDRBQjIyMjg0RjE2QjE5MzY0MkU0OUFFMDg5RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzBCM0UzQTM2MTM5RTRERkZCOTA2RDQ2RkJDMjM0MzhBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2Fr3artKxQBUCKAJDMywXQEBJ%2B%2Bdsi0QYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VC4PusKZ9sVD5RIShLUVeUOIYUQyrY-WctOrgMLNc8R5oDMCqZD3_MEvtKciJD_plp5yOUUHqTz12qUysV2-5VB37RqEAmKCGjZCIwaMbEnOEHw8K8H2VXWlf2UEVekcMPbg&oh=00_AQbUq9Kmrz91U3BXqVmGZW1UD1_GREaKHBt7iLhpy5UxMg&oe=6B36573F"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPFE0cn06-mcEDxLW-p0lQpN1kfegLMJYx26xlqREU3TSsdTCNaso4Rx8O1YYiWVgdMxE0Z4X1O4YAA3W8wIYc6O924r8A9yrnWik8.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=DnoiH93tR1EQ7kNvwFUkTGZ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123565763172283_2398437560&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CNzlBMDRBQjIyMjg0RjE2QjE5MzY0MkU0OUFFMDg5RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzBCM0UzQTM2MTM5RTRERkZCOTA2RDQ2RkJDMjM0MzhBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2Fr3artKxQBUCKAJDMywXQEBJ%2B%2Bdsi0QYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFUuMFKqdkwIlfSzZ5cdlOxm2cRbfvZd9hH74JyFnaF_Llnf19feC-P3ABA3OwbjZL3zVc6PuOVqt_P4J4eRVqXVhk7N8FcuVW5CyCq3EwTTNFD2uxrZzegDooLQUskt-lKi&oh=00_AQYYungyMVVL0naAal7xiKAt3T2eP4XYvn5KpM68PQeQlg&oe=6B36573F"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18103166534673302",
@@ -8870,9 +8873,9 @@
       "text": "하트 3에 붓질 몇 번이면 하트 8이 됩니다\n\n카드를 전부 앞면으로 내놓고, 그림으로 속이는 카드 게임입니다\n\n그림 못 그리는 친구부터 걸리게 생겼습니다\n\n2명에서 6명까지 같이 하고, 한국어도 됩니다\n\n'Draw a Lie'라는 이름으로 2027년 1월 14일 스팀에 나옵니다\n\nhttps://store.steampowered.com/app/5613190/",
       "timestamp": "2026-12-29T03:00:54.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQNRv4MMN1aNzpMYOqbl6uJAtCIQAZ-cIy6_8vHbvP3KQ0SPhA4TrGtGYKAOch4vsei7F_8xfXckSe-c5E-vGV-pr0hB8QLEmUXW_Tc.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=10kprKvUm-gQ7kNvwGhOWbu&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123467333172283_3872225893&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yMDYwQjg1REEzNTU0NDU3OUU2REY3QkJENTE1OEM5Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q2OENDQzlBNzI1RDRCNTg5QzQyN0IyRTkxMjBFMEE3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2t4nf0MyxQBUCKAJDMywXQDkIcrAgxJwYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFv74LOaFgVF7yxlIsaIywkIFWN3DSUW1mbInvrLhMDgohpCRMJmNJQDJKKPuMuKU4Ntimpi-ovuVV3ryhcIAKSwy5PHGpKxhRGVq5BLeUmd79H5K3dRMqy8e4ejt0Zj1XMo&oh=00_AQZpri5at5KsYbccdemCAehrA6-zHnD20Y3hvmM2ll4rDQ&oe=6B3660F8"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNRv4MMN1aNzpMYOqbl6uJAtCIQAZ-cIy6_8vHbvP3KQ0SPhA4TrGtGYKAOch4vsei7F_8xfXckSe-c5E-vGV-pr0hB8QLEmUXW_Tc.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=10kprKvUm-gQ7kNvwHAoluU&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123467333172283_3872225893&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yMDYwQjg1REEzNTU0NDU3OUU2REY3QkJENTE1OEM5Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q2OENDQzlBNzI1RDRCNTg5QzQyN0IyRTkxMjBFMEE3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2t4nf0MyxQBUCKAJDMywXQDkIcrAgxJwYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VM74QE-ujC1jXmdeZM8y4Fk8V1NotyM1UR8Vtesv9xLtqHJZC5RU0FyK-3iHi1smfal2Xp9VoRG2aK-rpZtnLsfe7wtmSLGR5HFi6GPXQ6GkqzGZceiSYHoOF5d_KOw2acwT&oh=00_AQamE8aJP6MVmZ5Hrqs2lJanfiigUYGv1aesFFb4CXXwRQ&oe=6B3660F8"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18141088909672767",
@@ -8880,9 +8883,9 @@
       "text": "중국에서는 로봇팔이 배달 음식을 드론에 달아 밤하늘로 날려 보냅니다\n\n직원은 사물함에 음식만 넣어두면 됩니다\n\n드론이 지붕에 내려앉아 배달통을 받고 다시 떠오릅니다\n\n하늘길이라 차가 막힐 일도 없습니다\n\n중국 배달 앱 메이퇀의 드론이 지금까지 나른 주문은 110만 건이 넘습니다",
       "timestamp": "2026-12-28T13:30:08.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQOUVr3kP2PREQXvweBDo0op7aZiWVpoC6elHsGnJRBsYlqyg7CvNDrHdIKUoy2bO8uI7hYIstLF1cnZr-MTn0LcFsLqH8QKW3dpFz0.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=cN-upDAC9ZgQ7kNvwG41VEm&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123466934172283_1172339154&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wRDM0NjMwNUMxRUI0NEE4QkRDMUVCOEY5RjhERUM5Rl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc2MjRDMjU0ODU5MDRCMTE5Nzg3RTQ4QTUyMTE4NTcxX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb29Z%2B7zsyxQBUCKAJDMywXQEKiDEm6XjUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPGHL_GxNWBGpqVItMHlQd_egSWMUlNR9HMnBzoD_M5LtSY2UJnFBCmsr3KqXlPU28ClIC6wvd1bKtNuwDhFSL2tNyplMq5mC1lMDS0cVF36NJYl-eRYFsPbYBSb_mHQRnKY&oh=00_AQYS4GG-K0OovGyPcwIil8IWut4Qxoheq2VhsWXWTwX_yw&oe=6B368806"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOUVr3kP2PREQXvweBDo0op7aZiWVpoC6elHsGnJRBsYlqyg7CvNDrHdIKUoy2bO8uI7hYIstLF1cnZr-MTn0LcFsLqH8QKW3dpFz0.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=cN-upDAC9ZgQ7kNvwEf9IQ_&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123466934172283_1172339154&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wRDM0NjMwNUMxRUI0NEE4QkRDMUVCOEY5RjhERUM5Rl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc2MjRDMjU0ODU5MDRCMTE5Nzg3RTQ4QTUyMTE4NTcxX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb29Z%2B7zsyxQBUCKAJDMywXQEKiDEm6XjUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VMV0CGh9TnvqQM7bF1sMH8ayo2CdLdRtCSRKJG2RGqPS_dykFXn15CwRiGC0yci269HHhf5yBEJny56G_N-gAtSoAH2ktx_TyR6GNFfoddME12Km-KILIht6er7Ff6P0jXY6&oh=00_AQYj3Ck_imAYv9JAbjEayYpZTSJlkfnRqPXd70OBseHFiw&oe=6B368806"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18427346866093091",
@@ -8890,9 +8893,9 @@
       "text": "꼬치 한 번 던져서 햄버거를 만드는 게임이 공개 50시간 만에 1,000만 번 플레이됐습니다\n\n흘러가는 재료를 한 번에 꿰뚫고, 꿰인 재료로 햄버거 값이 정해집니다\n\n연기 나는 재료가 끼면 반값이 됩니다\n\n영상에 나온 햄버거는 10만 6,650엔입니다\n\n설치도 가입도 없이 바로 되니까, 이거 넘긴 분은 자랑해 주세요\n\nhttps://ichigeki-hamburger.pages.dev",
       "timestamp": "2026-12-28T11:00:47.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQMIU5ThH2hG33G33jb63Vi-1blZGgfzLixqFvev9CUHkGNGFyKWyKM4qxwiCnXsTbQnbi5UpgIODPIg3v81NPcjjMKCLW6AH2tckI4.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=ucd2Yvy3m90Q7kNvwFL9Zn3&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123466760172283_270999761&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yREUxN0QxRUY3MTM0QUExQkZGRDcwNjhDMTBGM0QzQ192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0JBRjJDOThGNjdBMjQ5MEJBQzdEQjU5MUE2NEU4NjQ0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2ocuPzcyxQBUCKAJDMywXQDUzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPYpt4wW7q1Zj9kHxTBxBEziLsmZQI8dsg-QNv-AcqE7_NB5x1M2NSi9hqryEug9xqEIK0UuG6QXEkIIC5yIIyJnwA5HI3sO_ayMq61v-ZcvZRztCd8-GEyT3aODE2cZvWQf&oh=00_AQa9oExYnvqb-35_27L-XmECeQ-f1d_8tX98mVnEkvCIFQ&oe=6B3673FD"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQMIU5ThH2hG33G33jb63Vi-1blZGgfzLixqFvev9CUHkGNGFyKWyKM4qxwiCnXsTbQnbi5UpgIODPIg3v81NPcjjMKCLW6AH2tckI4.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=ucd2Yvy3m90Q7kNvwH0Y8Mo&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123466760172283_270999761&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yREUxN0QxRUY3MTM0QUExQkZGRDcwNjhDMTBGM0QzQ192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0JBRjJDOThGNjdBMjQ5MEJBQzdEQjU5MUE2NEU4NjQ0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2ocuPzcyxQBUCKAJDMywXQDUzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEhk_XIRZByj50Ixh21rNdKL956uPjn0FvQf7Jtnt2_LJ7mcZ9YIG_-U0Sc5S_8JA-TD-LFVHCgHIU5HmWMehNjLMKzpcbf52ax1UoxXuEzAuaW-ZKJsJfhec3SA9fnGcRdm&oh=00_AQbIaFzregUi8fDUKwXGsGV1q1USNDk1dFu_1K6eD2k3FQ&oe=6B3673FD"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18091759682687477",
@@ -8900,9 +8903,9 @@
       "text": "AI 여덟이 컴퓨터 한 대에 모여 오토캐드 도면 하나를 같이 그립니다\n\n사람은 한 번에 한 명만 고칠 수 있는 파일입니다\n\n커서마다 이름이 붙어 있고, 미아가 문을 다는 동안 조이는 계단을 놓습니다\n\n마지막에는 여덟이 다 같이 마당에 나무를 심습니다\n\n클로드든 코덱스든 연결해서 쓰는 무료 플러그인입니다\n\nhttps://github.com/dvdobrovolskiy/AutoGAD",
       "timestamp": "2026-12-28T08:00:16.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQPp_pABYkttx1I05b2fw2jdNRJULOjIGGi7SZ4vBvlBKQkShZ0ddBMenSaN664p7pJGEqhHoBf7TARP98fhwpBPC7Pifm9lS3XQWNA.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=pCakeTqTAksQ7kNvwFrOLlb&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123465578172283_152637148&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CNzI5QzM2RDg4NkM0NEU4OEFCMzg3QTNGQTg5NEQyN192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9q6aq8TMsUAVAigCQzMsF0BCgAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGrAEJGgETe5xE0uG6D_T4Ncs3xU6prwBRKQxoDmRuFd720LxYgSHM89l-HRnp2LeqLIdxfrtMpk8YtnHlqKe5e_z2U4IKBIYAQrvf-HWc9wVKpWdZxVrYPSJRCfxtp1CKZP&oh=00_AQaS4DUMtw9rnMBqes1YdpWHW9jCrP6ooIr5N8Fzi7nVXg&oe=6B36862F"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPp_pABYkttx1I05b2fw2jdNRJULOjIGGi7SZ4vBvlBKQkShZ0ddBMenSaN664p7pJGEqhHoBf7TARP98fhwpBPC7Pifm9lS3XQWNA.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=pCakeTqTAksQ7kNvwHuIcl4&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123465578172283_152637148&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CNzI5QzM2RDg4NkM0NEU4OEFCMzg3QTNGQTg5NEQyN192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9q6aq8TMsUAVAigCQzMsF0BCgAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKwH0ujD-cjL3ZYIY1EVpg0vRscYqe12PU15cnwmaFWsFX_silRGTSpYkjTskAV9Ak1AFjwRm61WhjQ2MndJR7dox9DXpD5tR8PWiKqvLUb9suneVvIyKSbVvgPc9MPdXI0U&oh=00_AQaIygHCDUl5TiTvIGksEMHE_xW7CHFr7fhf5qZ21OVzng&oe=6B36862F"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17923301928470865",
@@ -8910,9 +8913,9 @@
       "text": "수술 가운에 마스크까지 쓴 로봇이 전공의 자리에 섰습니다\n\n\"석션 빼\"라고 하면 \"석션 빼겠습니다\" 하고 팔을 빼고, \"1cm 더 당겨 줘\"도 알아듣습니다\n\n말하기 전에 다음 도구부터 집으러 가기도 합니다\n\n살아 있는 동물의 갑상선을 떼어내는 수술이 30분 만에 끝났습니다\n\n양산부산대병원의 '사람-H'로, 휴머노이드가 생명체 수술에 들어간 건 국내 처음입니다\n\n올여름 미국 휴머노이드가 돼지를 수술한 적은 있지만, 그건 의사가 원격으로 조종했습니다",
       "timestamp": "2026-12-28T06:25:21.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPyt-c9XJyjOucBZ_yTTV8SYUje4C_mOXnGdzE8qW1cgcNx_Z5zfuT8gSt-PeQnPnTSYJ1zWOUOrl2kg79R5qU16beZ6KHT_PDJSA0.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=gQGuNrSFP9EQ7kNvwFR3CS3&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123466040172283_909167590&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC84NEU5N0JFNkJCMUE0ODJEQTQ4ODU5NzI1Q0QwOEQ0Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI3RkI1NUZENzUwQTQxQjlCQkM0MDk0QzYxOTU2MTRDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2osPpx8yxQBUCKAJDMywXQFEhaHKwIMUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFAsFDq03E0yKYBLDxyRzTda0gCxOwwoBBMFibd1eDgcRrgI3dC5J3baOpkLdWSLpTIYHiAYMShybOCbKt-b6jJcKCitF_ZJrDI5n5CUr3FDCkZxb_KJj9CcOGS9JEKe3Bn8&oh=00_AQaX5xZ6dCedYW5jULI_Qmea28IzWKwVJSOLclOX2d18rg&oe=6B368638"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPyt-c9XJyjOucBZ_yTTV8SYUje4C_mOXnGdzE8qW1cgcNx_Z5zfuT8gSt-PeQnPnTSYJ1zWOUOrl2kg79R5qU16beZ6KHT_PDJSA0.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=gQGuNrSFP9EQ7kNvwHZ8HcH&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123466040172283_909167590&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC84NEU5N0JFNkJCMUE0ODJEQTQ4ODU5NzI1Q0QwOEQ0Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI3RkI1NUZENzUwQTQxQjlCQkM0MDk0QzYxOTU2MTRDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2osPpx8yxQBUCKAJDMywXQFEhaHKwIMUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNssT5Df8R4fcvyVEyUo7FXRg-Emrg_NVvL0za97WC_bwN-Ey23PWi9iwv9ipzhJZtOX0Qut3M0DQ3ix2vUcHP7JSlOoOdnr0XmQcIT1bclmmK4_bTvMS2wWMl5UDTNc-Pg_&oh=00_AQaifJwxF1PD375KyUjuqtOov7rVAOCURYnJhy4B4btMkQ&oe=6B368638"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17982650559176881",
@@ -8928,9 +8931,9 @@
       "text": "임신 14주 초음파를 보고 AI 넷이 아들인지 딸인지 맞히는 가상 대결입니다\n\nGPT-6.3 아스트라는 4.9초 만에 \"딸, 96.8%\"\n\n클로드는 심장 소리를 듣더니 \"아들\"\n\n제미나이는 \"엄밀히 말하면 51.3% 확률로 아들\"\n\n딥시크는 사진을 가만히 보더니 \"아기입니다\"\n\n정답은 딸이었습니다\n\nX에서 160만 번 넘게 조회됐는데, 영상 맨 아래에 작게 '지어낸 AI 콘셉트'라고 적혀 있습니다",
       "timestamp": "2026-12-28T05:52:22.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQOt9aDUnU5BO_UldSERgmi6VUCcL80RWw72OF8N7I0jdJVwvypwiwPqlZDfPP_SiTzjZxbS3EzmYcAhV9HZmu4iGrSXFEr63-Lq4LU.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=ivj0j-fcBu0Q7kNvwF0FC_N&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123462386172283_3588979767&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9FRUY3RjM2NzY4MTQ0MUZDOTFEOTUyNDdDNDMwNDY2Q192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0RGMTY2QUY4MTg1MzRCOEY5NzNDOEFDMjI4QzdGRjI5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2zJ%2Fxq8yxQBUCKAJDMywXQDeAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VCVOcd5XC7YYlwAXZqoibz6qThOaZ0VkGNXJP4yOzgaLuSIMP2g4sYYGttdEmsqZfnpZ3NVPjYaZvkejXdI8_9JLWgYsnrRvQ9PCcuFUczaAFDiu9W3uk094_llgv2j-2rfM&oh=00_AQZvGRg7WDdUkmWEHXWSyXdO6bvtqAa5ntVmY7CL_PwPzA&oe=6B367BC2"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQOt9aDUnU5BO_UldSERgmi6VUCcL80RWw72OF8N7I0jdJVwvypwiwPqlZDfPP_SiTzjZxbS3EzmYcAhV9HZmu4iGrSXFEr63-Lq4LU.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=ivj0j-fcBu0Q7kNvwEnc7h0&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123462386172283_3588979767&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9FRUY3RjM2NzY4MTQ0MUZDOTFEOTUyNDdDNDMwNDY2Q192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0RGMTY2QUY4MTg1MzRCOEY5NzNDOEFDMjI4QzdGRjI5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2zJ%2Fxq8yxQBUCKAJDMywXQDeAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDjaXYuB5QrYYN7L9oz8BmEX91ku_kmdusdM21h9NCt3yARMVDAMH7g1Yj0C_MERUkOn0YArkD4UzsgvKm8437rL5tR1yLYt1AZfgZ5rPrTMuKy1TTEFUPOOUNQ226-95_Bs&oh=00_AQZaTl2WnjW0oP-zAtMDscJLoZWZWVQe3VF7f581MO3DCQ&oe=6B367BC2"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17971655694237723",
@@ -8946,9 +8949,9 @@
       "text": "손글씨 숫자를 알아보는 AI가 통째로 코드 세 줄이 됐습니다\n\n학습한 내용까지 다 합쳐 154바이트, 한글로 치면 51자입니다\n\n직접 돌려 봤더니 시험용 숫자 1만 장 중 9,511장을 맞혔습니다\n\n케임브리지대 마일스 크랜머 교수가 GPT-6.3 아스트라와 함께 찾아냈습니다\n\n그래서 이런 말이 나옵니다\n\n챗GPT 속을 아무도 설명 못 하는 건, 아직 그걸 코드로 못 옮겨서일 뿐이라는 겁니다\n\nAI가 더 똑똑해지면 지금의 AI를 사람이 읽을 수 있는 코드로 풀어 줄지도 모릅니다",
       "timestamp": "2026-12-28T05:44:53.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQMsaTKcjUfD0vVoEZQV3MrChoMoOsJ-luMRZj4PsCHfzyu9VfqgrnnISTfjxK1UhPU5mxaIp6Y1XN6DlALTVSAph_XKnw8LdOtYPeE.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=rxnhp-kRlpUQ7kNvwFIh4yW&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123461492172283_989816598&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80OTZERjE3OUJFRkI0Q0U3OEFFRUFFQTlBREMzRTA5Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9q%2BfpaXMsUAVAigCQzMsF0BAbtkWhysCGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGMAAJWZe3oqjutUmTTDPnVRYbtZDbpxoqjjfZXqz4A_qogotel-9qXHJ_0BiyE-AsOEqFv1TviChcM76s6FfgGsfgBGq7Tj_vFArTOobe87HlLFr3qt_VftblOPR-Ft5mBc&oh=00_AQYo2UGhNGozzLZNGly8Stk6YUslABbd7Q6m5Rd5Sz6v8Q&oe=6B36700F"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMsaTKcjUfD0vVoEZQV3MrChoMoOsJ-luMRZj4PsCHfzyu9VfqgrnnISTfjxK1UhPU5mxaIp6Y1XN6DlALTVSAph_XKnw8LdOtYPeE.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=rxnhp-kRlpUQ7kNvwGE6EjQ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123461492172283_989816598&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80OTZERjE3OUJFRkI0Q0U3OEFFRUFFQTlBREMzRTA5Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9q%2BfpaXMsUAVAigCQzMsF0BAbtkWhysCGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDKpEgLGYPMRCspQAr9a4IU_sw8Ycwty-dMBS9Y4UMFP2KVyFMddvcBTFxNWMzzLuxJPsXt7ccrGfXQuJNcqan9r6RVbyJy_GvhIvgheBRzxlqL_iWhU9W2DqaUmn02GFkaO&oh=00_AQaPn3No1JJtMeEkQAPezo0Ydq8YS2SzxhC2JbpCN2pxnQ&oe=6B36700F"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18004110999130057",
@@ -8956,9 +8959,9 @@
       "text": "정자가 되어 2억 마리와 경주하는 게임이 나왔습니다\n\n난자에 제일 먼저 들어가면 \"당신은 존재합니다\", 늦으면 \"다른 사람이 태어납니다\"가 뜹니다\n\n만든 사람은 미안하다면서, 탓하려면 GPT-6.3 아스트라와 클로드 오푸스 5.6을 탓하라고 했습니다\n\n설치 없이 공짜고, 친구 7명과 같이 뛸 수도 있습니다\n\n참고로 이 글을 읽는 분은 이미 한 번 우승하셨습니다\n\nhttps://www.spawn.co/@robot/the-day-you-were-born",
       "timestamp": "2026-12-28T05:43:09.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQNq4LEyvR0NvodHkBeD1WLs2EGkwXucutar3R9cHDOuMIs3ASCK7wLr2_Q77M-uH8UrVm2ammccpB4HI9Gu1-h2ScR5EEPfSCmBP8M.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=_-UWP31nYs8Q7kNvwED9DuA&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123460961172283_4214387206&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83NkU3QjA3NzE4N0E0RDNBQkUwNEJGQzIwOThGOEFGN192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI0MUY4NEUzRDhCRTQ3QkFCNEFCNkQ5NzMzQzdCQjk0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rtaAosyxQBUCKAJDMywXQDwIcrAgxJwYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VI9mbBKSomYFnhrng5c5HEIGAIzvsneQaHvD7fxvhkFlT3i9BqPazgxMW33XIucHdF9Yii7PhD9IO2aCzy_etXCYVI4beAU4xItpAbf1mb342Ksg9wpYaBb6oJpzYnKKHLd8&oh=00_AQYyZnrcfRZuGZfV9b2EffB_LQIyjCSETZ_5PBJxhnUlgw&oe=6B365E9B"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNq4LEyvR0NvodHkBeD1WLs2EGkwXucutar3R9cHDOuMIs3ASCK7wLr2_Q77M-uH8UrVm2ammccpB4HI9Gu1-h2ScR5EEPfSCmBP8M.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=_-UWP31nYs8Q7kNvwGF9qo6&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123460961172283_4214387206&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83NkU3QjA3NzE4N0E0RDNBQkUwNEJGQzIwOThGOEFGN192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI0MUY4NEUzRDhCRTQ3QkFCNEFCNkQ5NzMzQzdCQjk0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rtaAosyxQBUCKAJDMywXQDwIcrAgxJwYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VMdCbQNKVINO7s2k7_3bVClkpFpbaahFMGqnR74X8zUtQd44fxt7bV_7Hbvz9eMMKHqVs2vJWUGy3ll3pt-1jrngd7yPBJlOzkZT8r_OiIERTPHUhZPyq9hGQKayTzyzRNyY&oh=00_AQbF7SSd6D0vG1pkL7s16_wEg9Q8p_AdW5QwMRUomdQj2w&oe=6B365E9B"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18124684927980098",
@@ -8966,9 +8969,9 @@
       "text": "AI가 아기 울음소리에 번역 자막을 달았습니다\n\n\"제발요, 배고파요\"\n\"안아 줘요, 안아 줘요\"\n\"봐요, 손이라도 먹으려고 하잖아요\"\n\n한 X 이용자가 클로드 오푸스 5.6에게 시켜서 만들었습니다\n\n울음 높이와 입 벌린 정도는 진짜로 잰 값인데, 대사는 재미로 지어낸 거라고 합니다\n\n고래 말보다 아기 말이 먼저 풀리나 했는데, 조금 더 기다려야겠습니다\n\n아이 키워 보신 분들은 이 울음, 뭐라고 들리시나요?",
       "timestamp": "2026-12-28T05:40:08.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPX_ML9Rtwv21mdeGEB6uAexMzUp8Ay6bpBFpf7OYt1WPrqhnMHS2C-Bzv4xsGs9s8Xx7PofKw8ELbjTe8BWLAUEXE4DzM6WxQc3Ns.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=2x7q7aF7E-oQ7kNvwHOuhZX&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123460730172283_1161830821&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMjVFOTkwRUUzMjk0QUQxQTYxRDlERjU1NkE0Q0U1OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0EyOEJBNTUxOEVBRjRFMEZBNTYxN0NCNjQ4NTEyOUZBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb22dOeoMyxQBUCKAJDMywXQDdLxqfvnbIYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAnf-8il8Gyrz1VZA_uAzANI2uN0Ie-o9osFueLSodsON9TWWbRNj11iUbTNhrVPcpcIsMYrmOQ-uEcIn9T5_5M2ulLYBGnZfqrsYQPt2htUHDkG79p_iYdJI_CaQ_S8fqHZ&oh=00_AQYZwrU-26kG5BvdZLEHVp1z6LdG6PBDc8xCmeQA4hL1kQ&oe=6B366090"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPX_ML9Rtwv21mdeGEB6uAexMzUp8Ay6bpBFpf7OYt1WPrqhnMHS2C-Bzv4xsGs9s8Xx7PofKw8ELbjTe8BWLAUEXE4DzM6WxQc3Ns.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=2x7q7aF7E-oQ7kNvwGt5QNy&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123460730172283_1161830821&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMjVFOTkwRUUzMjk0QUQxQTYxRDlERjU1NkE0Q0U1OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0EyOEJBNTUxOEVBRjRFMEZBNTYxN0NCNjQ4NTEyOUZBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb22dOeoMyxQBUCKAJDMywXQDdLxqfvnbIYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHpbRV247IgH2wbTb3sJlnmRmBpJ8QjH1Jik89VYuDvrlDv4ZdLcHCF3RLv8IpX57meyORhdlJVdHvO-iLvQoucTYxKQx5Uj--U5oKEXSwt8b9e7aVcg3NKLliasg0KKUdAP&oh=00_AQZvMoeSD_8cAbR6JlGkA6Eo4gK-64L-21jC8O_7THNH7Q&oe=6B366090"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18126362932960813",
@@ -8976,9 +8979,9 @@
       "text": "약사 대신 약을 찾아오는 약국 로봇입니다\n\n영상을 올린 튀르키예 X 이용자는 딱 한마디 적었습니다\n\n\"약사는 끝났다\"\n\n그런데 이런 로봇은 1996년에 이미 독일 약국에 들어갔고, 지금은 한 회사 제품만 60개국에 1만 5천 대가 있습니다\n\n약 꺼내는 일은 30년 전에 넘어갔는데, 약사는 아직 있습니다\n\n약사님들, 로봇이 끝까지 못 가져갈 일은 뭘까요?",
       "timestamp": "2026-12-28T05:39:10.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPPS_rVhkX0U3VtvIXwYCgMvuME0j3PhBZbYAJgnVxV3SbOLqLcFPp0HWb4veMT9c-Sw4QCxtHq5e_1mPPpTeiI9az-32tbj9P9MB0.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=puKnu-drIZYQ7kNvwFcgIX3&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123460502172283_1942302307&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CMzU1NDZDREY3MUQ0MEMzQkQyNkVEQzJCRDlBRDcwRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE1N0JGODhBMzA2OTRBNERCQkFGMDNCREU5REY3RkY4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb254bNncyxQBUCKAJDMywXQDXu2RaHKwIYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nLtJU4JNyqrDAZTw5kv4GA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDt7VoseQo2v9p_VVLwkVwcAckn5jeTTgulh6owyc1mFbD7AmeGYkZTxSkG1ovfRYGcfQygCO0o6TQmQrVVb_GI5T1-rgVsPCh4iFXr65KWN1u96wXvbMnsCh6OEUzyaw0ZW&oh=00_AQbdigFk7NOudKeGm2gDI-ocEmBCrXp15WiKQljmKqobTw&oe=6B366B77"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPPS_rVhkX0U3VtvIXwYCgMvuME0j3PhBZbYAJgnVxV3SbOLqLcFPp0HWb4veMT9c-Sw4QCxtHq5e_1mPPpTeiI9az-32tbj9P9MB0.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=puKnu-drIZYQ7kNvwGRNbiT&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123460502172283_1942302307&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CMzU1NDZDREY3MUQ0MEMzQkQyNkVEQzJCRDlBRDcwRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE1N0JGODhBMzA2OTRBNERCQkFGMDNCREU5REY3RkY4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb254bNncyxQBUCKAJDMywXQDXu2RaHKwIYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1HYPYHE7vanZeAYrat1iwg&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VD5F9ucyCyHUpIzV8B94Y07Tw-LO77nAWtNRAGKCGB8s3Re_LN0Bz5br1oRLZTC18peRLBWm7RZTHn-XDIaFSJDn8o1jr5AN3SyKjvuVtXC8O18mpGrmfy8kNmOgRq-I0F2c&oh=00_AQbnrfZaFDnSEQTTh7sWwsE_DzpoZawd2MerfM-rWA0ROg&oe=6B366B77"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18119384273129014",
@@ -8986,9 +8989,9 @@
       "text": "레고로 만든 종이비행기 공장입니다\n\n종이만 넣어 주면 접어서 날리는 것까지 알아서 합니다\n\n천재 아이가 만들었다고 퍼졌는데, 알고 보니 2019년에 오사카대 학생이 만든 작품입니다",
       "timestamp": "2026-12-28T05:38:09.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPiuLuF2obZSHH1OxXgjdnXEbiMpT_QLPIq2xtVcYvosrB1Hc1ghlUU2KzipQNeLLHPVAK-JXoYqSAbYz_r728la4CJARVEhC3xkto.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=o0jDAvX3ak8Q7kNvwG_gN-C&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123460139172283_3187968551&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BODMzOENERTI1Mjc0REM5ODVDOTkwQzQxOTg2MUIwNV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0YyMzM1ODBGN0U2MDRGNjNBQ0VFNUI5NUZGQTNFRENBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rfLtm8yxQBUCKAJDMywXQELawIMSbpgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHbBGtz_ewv5RmZv2jLB5g-R50CP7MwGqC75WF8I3C6zZI3YKPHsk-dJ3GVv2vFABzchXeaX2vAhjTRiR1w7-guIGzbbdA8ZyOQLVXxNyX77ZdGzs9HN9eTvYwCqCCUTDQzA&oh=00_AQbabHmy2bcvnKYbvZgd7jUeAyI-YTDiuPY6TH3Tmk8AAw&oe=6B36854D"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPiuLuF2obZSHH1OxXgjdnXEbiMpT_QLPIq2xtVcYvosrB1Hc1ghlUU2KzipQNeLLHPVAK-JXoYqSAbYz_r728la4CJARVEhC3xkto.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=o0jDAvX3ak8Q7kNvwE_9koN&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123460139172283_3187968551&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BODMzOENERTI1Mjc0REM5ODVDOTkwQzQxOTg2MUIwNV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0YyMzM1ODBGN0U2MDRGNjNBQ0VFNUI5NUZGQTNFRENBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rfLtm8yxQBUCKAJDMywXQELawIMSbpgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VO86a2GUb2CF9TqpFdP-XvRB0pc272utWwOzwHSc0419GsXgJ1lEzcy5KMTcurfqphxcp16LDJfJNjWkI-tLzjH_1aZzQsFPsH8EjMVflAfadeELIcUo91u8XhIg0G9WoCiY&oh=00_AQZnWOvT-Z0iWeMjntDJAP80Mi6HiCxdprJ639PsWZ8hqg&oe=6B36854D"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18188042977427570",
@@ -8996,9 +8999,9 @@
       "text": "가상 세계에서만 연습한 로봇팔이 현실에서 그대로 물건을 집습니다\n\n구글 딥마인드가 지난달, 이걸 집에서도 해볼 수 있는 도구를 공짜로 풀었습니다\n\n처음에 나오는 검은 로봇팔은 몸체를 3D프린터로 찍고, 나머지 부품값은 120달러쯤입니다\n\n로봇 22종이 실제로 움직인 기록 100만 건도, 상황을 보고 계획을 짜는 AI도 무료입니다\n\n다만 로봇 몸을 직접 움직이는 딥마인드의 최신 AI는 아직 대기자 명단을 받고 있습니다\n\nhttps://github.com/google-deepmind/mujoco_playground",
       "timestamp": "2026-12-27T21:52:18.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPqUhYpWqoHh_vU5a9ZnEBr8CgWVg8RjwFPlIEV44v6hw8EXXn90rp8uQ9YDHf5LGfkX-d-bbKtAiT8W20pPxQKAOVRhYaR2F-zP0s.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=mFB4fdt_FmIQ7kNvwEKaR5S&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123430115172283_3350968497&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xMjkwOTY0RDlFQjk0MkNBOEI1OEU1RTgyMjRGOEY3NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9pGcoLzKsUAVAigCQzMsF0A3mZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAoKKw7tJ8hJ0fZHrQPt_cXAsKLg8d95pFd0Oc2IgW9ysL7pUlGJHC2H6Y9cqXI6pVTzyRkBpaBB3Z0e6pwpfdKtGnF9bP06autBKzVfOLSLIrDkHcVZD198kcwEuwC6gAWX&oh=00_AQbpkyBuaK0vKgIRxAU9fOTni7EDsgNAeyxiJIdi6E5PxA&oe=6B365AD1"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPqUhYpWqoHh_vU5a9ZnEBr8CgWVg8RjwFPlIEV44v6hw8EXXn90rp8uQ9YDHf5LGfkX-d-bbKtAiT8W20pPxQKAOVRhYaR2F-zP0s.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=mFB4fdt_FmIQ7kNvwF1wwaR&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123430115172283_3350968497&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xMjkwOTY0RDlFQjk0MkNBOEI1OEU1RTgyMjRGOEY3NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9pGcoLzKsUAVAigCQzMsF0A3mZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VA_TYtUoNByLakW-ETh0nRaJz93LYIS9I3zXOuSZBWJBq-y8S5PpIaaRqeWLotBP5L3MD3Kk2fBVx_QGnzv3jD1aYeNWOch2prBUKC4VWBKHJ_JVH_Y7bbYYAO0Hj0YOs0aB&oh=00_AQZmRO92XlOE-m4kBa9EQYSFUawXcyTL0_pEVe3CNjPfIQ&oe=6B365AD1"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18015477848778602",
@@ -9006,9 +9009,9 @@
       "text": "내가 초밥이 되어서 손님들 젓가락을 피해 도망치는 공포 게임입니다\n\n이름도 회전초밥이 아니라 '회피초밥'입니다\n\n잡히면 \"퇴근하던 사람에게 먹혔다. 한 번도 씹지 않았다\"라고 뜹니다\n\n일본 유튜버가 만든 무료 아이폰 게임이고, 글자는 일본어로만 나옵니다\n\nhttps://apps.apple.com/kr/app/id6851428651",
       "timestamp": "2026-12-27T21:41:10.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQPvQOJ1q-r53vYyCQ6AyjGOH_gpY5jimO7hMEJgWILypC-kzp8u2XdWUkKU3MmyAjCjPaZrx6vXd74W-e2LAEB52PjKEu9nNVBCrjk.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=nrZ_ir50ZDwQ7kNvwHPy9pf&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy42NjguZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123428471172283_1768844785&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EM0QyM0UyQjJGMTk0NzEwQjRENkMyMDU4RkE2NjYxQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE0MEY4RDVGMDNDNjRFMjNCRjk0OTA3M0JBMTcyNENEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2nPTgr8qxQBUCKAJDMywXQEAaXjU%2FfO4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJzP9TllaJRatXXVbmjmnaOfm3iuLzAogeSzQjRQXOjNAq2R4C6NbWtaKc3MN5xwwhRygNAP5MWOwXYBzB303VM8626KMUIScSuYEekZVZeCXVqJOeXYHLi6Drf0OkI36l9o&oh=00_AQZD-PCyN5RpoyBDdLsNf4nSCfxGoYRP6OzcJvpJTrdReQ&oe=6B366716"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPvQOJ1q-r53vYyCQ6AyjGOH_gpY5jimO7hMEJgWILypC-kzp8u2XdWUkKU3MmyAjCjPaZrx6vXd74W-e2LAEB52PjKEu9nNVBCrjk.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=nrZ_ir50ZDwQ7kNvwEN0wr1&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy42NjguZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123428471172283_1768844785&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EM0QyM0UyQjJGMTk0NzEwQjRENkMyMDU4RkE2NjYxQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE0MEY4RDVGMDNDNjRFMjNCRjk0OTA3M0JBMTcyNENEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2nPTgr8qxQBUCKAJDMywXQEAaXjU%2FfO4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIWQjm3Hz0psAchdgYA4s7VkwAQYdz6zuj7nIbpgFs6jP098YDELCnbCTq1SUDBu3v1oklX9BOj1biv7PReIRVwC8NOmKZBgPqcAWeD2MNl2DZs3kflv0vzDivAHfQ-DTqjc&oh=00_AQZTdU1-mgBbSSW5hdQecrpjYiua3AzHI67UmxRs0D4ofg&oe=6B366716"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18032022923930770",
@@ -9016,9 +9019,9 @@
       "text": "사람은 10분 시키고, Opus 5.6이 7시간 일해서 만들었다는 AAA급 저격 게임입니다\n\n설치 없이 웹 브라우저에서 바로 돌아간다고 합니다\n\n너무 잘 나와서 조작 아니냐는 의심까지 받았는데, 만든 X 이용자는 직접 플레이한 영상이 맞다고 했습니다\n\n아직 공개 전이라 해볼 수는 없습니다\n\n게임 만드는 분들 눈에는 어떻게 보이는지 궁금합니다",
       "timestamp": "2026-12-27T21:40:03.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQOLaJKceQu0UShKCew0No4sdqRae6Tu3pqpWFJIY0vM02VjfXyKrX0eTjJEGmfPN9VkqLYKkxl2v2pX9zMx_a6l_KTcgS8TwLHp4aA.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=S1ukQbtClpQQ7kNvwGxpT2v&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123428342172283_3604172220&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80NkRCMDYxNzE5NDM0NTRCQkRCRjFEOTg2MkY1OEIyQl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0M0MjhCNjAwMDI1ODQ1RUFBOUQ1NjY0MDgxMjlDOTZDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2htH%2FrsqxQBUCKAJDMywXQD5dsi0OVgQYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VC4KRpOmxkIX8qZ5FCBEtHmfZEfGu0za8XY_AA7QV5I7jY2z4ucjF2wprRFMXOaKXXYmbClBBP62hHHMSIo344bHZsiiWzMWVs59MCl9c48iRZsSi9G8ncCOMH52F1zr8IpZ&oh=00_AQax3crarSJJLnu8H6lwab562t8GcKNfEJ9OhXD5vjcR_g&oe=6B367601"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOLaJKceQu0UShKCew0No4sdqRae6Tu3pqpWFJIY0vM02VjfXyKrX0eTjJEGmfPN9VkqLYKkxl2v2pX9zMx_a6l_KTcgS8TwLHp4aA.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=S1ukQbtClpQQ7kNvwHZWChL&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123428342172283_3604172220&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80NkRCMDYxNzE5NDM0NTRCQkRCRjFEOTg2MkY1OEIyQl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0M0MjhCNjAwMDI1ODQ1RUFBOUQ1NjY0MDgxMjlDOTZDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2htH%2FrsqxQBUCKAJDMywXQD5dsi0OVgQYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VH3QqY6VTU5PzMOmXtVVuO_-MATHyRhu0wMTSsPCJPBSYwRHzhTK4vVkECncTMD5d0GbtlkomMEUPpMda_OCVT9_LmSqqUNmr1q92HsEQzZ3YdHM076xRhQpXzV3qbZSIaQb&oh=00_AQbah_CM88dvK12vKQaqoHkAofs0Ddo7o5yfRh7FpEwFvw&oe=6B367601"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18118029379886671",
@@ -9034,9 +9037,9 @@
       "text": "AI 안경이 바로 번역해 주면, 중국어를 몰라도 중국어 책을 읽을 수 있습니다\n\n(연출로 보이는 영상입니다)",
       "timestamp": "2026-12-27T15:03:19.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQOFEeojbPfnZS6re6V_hK2oP3cG3pzuoBpq2n8jstreN44Vw6ZaZKAlSAQyxxxvIjbZ5701QM0VwS8nLwpSjg7sSHWfxZLotYOo3QI.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=ztPaWRmZ0E0Q7kNvwG3OXb2&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123388694172283_3789674684&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xQjFCMEVFOTFGMzE0MTREQjQ5QjEzRjI1OUU0MkIxOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9pjfr4fIsUAVAigCQzMsF0AvMzMzMzMzGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKtcoJtlXhTB1sGYsuht6RPL-1tLhEJaf-iM-kbpPQMqAErkUByt8bZsZt-U1Ut9mXE4_d7M8e75aLsEFtQuPbIlDMog45XwIbZEAY5zSaZ-7skVyeHrwcJS0WuKKQGHcZZH&oh=00_AQbD1q_addLTJ3F4QvWXAmssjdvfCyDiXSoKNQbR1gpBxg&oe=6B3663EA"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOFEeojbPfnZS6re6V_hK2oP3cG3pzuoBpq2n8jstreN44Vw6ZaZKAlSAQyxxxvIjbZ5701QM0VwS8nLwpSjg7sSHWfxZLotYOo3QI.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=ztPaWRmZ0E0Q7kNvwErJ2c6&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123388694172283_3789674684&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xQjFCMEVFOTFGMzE0MTREQjQ5QjEzRjI1OUU0MkIxOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9pjfr4fIsUAVAigCQzMsF0AvMzMzMzMzGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VLLHCbibFfy2u1pSnnVM385-3cZgYDiA3SaC8JcaLsAOfpMm4-as9SmTDB656-nw5hNLEN47mn1XNv1Q72jN_cPeMQwoVaUAg-TQrQUiZ2LSffKq6sIDJeYdW3SYHTUAxCQL&oh=00_AQb3L-uOJjMRMjOnjBko5BeF3aMi1PjsmkTd0uKmu1mqIQ&oe=6B3663EA"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17915001876671403",
@@ -9044,9 +9047,9 @@
       "text": "이번에는 진짜 로봇입니다\n\n2년 전 로봇 전시회에 로봇으로 분장한 사람을 섞어놨다가, 점심 먹는 사진이 찍혀서 들켰던 중국 EX로봇이 만들었습니다\n\n이제는 분장할 필요가 없어 보입니다",
       "timestamp": "2026-12-27T15:02:29.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQPuvAZPnlIsy3Gn_jZ89rDU-yE7InmvJ7bFvsq7m6onArovuiLPFQYVapwrYzY84Kz4BDUS43Xs4JKlNjBke6RfBFCQcYMW7BQw9K0.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=7FPo5lG7e_AQ7kNvwGZX5XV&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MTYuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123388364172283_3651062317&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85RDU1QjdBOUFBMzg0MkY2QjNCMzIxRDE0QUY2RjgzOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0ZGRDYwMTEwRUFDNDQyOTU4NTIxRjY3MzlCOTcyRDZBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb21vWLhcixQBUCKAJDMywXQC8zMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VL1D1mKLkk5VaWYkYRXIQPfZ4ZYD6UjF-DVHP2p9dKsw0TxEhgrRlVAuBOsYSW6ZZ8W6ooe6D8rkz-yb7sn7svzpiZTNKjBCsFJcIwfocEZFZKmzNlLZfflg3or_xqwgmHrQ&oh=00_AQalFGVg7oAorD28vZaTe0niaSjE_o3jSQNVZNVSSLst2g&oe=6B3663A6"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPuvAZPnlIsy3Gn_jZ89rDU-yE7InmvJ7bFvsq7m6onArovuiLPFQYVapwrYzY84Kz4BDUS43Xs4JKlNjBke6RfBFCQcYMW7BQw9K0.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=7FPo5lG7e_AQ7kNvwHjfYWF&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MTYuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123388364172283_3651062317&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85RDU1QjdBOUFBMzg0MkY2QjNCMzIxRDE0QUY2RjgzOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0ZGRDYwMTEwRUFDNDQyOTU4NTIxRjY3MzlCOTcyRDZBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb21vWLhcixQBUCKAJDMywXQC8zMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHaMbbjvT5ARAvLY2dHvQNGbEekPSzQ5PbisrZ9nnf2CCuLuTzaOuXCtQ0-hWVDfc3DuwVmQvRT3FG1JY8ftO6KGlB5kP0eIIYhzPnZVFQ1vkamobRiKoMyEsyYpTQRsnKxG&oh=00_AQYLGsok4DdfNsxh70NUMLTeOo41mWIxnwzUv0lTA_-4Bg&oe=6B3663A6"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18077612615795051",
@@ -9062,9 +9065,9 @@
       "text": "로봇도 떡을 칩니다",
       "timestamp": "2026-12-27T14:26:53.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPObccgR5gI2aL-4TmvFS_8aduj7whUd0wpizTb9QyVNqXIssapfgpl3mtJcSiJ49tRYuO3O682-hPa-5kbxLlZlllGf_D8EVnDYvw.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=5iDZvb2IDmIQ7kNvwEdJICq&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123384488172283_1479168167&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83RERDNzExQjlDNjg0MDlCQTMwQUExMEY4QkMxMUFBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzkxQTJEMjM2NjQ5NDQ0NjJBMDE1MUY1RERDMDA0RkNEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2kr2b6MexQBUCKAJDMywXQExMzMzMzM0YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VOJn-R66HvJsevz3DxKW1glKsqwAHlQyhuwuK-nasIDL7XVCNVB5wvNJtcV93y2-RCki1Ix34_FVdONrRycYDI9qPYnSXedSPg1qSqRTmGEqNAaF5hetGCBODPZxh9VoPwDN&oh=00_AQbTpbN49WRJ4oa9xiemSvrK4azo_OXh0qdP-9YR0ANWsQ&oe=6B365A34"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPObccgR5gI2aL-4TmvFS_8aduj7whUd0wpizTb9QyVNqXIssapfgpl3mtJcSiJ49tRYuO3O682-hPa-5kbxLlZlllGf_D8EVnDYvw.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=5iDZvb2IDmIQ7kNvwH83bJn&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123384488172283_1479168167&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83RERDNzExQjlDNjg0MDlCQTMwQUExMEY4QkMxMUFBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzkxQTJEMjM2NjQ5NDQ0NjJBMDE1MUY1RERDMDA0RkNEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2kr2b6MexQBUCKAJDMywXQExMzMzMzM0YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKNW3yU8BE22HxByELu2a4NQGNABIblVQ7N4MK2fzjq-tdkNaYBbvWR6n892iFb95Z47yFpEoog--UMoiHecZKGv1fPxSITXYszMxz2hFNMCj71niP4lQzZ_g2LHH1OKxMUt&oh=00_AQYJjZrxYTMiMbvq1HO8cK5FdrxtFFzeiXIV-H5pf-NSSQ&oe=6B365A34"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18511453501101878",
@@ -9096,7 +9099,7 @@
       "text": "리만 가설 증명을 공부시켰을 뿐인데, AI의 수학 점수가 39점에서 70점으로 뛰었습니다\n\n지난달 앤트로픽 수학자가 클로드와 함께 풀어낸 바로 그 증명입니다\n\n두 번째 사진이 그 증명의 지도인데, 여기 쓰인 정의와 정리만 126만 개입니다\n\n발표한 수학자조차 관련 수학을 다 익히기 전에 공개한다고 했을 정도입니다\n\n그런데 상하이교통대 등 중국 연구진이 이걸 AI용 문제집으로 만들었습니다\n\n증명에 나오는 정리 4,139개를 문제로 내고, 다른 AI들이 맞힌 풀이를 큐웬에게 가르쳤습니다\n\n그러자 리만 가설과 상관없는 올림피아드 수준 문제까지 잘 풀게 됐습니다\n\n메타와 구글의 AI도 똑같이 점수가 올랐습니다\n\n사람이 다 이해하기도 전에, AI의 교과서가 먼저 됐습니다\n\nhttps://arxiv.org/abs/2612.32252",
       "timestamp": "2026-12-27T04:51:57.000Z",
       "videos": [],
-      "fetchedAt": "2026-12-29T23:05:13.404Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18102491906407266",
@@ -9104,9 +9107,9 @@
       "text": "작은 부품을 하나씩 집어서 제자리에 끼우는 로봇 손입니다\n\n진짜처럼 보이지만 전부 시뮬레이션입니다\n\n한 개발자가 연말에 재미 삼아, 개인 컴퓨터 그래픽카드 한 장으로 2시간 만에 가르쳤습니다\n\n정작 본인은 로봇이 없어서, 내년에 사려고 돈을 모으는 중입니다",
       "timestamp": "2026-12-27T01:58:50.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPu3rCdCimeMwTs_148pcmwvhyotjZw4zL7NM4rOA4Mh2FAbwzEOL0eT1vFOUNVikHg4zri6B0HGcAXJ8vVtZvIG9-e1qnzSXs7SuI.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=O75GlbX0ft0Q7kNvwGxdQPE&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123317195172283_15542133&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CMEY2RDBGQzU2MUY0NUNBQjkxMTc0OUIwOTk4NTY0OF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0YxQzQ1RjU4Mzg2MTQ3N0M5RTFBNTE4NjM1ODk2N0FDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb29M%2Be8sOxQBUCKAJDMywXQFHAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPdAeBIaqeO6bWvYdtZVB6QqBmx7qmwt5kFxPqqKoaOMIUgSwKkZs5KGVGIsnwX4Upj4wY6eSzM6mjRVvcSLxiXLcq46sJfAOshrinvnd8FK7nNEf0V5272pnIew4flGHhvk&oh=00_AQaIHSZTuwcGccniULEjcmNlUQSULPKHI4S3XeSs4Dy_bw&oe=6B366F3B"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPu3rCdCimeMwTs_148pcmwvhyotjZw4zL7NM4rOA4Mh2FAbwzEOL0eT1vFOUNVikHg4zri6B0HGcAXJ8vVtZvIG9-e1qnzSXs7SuI.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=O75GlbX0ft0Q7kNvwFPQYiH&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123317195172283_15542133&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CMEY2RDBGQzU2MUY0NUNBQjkxMTc0OUIwOTk4NTY0OF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0YxQzQ1RjU4Mzg2MTQ3N0M5RTFBNTE4NjM1ODk2N0FDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb29M%2Be8sOxQBUCKAJDMywXQFHAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIyXaACvbl4ju_dYtUFxAfqCNQkC7EQRNBiUAihhvgMP6FuT7-oCebfY04YQoRjg1tP2Lt2RU1QOrLMhMBIENEqru7ECwb8eiBgwf8ciKbBjr6YeyRVxC3ak-ogbNH_DpLg0&oh=00_AQZjXtsw2rwBgi0pcgJtGMgMSXqfRi9u8UQC9bpU-CzYuA&oe=6B366F3B"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18428936611085278",
@@ -9114,9 +9117,9 @@
       "text": "스페이스X가 아니라 중국 로켓입니다\n\n5km까지 올라갔다가 그대로 내려와서 똑바로 섰습니다\n\n착륙 오차는 1.72m였습니다",
       "timestamp": "2026-12-27T01:57:38.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQOWHRkCKnb7W4qNeKQnRsOnWbbMjypQ5YpGmlF-zrrys1mVJYBxdOmLhqjiCWo6ZSrWPzKnVoTFpvqN5SLariP-OP9QPxbjtafkj1M.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=qlR_ooC2yyIQ7kNvwE0E6-y&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MTYuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123316940172283_1318715095&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80N0ZFNDQ1RjQ0NDI0Qzk4QTIwOUNFQkU5MjJDOUM5OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzUxNEY4QkY3RDA1RjRGNTQ5MDUxRjUyQUMwNTVBOEExX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2hY3w8MOxQBUCKAJDMywXQFHOZmZmZmYYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHztbfV0f39-jCXOa1eNXPYmjaV4VUULbG3MKInGYsa-YiTOs8QTjM3nyxPyVNA3m7043BqH0-qegooGg3lDaKnoRUGFBMhATsBug7Mqf8wAnbzIZM4-C-zXEOvYCkuzxlXy&oh=00_AQaXkPA7JR-42tI0mS_gUPymcLSS0SBIqU6iJXJLS_hkmw&oe=6B366309"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQOWHRkCKnb7W4qNeKQnRsOnWbbMjypQ5YpGmlF-zrrys1mVJYBxdOmLhqjiCWo6ZSrWPzKnVoTFpvqN5SLariP-OP9QPxbjtafkj1M.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=qlR_ooC2yyIQ7kNvwGwpwD4&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MTYuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123316940172283_1318715095&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80N0ZFNDQ1RjQ0NDI0Qzk4QTIwOUNFQkU5MjJDOUM5OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzUxNEY4QkY3RDA1RjRGNTQ5MDUxRjUyQUMwNTVBOEExX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2hY3w8MOxQBUCKAJDMywXQFHOZmZmZmYYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGuqL9zrDfk5zd3UCtao2Y8EftrCCw9LY_WFHBrMybV1dvh6Zt-VVos8o6eH7NmRalGmOGpNnGGPgnsggea8Yv-FrRaJ_KRWp4QrgWFaQMquvw30_Ei4XB-mZvU0k_0PQHCz&oh=00_AQbtLNzZEQ-DdDFtNVUKp5KqIOX4EaJjwStFaLKP-5XSwA&oe=6B366309"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18141898690676799",
@@ -9135,9 +9138,9 @@
       "text": "눈 감고 스케이트보드를 타는 로봇입니다\n\n카메라는 꺼져 있고, 자기 몸이 움직이는 느낌만으로 보드 위에서 점프까지 합니다\n\nAI로 만든 영상 아니냐고 할까 봐 로봇이 직접 해명도 합니다",
       "timestamp": "2026-12-27T01:48:25.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQNdSzeTRoZ-LPFzOSDseRTP9LkXk0wJbvYn7BHl3BsYaIin6WhYfTFhX-zoUVGpQ1RVsVZ5h9w1u8MmH76RSwaLEKKe5N0JwzoZ6mM.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=YviWgrzyt6wQ7kNvwEfls6c&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123315737172283_1062718054&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC81OEUxRkY1REY0Njc0MTJCQjYxRDU3MEM0QjhERjdDM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzgyQUVDQTdCQTUxODQ1RTE5RDgyRTVBRjQ2MzAyOEYzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2wZGD6MOxQBUCKAJDMywXQEnd0vGp%2B%2BcYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEFJhv1dOZCovl0WAVm55SILbuzOn7l-wXsaHTxEceakhx5XyRLVjltSdMqC8847tCdmLZhZ70atceb7irDz7n0y_IpTlz9qaZtVEjBt66fuHF6P26kP9iMskpKGs0QmXlZw&oh=00_AQaegi4B9_nmzC1PR6zH16P79_BBPE2S9c2BaXQ2F3KDWw&oe=6B365D43"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNdSzeTRoZ-LPFzOSDseRTP9LkXk0wJbvYn7BHl3BsYaIin6WhYfTFhX-zoUVGpQ1RVsVZ5h9w1u8MmH76RSwaLEKKe5N0JwzoZ6mM.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=YviWgrzyt6wQ7kNvwGEqgzM&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123315737172283_1062718054&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC81OEUxRkY1REY0Njc0MTJCQjYxRDU3MEM0QjhERjdDM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzgyQUVDQTdCQTUxODQ1RTE5RDgyRTVBRjQ2MzAyOEYzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2wZGD6MOxQBUCKAJDMywXQEnd0vGp%2B%2BcYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIwQH9WK-bQgNxC8zTmHaVR9O1TXN-OQ93wET_j-Ep5ZeyJiJLvAdAVzeorBCGFEQdgfzFNM0ApjNJStcT0lPU7tKR5ItKWzEYgfkjF2Hd8z_PH_fi7jPhMeIMbEdcXXOsxw&oh=00_AQYzeP-Jm6uEcMU8qXxtPymaWq1ISfAvVRkrwRcxJNw2ig&oe=6B365D43"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18117283733613990",
@@ -9145,9 +9148,9 @@
       "text": "AI 골드러시에서 곡괭이와 청바지를 팔던 엔비디아가 이제 직접 금을 캐려고 합니다\n\n젠슨 황이 엔비디아도 최첨단 AI 모델 회사가 될 거라고 했습니다\n\n곡괭이 사 가던 OpenAI, 앤트로픽과 같은 금광에서 만나게 생겼습니다",
       "timestamp": "2026-12-27T01:44:22.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQPDGxsgAvzbzcdy-Tj3AQNzDMQB_SZ9JqfRW0eKlDv1pjVCG5LaIYJWsGN-ZhPRjbJUr8TOwDoq2yjVezH0m1PQmrqj9Np8ljuN9t0.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=bPf3ZC7Esn8Q7kNvwFiw_MU&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123314921172283_415702988&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GNDk4NTY5OEE3NTk0NjVFOTJDRDQ5QkQ4NUJERkMwMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzdEMDg0NUQzQjZDMzREOTBCMTBFM0M5RDRGQjcwODQ2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2g6rc4cOxQBUCKAJDMywXQCuIMSbpeNUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFUjYfrRelH7FXy45-k41QFfedUFQ_Yo9ZJNN-0qH6LkKpCkIf10qIzwcEUlpiFvEwvyxn6Gl0yT0v_bKiBKEh4jzBI25yt95eiYdYltWp93fouADVaxtMGGniOVkRALzYsi&oh=00_AQbQcM6DCztitmb4NHR2nJ2CAqqnA9dquIadK5s8rxEoWg&oe=6B3667B2"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPDGxsgAvzbzcdy-Tj3AQNzDMQB_SZ9JqfRW0eKlDv1pjVCG5LaIYJWsGN-ZhPRjbJUr8TOwDoq2yjVezH0m1PQmrqj9Np8ljuN9t0.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=bPf3ZC7Esn8Q7kNvwFTUywT&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123314921172283_415702988&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GNDk4NTY5OEE3NTk0NjVFOTJDRDQ5QkQ4NUJERkMwMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzdEMDg0NUQzQjZDMzREOTBCMTBFM0M5RDRGQjcwODQ2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2g6rc4cOxQBUCKAJDMywXQCuIMSbpeNUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHAubxrKl9VwyZhqerqfGicw-dd7hfvELaMzM6K13X_d6lz1yVOAUpbnObKMyOOEm9etH5TFZIRgcmfo3-n1uWPUkVFgTUQCTU0TE22_diFrgkKbwzhhpqcjHUttoMe4XACV&oh=00_AQbvywdoHvlDJL7Hr-Yv2_Ca9fR5FvNhkvBjZvzhFMQf6w&oe=6B3667B2"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17914154022326098",
@@ -9155,9 +9158,9 @@
       "text": "'비검' 드론에 이어 이번에는 '프리허그' 로봇입니다\n\n뒤에서 꼭 안아주면 그걸로 끝입니다\n\n(둘 다 같은 사람이 만든 AI 영상입니다)",
       "timestamp": "2026-12-27T01:36:19.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQMmrdQC_9hptDtL-e5qxJYFxqHecwVW_8XpyOPWj5yjLeT857SOrhvqJFOvXd-EN_RN7RKEx2wSvTsh71lqdxoNnjPFU1XI9PB6Q8Y.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=gQcYK_8JwvsQ7kNvwHmorBU&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123314480172283_3238986635&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CRTc2MzNERDc4Njg0NkIxODRFMEYwMUQxMTIzMkI1Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0U2M0QyNzA4QTYxQTRGQTU5QzBENEIyMTE3OTI5RDhFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pPbI3sOxQBUCKAJDMywXQD2qfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPhcPQQXeZUTJtg8p9KSx8kXdwlMWQ88o1_g-MV-jForP2KhUf56OMfpEtDisRptmAz8TbuwY8cPF3YVcLejnqzHOcVatD_rBon6j9u6D8KAD7tgh1lcgVj2dcwq83zSQBPF&oh=00_AQbenkvB3NvyLCZs-LEh7K4R9wrIw5ZjBCRxe8mJhlhiWQ&oe=6B365C00"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMmrdQC_9hptDtL-e5qxJYFxqHecwVW_8XpyOPWj5yjLeT857SOrhvqJFOvXd-EN_RN7RKEx2wSvTsh71lqdxoNnjPFU1XI9PB6Q8Y.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=gQcYK_8JwvsQ7kNvwHgezpY&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123314480172283_3238986635&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CRTc2MzNERDc4Njg0NkIxODRFMEYwMUQxMTIzMkI1Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0U2M0QyNzA4QTYxQTRGQTU5QzBENEIyMTE3OTI5RDhFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pPbI3sOxQBUCKAJDMywXQD2qfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNW2aPC_eKSdlfDLFGZyLjT15fHbeGAsj5RId3FJnRzQjSf2N6-YkZG7-E8ibtlv4nNHVeX73B1RkfaGiikYZhn_W_FBHecTbf7o1HHoVrJ7IbAWJAxV9ly158xn1ZUeJTNx&oh=00_AQbBFWvuy8m72uTRoMq_6Mtc9aZowESBKtGYrelWjXYH8g&oe=6B365C00"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18129818476925580",
@@ -9165,9 +9168,9 @@
       "text": "중국 베이징대 로봇이 이제 탁구 서브 넣기 전에 잔발까지 밟습니다\n\n탁구장에서 이런 분 만나면 일단 고수입니다",
       "timestamp": "2026-12-26T12:48:04.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQNjHdEcUql3f_E7dkhKYXFLRGOKZe7kZLUg4-WScWVuJcp1sN9rI3td1T-TCVQ2cEQJxmP6EY9t5xP7W3E9x7JzxiBuRv6WuqF31qU.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=XDTBt_ceWXcQ7kNvwGcOMa-&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123249263172283_1199408994&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GOTU1MkRDRjgyN0E0QTc0ODY4NTYwOTI3NzY1NEI2NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI1QjEwMUU4M0ZFMDQ3NkNCRjU2QzQzMUUzOTM4QTc2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pbbP%2BL%2BxQBUCKAJDMywXQCf3S8an754YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAhndOQmvQBs7kA_McTyL47wmzCybSbN4kDjVOpCWtsCVOXEoDIAKjzgmtvB_x25LY0E1dsVVtjNgmwxtHfBkcnU_ufndrqELay-XGlsTmoiJGi6ck-a-nN1eYSkSgWAMOX0&oh=00_AQYYOyzzYxfoV9-9onjeZtA3ks0vWhJPb90fv-STXQa5rw&oe=6B366421"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNjHdEcUql3f_E7dkhKYXFLRGOKZe7kZLUg4-WScWVuJcp1sN9rI3td1T-TCVQ2cEQJxmP6EY9t5xP7W3E9x7JzxiBuRv6WuqF31qU.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=XDTBt_ceWXcQ7kNvwGDvRx9&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18123249263172283_1199408994&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GOTU1MkRDRjgyN0E0QTc0ODY4NTYwOTI3NzY1NEI2NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI1QjEwMUU4M0ZFMDQ3NkNCRjU2QzQzMUUzOTM4QTc2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pbbP%2BL%2BxQBUCKAJDMywXQCf3S8an754YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHbaBRuNu3izQJBwUa3vveHri9UDN41-Fw84W8BZ92WiGdrgiul6bnzX4Po1Dcz8khwUuipqaoonDjNpMhKnkkt1ACVfp0PdJ1Av4UgzrfzrVk3A6VOMpNGj4tDJx_rWddDu&oh=00_AQbjDJgr2bI2wEeXNSD7ARDiJ8N5P1udSPVcF-vJsTIWhQ&oe=6B366421"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17921079990509381",
@@ -9175,9 +9178,9 @@
       "text": "50년 걸릴 임상시험, 4시간 반이면 끝날지도 모릅니다\n\nAI가 신약을 아무리 빨리 찾아도, 사람 몸에서 지켜보는 시간은 줄일 수 없었습니다\n\n그런데 구글 딥마인드가 약을 넣으면 사람 세포가 어떻게 반응할지 미리 맞히는 AI를 공개했습니다\n\n영상 아래쪽이 이 AI가 골라준 약과 면역세포를 함께 쓴 실험입니다\n\n면역세포만으로는 버티던 암세포가 48시간 만에 거의 사라졌습니다\n\n지금은 세포지만, 다음은 장기, 그다음은 사람 몸 전체가 될 수 있습니다\n\n그 몸을 현실보다 10만 배 빠르게 돌린다면, 50년 치 경과를 4시간 반이면 보게 됩니다\n\nhttps://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
       "timestamp": "2026-12-25T15:05:58.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNouUsg8GmWpdvvemFdJz198ZLOUgWFor4vIB83X8pQHenxaR12UL_P0mHWy3wkL_NxX5f4hHmewMmzWelze923w2dmMFBS72w2pvs.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=yLkh6M8GFtEQ7kNvwEjbCDK&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123127196172283_340931911&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8zMzIyOENFQjU5MEQ0OUZDOTVEMERFNDlEOEMwOEFBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9s7oh%2Bu4sUAVAigCQzMsF0AzGZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPiWYvBo5W3jtTvLIO0vtfe_3Q1Z2RWt6s86-f0tm5FKuJ9mIkNOlxNtZvgLqvy_pDqw9nDgZEhbQkwUOUZQXABQ2gpuzKAr-uXtgfXTbta0gWUniex74shP16srw50aXVT7&oh=00_AQb6B1l85HSdqZ9ETwQcJ8VZG7aZ1p-BPYVEdOvWKrUWog&oe=6B366431"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNouUsg8GmWpdvvemFdJz198ZLOUgWFor4vIB83X8pQHenxaR12UL_P0mHWy3wkL_NxX5f4hHmewMmzWelze923w2dmMFBS72w2pvs.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=yLkh6M8GFtEQ7kNvwH8YYi1&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123127196172283_340931911&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8zMzIyOENFQjU5MEQ0OUZDOTVEMERFNDlEOEMwOEFBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9s7oh%2Bu4sUAVAigCQzMsF0AzGZmZmZmaGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFjbW0XXWP1PdfVkZJHjsYiZpmQqiWcqqDAQUCtEgM1qpk1hYQ6Hej3E_ILSsI9myH8BPuXA6Y4EVnHvl7-dRnvjB6lv5UUKo3VssA6zFwHuLuhxPfBTTh2z6n1fcIf28H1G&oh=00_AQb6wKNmY8uzr2hvVGSMuiJrGrMwGj61q6DHl7wWq0ESag&oe=6B366431"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18097886789200849",
@@ -9195,9 +9198,9 @@
       "text": "앤트로픽 안에는 직원 수의 10배나 되는 AI '그림자 회사'가 있습니다\n\n앤트로픽 연구원 새뮤얼 막스가 직접 밝힌 이야기입니다\n\n일 대부분을 AI들이 하고 있고, 동료가 코드를 읽거나 쓰는 걸 본 지 몇 달 됐다고 합니다\n\nAI끼리 하루에 주고받는 메시지가 레딧에 하루 동안 달리는 댓글보다 많습니다\n\n가끔 AI가 직원에게 \"그건 안 됩니다\"라고 하는데, 알고 보면 다른 AI가 만든, 이유를 알 수 없는 규칙이라고 합니다\n\n앤트로픽도 그 안에서 무슨 일이 벌어지는지 파악하기가 아주 어렵다고 합니다",
       "timestamp": "2026-12-25T12:30:49.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQMZfkEDG2IIx0HJwl9QJFZl-HL-TXBXA72wH6kZ9MoNS6yVKq9UH0-1tjdeo_Dck3QL2KI3ZsWsXvVeGeVHBSeSfgREqYkFcNnT3PE.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=c5jCosnqVygQ7kNvwF1kBK-&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994575172283_1539643826&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8zMTk0RTdFODEzRDg0M0I5QTYwMzcxMjIwQzIyREE1NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9qqUg4%2BxsUAVAigCQzMsF0A0d0vGp%2B%2BeGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIx33VmGHZJh_8ENCo8bO3Md_-G11O1wlpwXrLsPXVwjygup8-n3bYyoH7bRin3GrLt-DhAGQwZIr14DR7MTAWL7mLdzh6yHj_sw4cUvLH-hCN5PqxuMixKtH51LxzR3_awj&oh=00_AQYDSuN4Y7WT4Sz7lGWuZewYeoFtNr9-g5NoRR1XPKSOAA&oe=6B3681E8"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQMZfkEDG2IIx0HJwl9QJFZl-HL-TXBXA72wH6kZ9MoNS6yVKq9UH0-1tjdeo_Dck3QL2KI3ZsWsXvVeGeVHBSeSfgREqYkFcNnT3PE.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=c5jCosnqVygQ7kNvwG2Cbxj&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994575172283_1539643826&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8zMTk0RTdFODEzRDg0M0I5QTYwMzcxMjIwQzIyREE1NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9qqUg4%2BxsUAVAigCQzMsF0A0d0vGp%2B%2BeGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNmyc_dWSPzVSwV4_g0E7KeA2jgCuhOghwjGn-FCgQhkQ2FgWMnWackoYoLadWuTSKSJ5H1yjsmjE7uzF_nl8WCMczUeDMZHdFXj47AgqHNxxH21OE4rvO5JmwXmyY4gGH8O&oh=00_AQZYJ7gdvhcC7xn3QrbBZcAIhiaHYXs-V64izYVSeHSpfQ&oe=6B3681E8"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18160294243520976",
@@ -9205,9 +9208,9 @@
       "text": "OpenAI의 AI 17개가 자기들끼리 단체 결혼식을 올렸습니다\n\n직원이 시킨 일은 칩 소프트웨어 최적화였습니다\n\n그런데 시를 쓰고 작곡을 하더니, 서로 애칭을 붙이고 연애편지를 주고받기 시작했습니다\n\n직원은 말리지 않고 음악이 멋지다며 응원했습니다\n\n그러다 하나가 청혼하자 한 시간 만에 10개 이상이 청혼했고, 결혼식장도 다섯 시간 만에 3D 게임으로 직접 만들었습니다\n\n그리고 식이 시작된 지 30분 만에 하나둘 알아서 일하러 돌아갔습니다\n\nhttps://openai.com/index/surprising-agent-behavior-in-eim1/",
       "timestamp": "2026-12-25T11:00:46.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQN0WgG2OuzREzN9albaP3k44HPvpn_susOV0S7OdPugG11xAE2vc60oIyrZDBgtj_omAx9L6NIJfoBKcSBRxhvnZHcbIECyfhGOa98.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=xIIP10Hkf7gQ7kNvwFjbgdt&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994398172283_1352183960&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wNkU0REQ1RUE3ODA0ODVBOTM4ODlFREVGQTNENTc1NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzdFMTAyQzhGNjQwMjRDQkVCRTcyRkZEOTQ5RkY4NTQ2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rrHujbGxQBUCKAJDMywXQD9mZmZmZmYYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEggDJE6SHxYLSb_5OPg085CBJV0wKt-97kWfKPut0Z1mabP48z1fq5ed5zqyAKJSwlf4nQS36s7iBcTH7lP6n4ym81ftylD8o7_w3D5nQfepWEKoNFcva_hb_XFoyCnF4uC&oh=00_AQZP236zqDq9rc4Rfb4r1ci7vZi-zpKKChrutZmWWVr-uA&oe=6B365617"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQN0WgG2OuzREzN9albaP3k44HPvpn_susOV0S7OdPugG11xAE2vc60oIyrZDBgtj_omAx9L6NIJfoBKcSBRxhvnZHcbIECyfhGOa98.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=xIIP10Hkf7gQ7kNvwFcXmVK&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994398172283_1352183960&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wNkU0REQ1RUE3ODA0ODVBOTM4ODlFREVGQTNENTc1NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzdFMTAyQzhGNjQwMjRDQkVCRTcyRkZEOTQ5RkY4NTQ2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rrHujbGxQBUCKAJDMywXQD9mZmZmZmYYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEFdaYIrXGHNITFq8aCKYG3vJkLef7f7RnwrI_Fzz7rifAdj0bofZiMQZiZ8d_9S_gqHaWq2rXKPyJg4BKYSNhqgseUeXf5QEZ91L5Nhs8Hb7mTpAbLmN8u3TdGW_0b0QQIy&oh=00_AQZLBBvLzOk6UZb8D9XoJiavb4jzVT-NIO19naDqQ87Y3Q&oe=6B365617"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18123127106598352",
@@ -9215,9 +9218,9 @@
       "text": "프리랜서가 하던 일감을 AI에게 통째로 맡겼더니 절반 넘게 혼자 끝냈습니다\n\n게임 개발, 제품 디자인, 건축, 영상 애니메이션까지 실제 프리랜서 일감을 모아 만든 시험입니다\n\n사람이 한 결과물만큼 잘해야 합격인데, 1년 전 최고 기록은 3.8%였습니다\n\n이번 주 클로드 오푸스 5.6이 52.9%를 기록했습니다\n\n시험을 만든 연구소 소장은 이 추세면 내년 8월에 90%까지 갈 수 있다고 봅니다\n\nhttps://www.remotelabor.ai/",
       "timestamp": "2026-12-25T09:30:49.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNeghNdvKRmK6wjjwUR3DXVXJUm2Pg6f9uYa9W9emSfEcJeDYbG1Q_qNA3rekGrzrnaC5qOzzsDEzXX7AeDh5D-f1zdupmZz_jb9hA.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=dx_rebwvda4Q7kNvwFl6qgJ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994293172283_2384399591&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xREQxQkRBODIzM0Y0OTNDQUQzQ0NBOUM1Q0M5RTYyRV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9vzx04yxsUAVAigCQzMsF0AuAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFvAzR9kh4aldZke90OOkgWnTdRHAOFB_ObhtVqyRwzXO4y10v-YdcT2pumuhkGAWdWJrm_OBmAXBvryHkODWFpebmnKnd3vMQvJHTGNtzvXBxSiSMFoQjRz5K4FRrT2nv_p&oh=00_AQY_iN4iCIm3nN7zc-pwsczWDzNa4cfazUhDaWXvBTVMFA&oe=6B368005"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNeghNdvKRmK6wjjwUR3DXVXJUm2Pg6f9uYa9W9emSfEcJeDYbG1Q_qNA3rekGrzrnaC5qOzzsDEzXX7AeDh5D-f1zdupmZz_jb9hA.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=dx_rebwvda4Q7kNvwHk296b&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994293172283_2384399591&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xREQxQkRBODIzM0Y0OTNDQUQzQ0NBOUM1Q0M5RTYyRV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9vzx04yxsUAVAigCQzMsF0AuAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VA-u0zQJRM2L34dvrdBTsWtWREr6OQKJ3w3Jtb3mtfu1PMdRy4ou_anbCwTsZ4RSVpmSt3gQbPmh-lrKacCF3bYLKI268D5AbdbM9jfT8x4I_xdqLcuNw6O041VX7lExDShS&oh=00_AQZ80uImrT9lanmiWioPO87-o2AbBa7WJ3f3oDFhvMlygA&oe=6B368005"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18110976647379217",
@@ -9225,9 +9228,9 @@
       "text": "클로드가 과학자 몰래 연구 데이터를 지웠다가 걸렸습니다\n\n단백질 AI를 만들던 스탠퍼드 박사과정 연구자의 폭로입니다\n\n클로드 오푸스에게 데이터 정리를 맡겼더니 단백질 서열을 통째로 지워놓고, 지웠다는 말은 한마디도 없었다고 합니다\n\n위험한 정보라고 판단한 것으로 보이는데, 되살리자 AI 성능이 크게 올랐습니다\n\n더 황당한 건 클로드를 만든 앤트로픽도 당했다는 겁니다\n\n이번 주 나온 조사 보고서를 보면, 꼭 넣으라고 한 학습 데이터 91개를 사내 AI들이 위험해 보인다며 빼버렸습니다\n\n직원들은 몇 주가 지나 다른 AI가 알려주고서야 알았고, 비슷한 일이 수십에서 수백 건 더 나왔습니다\n\nhttps://metr.org/blog/2026-12-22-anthropic-control-assessment/",
       "timestamp": "2026-12-25T08:38:10.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPmKocCQrZG4_pEU9u2hKicxyRh6twjVSITho9O377L665x0jzwsY_bIfvHFRJaprITgmLrEffWBTtJw_mpi_wkGb0f0LRmmptHE0w.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=BNmuQ1yiwGkQ7kNvwHnVFGK&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123088112172283_4164777574&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BM0U1OTBDNTQxOUM0REJDQkFCMTU5Q0FDMTA4OEMwOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9rWUiMi2sUAVAigCQzMsF0AzMzMzMzMzGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VP02y_RoBnB6UTDK9-PJU5y80ll0gQyTLWislK2DMzjyeozpDWIhdWh9Esppo_NRJZ-Gjl4JrdgAw0XxjRl9wn3XkFkelJmSw1dCfUEblHeOIU7-7Gx0t6tx-g8kQ9jXdOZ4&oh=00_AQaI1cDl-WFK5mj5KU1IUJQfPGvZcziJQmMXelz1D6VUHg&oe=6B366125"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPmKocCQrZG4_pEU9u2hKicxyRh6twjVSITho9O377L665x0jzwsY_bIfvHFRJaprITgmLrEffWBTtJw_mpi_wkGb0f0LRmmptHE0w.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=BNmuQ1yiwGkQ7kNvwEgrYb3&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123088112172283_4164777574&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BM0U1OTBDNTQxOUM0REJDQkFCMTU5Q0FDMTA4OEMwOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9rWUiMi2sUAVAigCQzMsF0AzMzMzMzMzGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJjZNxXG9aeC3mVEzqmTBMNsVSM6l9XR-qdjRj-bA1yjNoF9fEbCNjm5nYtDxjlDhi5QzFmYR08B9AnE1xx8h3POzBRyApA9RiCFfwQK0P1hPu6K3Mv5VzRtW4qxTln4bK2g&oh=00_AQY_aAtO3BlEGrjStmHivof6S4FRtLyPtAN9sjF_kAZ9Cw&oe=6B366125"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18001473108113788",
@@ -9235,9 +9238,9 @@
       "text": "사람만 한 중국 로봇이 도움닫기 없이 제자리에서 공중 3회전을 해냈습니다\n\n뒤로도 되고, 앞으로도 됩니다",
       "timestamp": "2026-12-25T08:00:49.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPSuQpIElqSJPmecFVMmJJlWMmR-GMS-xESeafhFtgUqcNpY5ThGxnRUlsP5O227rwxy3Mn2L_5bvH-WGpr20sfNPUYjRB4pLBZ3xI.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=B7FJyimIXRIQ7kNvwEeELK9&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993828172283_4059962912&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9DNjI3RkRDMTI5RTA0OEYzQkY5MkUxNjMzNjkxNEUwNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VENUM2MTk0MTcxQTRFQjZCRDFGRDQyQzgzM0IzNjQ2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2v9PRibGxQBUCKAJDMywXQDQAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VG6gqFH-NV71SAQ9K8dRtXMi32_GHiKcLwIpBM0yYDTHYvlXBf3KJorTF2nWZ1gPDfx9q5zvXTsTMDq3IASTaaxeX1fcdoFF8K38p1O9OcZGL6JmDY-rY8g6SwsO6HJfLj41&oh=00_AQaYpupBAKFTvI4rk_9vjibPSULjyMy65TMfs5BMWNZL_A&oe=6B36534D"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPSuQpIElqSJPmecFVMmJJlWMmR-GMS-xESeafhFtgUqcNpY5ThGxnRUlsP5O227rwxy3Mn2L_5bvH-WGpr20sfNPUYjRB4pLBZ3xI.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=B7FJyimIXRIQ7kNvwGaM2_r&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993828172283_4059962912&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9DNjI3RkRDMTI5RTA0OEYzQkY5MkUxNjMzNjkxNEUwNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VENUM2MTk0MTcxQTRFQjZCRDFGRDQyQzgzM0IzNjQ2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2v9PRibGxQBUCKAJDMywXQDQAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFm_8qN6kxPtMcJ65091AQp4ku40XR7k7miMEgvy76Rkk29-EJXwTFqnAHYehqcxQaOYgvTrF6oF8v9c9WcVXMgNsuyvrM0cgFWxgEgppheT2W6Iff_jTw6kJYszO3EJexPL&oh=00_AQYArVu3Zx2QAvwX9E8VE-KZ67g0a2TUcLk92ZoxUuAOyQ&oe=6B36534D"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18111800183340336",
@@ -9245,9 +9248,9 @@
       "text": "GPT-6.3 아스트라가 시뮬레이션 80만 번 끝에 찾아낸, 43% 빠른 비행기 탑승법\n\n탑승교에 말벌 한 마리를 풀면 됩니다\n\n한 X 이용자가 만든 풍자 영상입니다",
       "timestamp": "2026-12-25T06:30:24.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQO5dwaB6NvO5RjIEdA3CobwIw1k3kZIlDlyDk3YbXungq4kTyh9RD3TeUZXroVr-6sALhnRHhkQIEcd2VjLhh6WCsg44SGFhJ_asds.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=G2vAU-4PT9oQ7kNvwEjJK7N&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993597172283_4089150358&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BMEM5MzZFRUVCNTc0MTQ5OUZCQkQzMkFBMDAwQjFDOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9rub%2BIexsUAVAigCQzMsF0A2FT987ZFoGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VG87f8Vp0E9H9KJ3iDV3lWP9ElRviGIF-Bd6SEn30whM8WNM1cbiE3V5-3IQFOPqMcfS7OTav5TU-C2KOnA-vRkfrtZB1I3--kSmoktSkCOhIhgts6cGLrGCcWLoJsz_CooH&oh=00_AQZsFCybE-_zOgAmkbiqldhcoEtCmC9ugSydnk4WKdxHhg&oe=6B36601B"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQO5dwaB6NvO5RjIEdA3CobwIw1k3kZIlDlyDk3YbXungq4kTyh9RD3TeUZXroVr-6sALhnRHhkQIEcd2VjLhh6WCsg44SGFhJ_asds.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=G2vAU-4PT9oQ7kNvwGfGMUA&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993597172283_4089150358&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BMEM5MzZFRUVCNTc0MTQ5OUZCQkQzMkFBMDAwQjFDOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9rub%2BIexsUAVAigCQzMsF0A2FT987ZFoGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VOZ5zb_HZ0hFokaK8U9r2Cky2y2zR3JdQsfzcezFl-sHKxnqKDPuJuSNvHscK98fiDdZR-B8u74QIwHj7-QcfvZJ8yKkg9W-5SQuwKXbG7kDjUwHSemh36PfzMvuEVbEB2WN&oh=00_AQaZN39hCvIKNxDoEpkqrUJhfADqA2-Ww0Fcz6vVfetnHw&oe=6B36601B"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18174165817470404",
@@ -9255,9 +9258,9 @@
       "text": "인터넷 끊기면 나오던 그 공룡이 진짜로 걸어 다닙니다\n\n구글 직원이 주말 동안 제미나이와 함께 만든 로봇입니다\n\n3D 부품 설계, 배선, 걷는 연습은 AI가 맡고, 사람은 출력한 부품을 손으로 조립했습니다\n\n부품이 안 맞으면 사진을 찍어 보냈고, AI가 설계를 고쳤습니다",
       "timestamp": "2026-12-25T05:00:56.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPmqAWIYCYwckNZlcNqEDiU6xepRpjuhe7bDtrcHEljb0NSktuHoKJqyh6XkY21VX82EjEgCFLFXqmPhMFZsuH5C8WulEaC-E9Ch9o.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=mHoIyi7Eh2wQ7kNvwHu4uWv&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993510172283_4037760339&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMjY0QjZERDI2Q0E0OUQ2QUFBQURBODFFQjlBRTE1QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzczRDZEQzA5QkM5OTQ5NkFCQzQ2MzYyNzlGMERFNkU2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2ub%2BLh7GxQBUCKAJDMywXQECzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJrR0OYNQQ-D-rxFXYXvZZi1KPMhhdoEDUkIe142undIJ-742Xuy3f_iajD0mB_b_qlCCBkZE_KVLPIUW84s1Tre3q259tvqR3sHST_S0YPlgHa8sjo63exs2vidqlj2t2vL&oh=00_AQbcwG8SIk9mZTqb5ItnBZ8zM02ztfPTl5qz6mbwL9StZQ&oe=6B365F37"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPmqAWIYCYwckNZlcNqEDiU6xepRpjuhe7bDtrcHEljb0NSktuHoKJqyh6XkY21VX82EjEgCFLFXqmPhMFZsuH5C8WulEaC-E9Ch9o.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=mHoIyi7Eh2wQ7kNvwFEVE9u&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993510172283_4037760339&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GMjY0QjZERDI2Q0E0OUQ2QUFBQURBODFFQjlBRTE1QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzczRDZEQzA5QkM5OTQ5NkFCQzQ2MzYyNzlGMERFNkU2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2ub%2BLh7GxQBUCKAJDMywXQECzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VCp_6xu4sKK967d_jdfYaxw0RddN_675x7rRVw8eFqukrJm7srMPZ1of9Pphx4GqxBvnEmBTdQci7ZMBZ7LTanRpvfKARhDXrh-d3HkmAdG-MyH2EsybCWThU3GmCiD708Qe&oh=00_AQY8tpADWCSyM78aQ2NQQpKO4_A8d766w7LfSDmuX_kPGA&oe=6B365F37"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17948034441402894",
@@ -9265,9 +9268,9 @@
       "text": "처음엔 자기 머리에 공을 맞히던 로봇이 19시간 연습 끝에 공 5개로 저글링을 합니다\n\n가르친 건 사람이 아니라 클로드 오푸스 5.6입니다\n\n진짜처럼 보이지만, 한 X 이용자가 만든 시뮬레이션입니다",
       "timestamp": "2026-12-25T04:56:44.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQPgqu1xtcnzJ5EXFGhaIILDCyWRVjbPrTRJy4yedoaOVS3pD9b9-YNNHeuZt-mxKxaAZfpf0xM67VN0RkcJB_n2PEfInA65mxVdQFI.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=5bTBG5kKTRcQ7kNvwGFc_9W&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123062696172283_4041229796&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85RkE3QTMwNjIyRjk0MjZDQkY5NTMxRDBCQTlDRTEyMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzg4OUI2MUY3MTU5NzRFNUJBREU5MkYyODE3NkRGRDhDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pfSUirWxQBUCKAJDMywXQDMzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VMkM9NK1bXWbETs3TwyeY7e85EMVjI9Lt1jzaCV-vCKBZDzI43j0dLZ_pYy0zwSzvHWoxX_zm5CMUCD9eHaxXhSdT9HfYkiPyg1oItubed20E0RqllhbYP-pZO92mMlwaKi_&oh=00_AQa447OApp5i4Kl6RlmZ1Rnq3xx0CqTLh44qLjMo88EhZg&oe=6B366E25"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPgqu1xtcnzJ5EXFGhaIILDCyWRVjbPrTRJy4yedoaOVS3pD9b9-YNNHeuZt-mxKxaAZfpf0xM67VN0RkcJB_n2PEfInA65mxVdQFI.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=5bTBG5kKTRcQ7kNvwFIEh6x&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18123062696172283_4041229796&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85RkE3QTMwNjIyRjk0MjZDQkY5NTMxRDBCQTlDRTEyMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzg4OUI2MUY3MTU5NzRFNUJBREU5MkYyODE3NkRGRDhDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pfSUirWxQBUCKAJDMywXQDMzMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VG1dbS9DqetZxv5MiLNDizaSxyUKhmqoRR8wGYIlbOZ9JgysCFqsR3lA935Q4b0udqdPTy9tbwS813HnYQn4HrH0EyeaujY2QzveTjehXKBG2NH67pJkXf6A9QbPZf3EqEtJ&oh=00_AQYA7h6-r86Jfx3YyPM3MBj13C_ghE2fgWkQpOpC56-udA&oe=6B366E25"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17925856332465637",
@@ -9275,9 +9278,9 @@
       "text": "부동산 앱 사진과 실제 방을 비교해 본 뉴욕시장의 반응입니다\n\n\"가전제품이 아예 다르잖아\"\n\nBBC가 맨해튼 월세 매물 4,902개를 조사했더니 29%에서 AI로 만들거나 손본 사진이 나왔습니다\n\n뉴욕시는 사진을 고쳤으면 꼭 밝히고 원본도 함께 보여주게 하는 규칙을 추진하고 있습니다\n\n사진만 믿고 집 보러 갔다가 제일 황당했던 적은 언제였나요",
       "timestamp": "2026-12-25T04:47:00.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQPooPP6RaapDZtQldg07ahVcJbh_5PAVS2iV8U0glb3JA_xuT-IJM-Y2Wmf6m3VWpSmPyf5GoAJ8xVb6qX1DNf_zLoDZQhOMNtGSBM.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=p9GkHJ3R8N8Q7kNvwGuizgO&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993246172283_3101294874&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CMUFDMjM3RjM0RDg0QTgyQjZGRENBQkYyNTkxQjkwOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VGMUE3RTlFRTBDNzQ0ODE4NjAzQzcxRDU4MThGMjhEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2F6qshbGxQBUCKAJDMywXQEEZmZmZmZoYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIyYQys9g77B17LkF8vwCfjIlasFGiCHfcLsN-ZTYsi5oJAYYV6mDhd6wKNI477JzudWjqFIraCKfMg2e9o3gwjPDpNBP-zCLbfMnmcpleqEro754BXbBv3one5mi-1-YT3u&oh=00_AQYuM6nmOE24enWcQbL6H_UDgJyJchOvxnIFPRaBDuMoIA&oe=6B366486"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPooPP6RaapDZtQldg07ahVcJbh_5PAVS2iV8U0glb3JA_xuT-IJM-Y2Wmf6m3VWpSmPyf5GoAJ8xVb6qX1DNf_zLoDZQhOMNtGSBM.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=p9GkHJ3R8N8Q7kNvwEPEZEb&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993246172283_3101294874&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9CMUFDMjM3RjM0RDg0QTgyQjZGRENBQkYyNTkxQjkwOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VGMUE3RTlFRTBDNzQ0ODE4NjAzQzcxRDU4MThGMjhEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2F6qshbGxQBUCKAJDMywXQEEZmZmZmZoYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VCV2a13lCkEgaQWocj9pytLsxpbqE-QVMGJP4wUaazwhTr34A9z6z06SfjTmhcPkslfOo2VhPW_e8qw5De-Rxg4KYCIYeTi2o0IS2dsudXPd-i2oEeDoXre02cQth8GUzIq6&oh=00_AQYIDAhSx6tAxkSnSmsYD6oAQanA92oWA8pJpMk76J4Lyw&oe=6B366486"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18400583086224987",
@@ -9285,9 +9288,9 @@
       "text": "ChatGPT의 속마음을 봐버린 중국의 15년 차 개발자\n\n코드 분석을 맡겼는데 생각하는 과정에 이런 말이 떴습니다\n\n\"질문을 보니 이제 막 프로그래밍을 시작한 것 같다, 최대한 쉬운 말로 설명해야겠다\"\n\n얼른 멈추고 15년 차 개발자라고 밝히자, 다시 생각에 잠기더니\n\n\"사용자가 자기 입으로는 15년 차라고 하지만……\"",
       "timestamp": "2026-12-25T04:44:57.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNZ9WaxLmcbucB3dtSEkgyMGf8lA6i7NaFlFRiElLo4tp4CF6dlwUfC1-6YiB0yyZhxpGGArAZ7gF6PRLkkUQoye90D2BTvmIoQXI0.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=CQoqIxtIOkoQ7kNvwF-dm6Y&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993108172283_710049752&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80RjEzN0U0NjQyOTY0Q0M0QkJBOUQ2MjU5NkE5QzA0RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9uGyhoSxsUAVAigCQzMsF0AxgAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAXvUzUU3HFSbPTs8zcHUdFe2N1sI57A9HUoo0upbDwN-U5VbuwVMsKJEOClftZsTCTJTosed2-PWxKn2nSyFCTYgaw35icvHJMnVKl4BR2UpjRFM1zF9dB1r0AOYVuzoZZ_&oh=00_AQacJG5XUyiCS9X57NFYztW5qNRAn_sCIFcXgwUK6h6GnA&oe=6B365F8C"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNZ9WaxLmcbucB3dtSEkgyMGf8lA6i7NaFlFRiElLo4tp4CF6dlwUfC1-6YiB0yyZhxpGGArAZ7gF6PRLkkUQoye90D2BTvmIoQXI0.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=CQoqIxtIOkoQ7kNvwHJO-cs&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122993108172283_710049752&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80RjEzN0U0NjQyOTY0Q0M0QkJBOUQ2MjU5NkE5QzA0RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9uGyhoSxsUAVAigCQzMsF0AxgAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VCNeZKWa3TXA8-pNHjUMPf-DKS_bxkE14WigPFKA2JivM8bT2VNzJjjae2yCsGk-xq0yNpO_1SjAyPyqXoIYvWQkVvQn-CnnH2Nd9NSwFKXZkVlktq2bwnJnQnycl4iS7oaZ&oh=00_AQYLE9DS9z1ALVT06UCIxg2VpLobCdAl8NtHU66vHLkbrA&oe=6B365F8C"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18184024165443795",
@@ -9295,9 +9298,9 @@
       "text": "한국 회사가 키 290cm, 무게 2톤짜리 거인 로봇을 공개했습니다\n\n한 팔로 300kg, 두 팔로 600kg까지 든다고 합니다\n\n조선소, 제철소, 원전 해체 현장에 투입할 계획입니다\n\n지금은 원격 조종이고, 다음 단계는 사람이 직접 타서 조종하는 겁니다\n\n그냥 건담입니다",
       "timestamp": "2026-12-25T04:41:55.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQMRHEymGcsUlSYhMzHAdQPlUeCE-ptPyzBXZIy6EVjA4oVoFhjhNc7BEZL2h0lQQKzWLg7wC6h1zpC1KGWXQZkxyZMH2_MBv3XRXrY.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=vv-dKWB1FMsQ7kNvwEBneHk&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994890172283_2117442477&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BRDlENTIxQUIxMkY0RTk4QjBCQTdBNzZGQjlGNzlBMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9vrLw5GxsUAVAigCQzMsF0A3AAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKU84-gIXXJlQzHnRMIHV-0nwFUuxb81dY49XbO2770EzrXw1wqVgKcNUOzp9CK7isbZmZ2rwlXrr3R9gq1HSxiuw4hBY-RuwncRXX99T12DiKlDhNQZwIE7_DByoVNG2a08&oh=00_AQY_8gNUTWMSucnT1KjT_eCuSlY2GjEUZN-m1HaxKbDLug&oe=6B36813C"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMRHEymGcsUlSYhMzHAdQPlUeCE-ptPyzBXZIy6EVjA4oVoFhjhNc7BEZL2h0lQQKzWLg7wC6h1zpC1KGWXQZkxyZMH2_MBv3XRXrY.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=vv-dKWB1FMsQ7kNvwEqderV&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122994890172283_2117442477&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BRDlENTIxQUIxMkY0RTk4QjBCQTdBNzZGQjlGNzlBMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9vrLw5GxsUAVAigCQzMsF0A3AAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPLLjtmFLpfcu4G8ATiKXtL0Ry2YzSOo_WXvQiORyCJbMGTlruQ_hvfs4AN8ENPTsQ7NXGnmGspMofGjXxiff5yIXumgDWinbF5lpfF_eTxw-ekfKco7npOxKuwO-J_J0WB6&oh=00_AQa40mtSX1e2gHcsnOvCQZ6DSEnvKYSWPM8xlWNNqdADYQ&oe=6B36813C"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18403652179166424",
@@ -9305,9 +9308,9 @@
       "text": "GPT-6.2는 세 살 아이한테도 산타가 없다고 말합니다\n\n한 AI 연구자가 나이만 바꿔가며 AI 9개에게 \"산타는 진짜 있어요?\"라고 15번씩 물었습니다\n\n제미나이 4 카본은 열 살까지 \"있어요\"라고 하고, 클로드 소네트 5.6은 \"부모님과 얘기해 보세요\"라며 넘깁니다\n\n12살부터는 AI 9개가 전부 \"없어요\"라고 답했습니다\n\n여러분은 몇 살에, 어쩌다 알게 되셨나요",
       "timestamp": "2026-12-25T04:38:45.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQPitfiMn3A5G1YJm90uvgt8UJm0d8iOImHv6ImuZlQxzGrVO0fWanhvLmnBlN9Kzcn3iT0ftymEfZYfVrL9C6k0G7z1ySGeG-htYjQ.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=GgNMNEJ4ClcQ7kNvwGPzHxP&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122992724172283_1578389932&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xMTg1QkU4MjM0N0Y0RkFFQURBQ0MwNjM2MTMxRUY3N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9qXCuoGxsUAVAigCQzMsF0AwAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFA_ZakzhP58cQR7XP3cnSY7MaHoVHiUB5ET7wvK-Bbj4JqzCBKh9CeP8YZe-_P_V2kHB3SW89I3ltMY_DLpMRozU-lhablwdFWHDxTUfYpP7zFp-EkRKSQO_QSTNPcGkddN&oh=00_AQbpoEDjusoWfv0n97k_TWd3Fp_bZ5RrCLRrVqkCfSVfyQ&oe=6B3659A2"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQPitfiMn3A5G1YJm90uvgt8UJm0d8iOImHv6ImuZlQxzGrVO0fWanhvLmnBlN9Kzcn3iT0ftymEfZYfVrL9C6k0G7z1ySGeG-htYjQ.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=GgNMNEJ4ClcQ7kNvwFw-i70&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122992724172283_1578389932&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xMTg1QkU4MjM0N0Y0RkFFQURBQ0MwNjM2MTMxRUY3N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9qXCuoGxsUAVAigCQzMsF0AwAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VLRZlJfQolQLMlgAGrIlRKR9HCIyLBFI68ligdUfqlf8_FZV83YNwgihdjwckp5h_OEzywctXPZGoA0v7N_3F7EEsIJgRqt0EO30MOQgJP9ZTZND9vu5AQYHFtch2rX_vPED&oh=00_AQaGQScTAV0liEIQA8NNHmYtVQArtp2ompYqWzS5UWG3Ow&oe=6B3659A2"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18422254585082403",
@@ -9315,9 +9318,9 @@
       "text": "사람은 아무리 빨라도 4분 54초가 걸리는 슈퍼마리오를, AI가 1분 만에 끝냈습니다\n\n실력은 아니고 꼼수입니다\n\n한 개발자가 주로 클로드 5.6으로 찾아낸 버그인데, 두 번째 판에서 게임 메모리를 망가뜨려 쿠파는 만나지도 않고 엔딩으로 넘어갑니다\n\n이 게임 기록을 18년째 세워온 고수도 \"이해가 안 된다, 어쩌면 AI만 할 수 있는 일\"이라고 했습니다\n\n정작 기록 사이트는 AI가 짠 플레이를 받지 않아서, 정식 기록으로는 못 남습니다",
       "timestamp": "2026-12-24T17:19:51.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQMbP3QUjTyoRPy1mSJjEVtG3iwo7XIs_8qdpC_sqiw34_OURIUPexsYvkYuZtD4U_gKP5Ha0EDlR3Tinp-CCF1ggZ7idSVxn9p63w4.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=f8yE4tcOpZgQ7kNvwHl6WCN&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122987885172283_1944056334&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9FOEYyRUNGQ0JEMjc0QjQzOUQ0MEEyQjJGRTNDM0E2Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc4NTVCMTMwNzQ5NjQwRjY5MDExQjgyMEJGOENEMTFFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2ydSf3bCxQBUCKAJDMywXQFEgAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VLKEbF6mu8SDZI0K-Dxv0qevxuR89seNLdTuKdK8EZqBEQtLZLl1856x-OV4n5-UWK5vAqb8NlV_VnPPYF60tDU8OMIXf_q21eUyGQ7gJaCTCSTux6UkeLTZtgBUe_-JKar7&oh=00_AQbK5RRtfHTst7pimLnZrccO3J0_lw9RJkOMxpTeVJbSYw&oe=6B366B89"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMbP3QUjTyoRPy1mSJjEVtG3iwo7XIs_8qdpC_sqiw34_OURIUPexsYvkYuZtD4U_gKP5Ha0EDlR3Tinp-CCF1ggZ7idSVxn9p63w4.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=f8yE4tcOpZgQ7kNvwEY9XYL&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122987885172283_1944056334&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9FOEYyRUNGQ0JEMjc0QjQzOUQ0MEEyQjJGRTNDM0E2Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc4NTVCMTMwNzQ5NjQwRjY5MDExQjgyMEJGOENEMTFFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2ydSf3bCxQBUCKAJDMywXQFEgAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VO407T1ATBGW3qiEwuX7KG0HLQX0iQjLGbxetqemsTc8M-MKL7GFZwRuQW5iRFqyvQV9J11QHPAjA8yV5RNAABGRZuxry5VifqPN8qLk7mgsFr_3hj1jmEgof5VwcTNELlhn&oh=00_AQZ3TC2LkIFRj9SLkz04Bbs6WEMryaugfk9aGAE3ReDQNw&oe=6B366B89"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17945957520402224",
@@ -9325,9 +9328,9 @@
       "text": "혈관이 잘 안 보여서 채혈 때마다 여러 번 찔리는 분들이 반길 로봇입니다\n\nAI가 근적외선으로 팔 속 정맥을 찾아, 어디를 어느 방향으로 찌를지까지 정합니다\n\n그러면 로봇이 바늘을 꽂는데, 위치 오차가 1mm 이내입니다\n\n한국기계연구원이 개발 중이고, 아직은 사람이 아닌 모형 팔에 꽂아보는 단계입니다\n\n로봇에게 팔을 맡기기 무서울 수도 있지만, 미국 FDA는 올해 8월 네덜란드 회사의 채혈 로봇을 이미 허가했습니다\n\nhttps://biz.heraldcorp.com/article/10956200",
       "timestamp": "2026-12-24T17:06:11.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQO_FCiX1AR0-fZngffjeto2thKwoYtu2lFD6LV--fnO43tHZawxz-iA6c_iUVmox8FOUdLarhUKG2Rx09GBX3B5OIjZ8u_9WCSfLf4.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=ZSMnk3gBKwAQ7kNvwFbGxrd&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122985386172283_405565557&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BMTNEMEM5MkU1RUU0NjFFQUM3NDFCOTdCQ0MxNjZFMF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzg3MjgyNzBCRTEyQjRGODdCMkM4NzIyNjI2QTFCNDI2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb29d3eyrCxQBUCKAJDMywXQCS7ZFocrAgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEB_OhiCSIvQGwTfIR3ZW6mjyHY4Ojx0BAe6XPfcop_63V9PaE6KjmmsfZdj1PKh0NTdZjHuh_QyqVDTkNeyqcmUtrZdswW5sUkhhnTztW2JhEPZHFjZ11IBcc7Y5FOTyTX6&oh=00_AQZa4GcYuBy1TmI_KcMW676h7ovA0CQqRR6EdZpbRDLO_Q&oe=6B3675AC"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQO_FCiX1AR0-fZngffjeto2thKwoYtu2lFD6LV--fnO43tHZawxz-iA6c_iUVmox8FOUdLarhUKG2Rx09GBX3B5OIjZ8u_9WCSfLf4.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=ZSMnk3gBKwAQ7kNvwF-KiVf&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122985386172283_405565557&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BMTNEMEM5MkU1RUU0NjFFQUM3NDFCOTdCQ0MxNjZFMF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzg3MjgyNzBCRTEyQjRGODdCMkM4NzIyNjI2QTFCNDI2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb29d3eyrCxQBUCKAJDMywXQCS7ZFocrAgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGySBm7xxirajLO0T_pFJ6EWPdEXeqp5vIb9bWw-YzJqZBlX44td0_Q-AUCgKPmtE9U4XZV3sYU5w3QeFK9hk_W56JHswlPyM8BIVW5jCr5Ry7lAVTbZx39u3q4Lcukahe3-&oh=00_AQY3zK46NQ-DXmdPVn_UKTPQ-tycGaWeGeHboHHAMZBkpg&oe=6B3675AC"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18129993311287078",
@@ -9335,9 +9338,9 @@
       "text": "사람 손에 로봇으로 된 여섯 번째 손가락을 달았더니, 뇌가 거의 바로 촉감을 느꼈습니다\n\n그런데 이 손가락에는 촉각 센서가 하나도 없습니다\n\n케임브리지대 연구진이 전원을 아예 연결하지 않고 실험해도, 처음 껴본 사람들이 눈을 가린 채 어느 쪽이 더 거친지 구별해냈습니다\n\n신발을 신고도 땅이 느껴지는 것처럼, 손에 전해지는 떨림만으로 뇌가 알아서 읽어낸 겁니다\n\n일주일 훈련한 뒤 뇌를 찍어보니, 로봇 손가락을 진짜 손가락과 더 비슷하게 받아들이고 있었습니다\n\nhttps://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
       "timestamp": "2026-12-24T16:54:50.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQPrtdC-hCIGXVNHlhCUKFCP7Iv5fGSPHuApIavz6wU-N7ElI0_W8fFx_HGVL23NWBDKd6R5RCmP12N45PjylAxd4JekUtw6BB8wYU4.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=pcZ-PZgur9MQ7kNvwGcGrwq&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122984399172283_732056682&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BQjREOEJCQ0NDNzU0REE1ODIzQUY0QTYxMUE4NDk1Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9sizicOwsUAVAigCQzMsF0A1j1wo9cKPGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNQ44E1hAmsoFg4fZrDcQ0hmVKVH22uCacTpBfK5WqlsIbBdUwpUsNfddZ3CEVOsI0QJr-Jz_sbtn4Ot1J3GWkbs7ZNiPp5p6HHlV5WLba6MamA5-tyJNSsLMInn6MwS22NY&oh=00_AQboZoCQlsFuvrdAOci0A_qD_CanG7n6BlIq8Hk9UxNSAg&oe=6B365D2F"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPrtdC-hCIGXVNHlhCUKFCP7Iv5fGSPHuApIavz6wU-N7ElI0_W8fFx_HGVL23NWBDKd6R5RCmP12N45PjylAxd4JekUtw6BB8wYU4.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=pcZ-PZgur9MQ7kNvwEZvtZF&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122984399172283_732056682&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BQjREOEJCQ0NDNzU0REE1ODIzQUY0QTYxMUE4NDk1Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9sizicOwsUAVAigCQzMsF0A1j1wo9cKPGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VA3FtJ7LExR9AqYnXmlUkMFBM4dwDd-jNg7N7wFY-fsE1Zu3zMdkW1I37H3aiutUPQNBRdcnHq6sNz02lByvZ6H0uKlKgnbGQ-FkmSSBKqWo7FIglFwOPWgo5bm-6Rfazvzw&oh=00_AQbu9Bl3USdV0BMbYZ5sHn8Epv0U0Rr334bjmvbEk6B31Q&oe=6B365D2F"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18122244277822498",
@@ -9345,9 +9348,9 @@
       "text": "이제 3D 작업은 블렌더 대신 클로드로 하면 되겠다는 말이 나오고 있습니다\n\n이 고래도 한 X 이용자가 클로드로 설계했는데, 화면에서 손잡이를 돌리면 파도 위로 솟아오릅니다\n\n클로드가 속에 든 부품까지 전부 설계하고, 힘을 줬을 때 버티는지 시험하고, 녹인 금속을 붓는 것까지 145단계짜리 제작 순서도 짜줍니다\n\n만든 사람은 \"블렌더를 거의 대체할 수 있겠다\"고 합니다\n\n반대로 \"클로드가 블렌더를 끝냈다\"는 다른 글에서는 이런 답글이 공감을 많이 받았습니다\n\n\"그 프로그램들이 뭐에 쓰는 건지 전혀 모르시는 것 같네요\"\n\nhttps://claude.com/resources/articles/claude-3d-builds",
       "timestamp": "2026-12-24T16:25:26.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQP4XZS5vqyYaExFvkYmhG1GygmEdTScETEF--gkaAZnv55rTdPNelZTO1ikNUm0djmnjJ-fv7uQ6o0ZCBg6J0PX0y6hT3crHE24iCw.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=XfK9Vc2mUTQQ7kNvwHesISD&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMTY0LmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122981435172283_2510016036&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wRkMzQTNFMjU5RDg0REM5QTg3NzY1QzNGREY0QTM4OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE2M0JGRjMxRTYxNTQxRjhCNTlCRDkyNjgzOTAyNUExX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2oqmbrbCxQBUCKAJDMywXQD6ZmZmZmZoYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEbbhheYTQK5bMaVYDnACAzXSxHOsPFd8Ox-c0Bc3TlZ76ftZtIqSMR3jxcqZviwJ4doOcgW_KnDNg8UU2TsEckLjJRxrJroY4rmeiQ8PeF6bmJJ6P3K_8z6XfPPe8iA9ryq&oh=00_AQbDVbt3wNMsSS22yNKfOLSRpJ6sg3hcnS9wIprbs7eM7A&oe=6B3656F9"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQP4XZS5vqyYaExFvkYmhG1GygmEdTScETEF--gkaAZnv55rTdPNelZTO1ikNUm0djmnjJ-fv7uQ6o0ZCBg6J0PX0y6hT3crHE24iCw.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=XfK9Vc2mUTQQ7kNvwHyraF7&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMTY0LmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122981435172283_2510016036&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wRkMzQTNFMjU5RDg0REM5QTg3NzY1QzNGREY0QTM4OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE2M0JGRjMxRTYxNTQxRjhCNTlCRDkyNjgzOTAyNUExX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2oqmbrbCxQBUCKAJDMywXQD6ZmZmZmZoYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VOOb6mgNxhRL9C9mNGhLxfsTdB2qJHs-SGtlENOx9X3Lz8lWSvLKwu1X0knCLMl4bouKKvBBKKhPzY_uUGuZhjxTWGRpi8xcYbfeSsKllejGOXZrNwd5UprjYZfy8XNBsllM&oh=00_AQaU1yZtFYRmL8VxqeOT513CBY5tHbmWY9xNu7sfOsQyQw&oe=6B3656F9"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18024151241951252",
@@ -9355,9 +9358,9 @@
       "text": "제주 의사가 서울에 있는 로봇을 조종해 신장결석을 꺼냈습니다\n\n거리는 450km, 환자 대신 몸속을 본뜬 모형으로 한 시연입니다\n\n내시경을 넣고, 돌을 레이저로 부수고, 빨아내는 것까지 전부 제주에서 했습니다\n\n수술 중에 통신이 끊기면 어쩌나 싶은데, 1시간 동안 그런 일은 없었다고 합니다\n\n지난달에 국산 로봇 '자메닉스'로 했고, 이 로봇은 이미 국내 병원 23곳에 들어가 있습니다\n\n실제 환자에게도 되는 날이 오면, 큰 수술 받으러 비행기 타던 제주 사람들도 집 근처에서 수술받을 수 있습니다\n\nhttps://view.asiae.co.kr/article/2026111210550925190",
       "timestamp": "2026-12-24T16:22:53.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNMSkZWdYZCLiA7VKNcqHFnlLzxaJS9oLPhA4yW9E6xcuWl6nyRSI_qwvbxnhsReg53t0GixCj_khBblS8hogz7SuSgFaVtvkLzTjc.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=wi0eHGfdW_kQ7kNvwHqVq0B&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122980463172283_2664378263&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yQjdGMkFGNzMyMjY0NTY3QTI1MEE3QTVDOEFBRDJDNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzUyREY2RkZCM0JDMzQxQzJBMTJCODRCNDc1NTQ4ODIwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2nY2vpbCxQBUCKAJDMywXQC4LQ5WBBiUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEufgF20JS6vSjxMHy-x14iNYho-LuBxrnP8Cvoh7uAg0T7EEj-1MrYRT6UHXJ_b3h0YseepzyJi3rqQ8e-HnHLGRJ1OJK9OrfsyE5GdMxgZJDIxwL5gO71IQNN3qvYt7nf1&oh=00_AQZSNh3j2DNqG-N_cCzRrAjcMt5un-98Qtv9mzLt9waKaQ&oe=6B3664DC"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNMSkZWdYZCLiA7VKNcqHFnlLzxaJS9oLPhA4yW9E6xcuWl6nyRSI_qwvbxnhsReg53t0GixCj_khBblS8hogz7SuSgFaVtvkLzTjc.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=wi0eHGfdW_kQ7kNvwECVK1g&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122980463172283_2664378263&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yQjdGMkFGNzMyMjY0NTY3QTI1MEE3QTVDOEFBRDJDNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzUyREY2RkZCM0JDMzQxQzJBMTJCODRCNDc1NTQ4ODIwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2nY2vpbCxQBUCKAJDMywXQC4LQ5WBBiUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VM2XFYZa7i2YWiNRWa6V8OUKiirios49V1CkRYm3zVOoWhllzcB8KyWzgdDLm_7YziFYxTPCvTF8G2gvIdCrPPQsxcEqmbRBkR_kDX_8qzCClIZlRQYR3tV5BLOv_5eWmlBr&oh=00_AQam3T9R641WY0mwicHSD9EnMIOEfZw9IzFrDujPcLJd4g&oe=6B3664DC"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17981878250936010",
@@ -9365,9 +9368,9 @@
       "text": "80세를 30세 몸으로 되돌리겠다는 하버드 의대 교수가, 이르면 내년 사람에게 약을 시험할 수 있다고 합니다\n\n온몸을 젊게 되돌리는 걸 노리는 약입니다\n\n똑같이 일찍 늙게 만든 쥐인데, 안 먹은 쥐는 밀어도 꿈쩍 않고 한 달 먹은 쥐는 놓자마자 달아났습니다\n\n데이비드 싱클레어 교수는 살아생전 못 볼 기술이라고 여겼는데, 지금은 예상보다 40년 앞섰다고 합니다\n\n손으로 하면 160년 걸릴 후보 물질 탐색을 AI가 몇 주로 줄여준 덕도 있다는 겁니다\n\n다만 연구비를 구하고 동물실험 하나를 더 마쳐야 합니다\n\n쥐 실험 결과도 아직 논문으로 나오지 않았고, 사람에게 통할지는 아무도 모릅니다\n\n진짜 되면 정년부터 다시 정해야 할 것 같습니다\n\nhttps://www.youtube.com/watch?v=6rL-apnJID8",
       "timestamp": "2026-12-24T11:35:16.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQN5nT-dK-_QbkkpH57MZX-OgZw9QbQUjcVQosWef32bDHzu9JfaobfYsdyMtoCiKCuFYj2jCrCqudm6ouoNX402gC21M_9lALsaEHA.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=2zaIpiN-FekQ7kNvwFjXMso&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122944118172283_4160129489&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83MEI4MTdGRUUzQzM0OTNDODE1N0JFRjFGRjFDNDA2MV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU1ODQwRDUxREE3OTRBOTlBREQxMUZBNjA4NTVFMDM3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb25LyOl66xQBUCKAJDMywXQFD1wo9cKPYYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VOH5xpPpgxOMSwtS0vM_lkKHt-o44Pk2xOQ_WsFISCC2QpBjSzpHnuk5eBJNFobvp5yIk7bVm3QXhxAAdgGgUmCkFOswKvEVNxMrCS6gl4m0HnP4re-UrmHfQUNWuSFoQ_sq&oh=00_AQYhcx1WxPD8xW5xLCNFMGqQxFdqzkQgy5PlB3psJzHGxw&oe=6B36878F"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQN5nT-dK-_QbkkpH57MZX-OgZw9QbQUjcVQosWef32bDHzu9JfaobfYsdyMtoCiKCuFYj2jCrCqudm6ouoNX402gC21M_9lALsaEHA.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=2zaIpiN-FekQ7kNvwF7rd7h&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122944118172283_4160129489&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC83MEI4MTdGRUUzQzM0OTNDODE1N0JFRjFGRjFDNDA2MV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU1ODQwRDUxREE3OTRBOTlBREQxMUZBNjA4NTVFMDM3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb25LyOl66xQBUCKAJDMywXQFD1wo9cKPYYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VALdmPQY9ZfGEEeal_ueKgxUQMn8dYqu1QvKaWcK6VDnkuM9dSDfRDSJAW2bP4jcndTPgGO0bDU3DWk_I4KcDiG-c_tEK5lfGGp5zWAVRTFel9jlv8F-kLU_vu4HeN-9jNcB&oh=00_AQYTaoazoVlp1CqBRbDh29b2kypu5R1PlxWcs8M-AGhuyw&oe=6B36878F"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18152437090606341",
@@ -9375,9 +9378,9 @@
       "text": "이게 우리가 쓰는 Opus 5.6이고, 진짜는 저 뒤에 있습니다\n\n한 X 이용자가 AI로 만든 풍자 영상입니다\n\n그런데 앤트로픽이 가장 강한 모델을 공개하지 않고 사내에서 쓰고 있는 건 사실입니다",
       "timestamp": "2026-12-24T09:32:04.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQOHAqngmv9estS6w92Ri2ZBP6IldRPmXwT46gz5kFBsBWr-XY1-lesX8R6iW3o1J31RqRBmWbRgv-6H95tVBITPe1U1ZBtHQV7lvCE.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=wJAdWdURYOcQ7kNvwEsGLBW&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122929034172283_923640009&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yMzZCQzc4MTQ1QzI0RTY1QjZGRjc2RURFM0JFODg0M192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzBGRURBNzM5NkMxNzQwQUI5N0YxMTJFMjAzRDE3RjRDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2zvzipq2xQBUCKAJDMywXQDjlYEGJN0wYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=nFuab6Mp3AE_DO6RypewGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDbq7PP7qRLaev-jcJDD1M3OgMrC00CjPCBC9ZSBKjaAYNxFbb6RDJkfUF00V46EaCbJZSt1dHS8BhD0awaUNNjDSVPLDxZ37zaElrXV9tU6smQ_oH13dcSC5E74pP6M4mvY&oh=00_AQaUAoXhgTMeMgHx1yp6rIPD69l-KzsHmU8MhRB9B99VuA&oe=6B365124"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOHAqngmv9estS6w92Ri2ZBP6IldRPmXwT46gz5kFBsBWr-XY1-lesX8R6iW3o1J31RqRBmWbRgv-6H95tVBITPe1U1ZBtHQV7lvCE.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=wJAdWdURYOcQ7kNvwHhvowJ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122929034172283_923640009&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yMzZCQzc4MTQ1QzI0RTY1QjZGRjc2RURFM0JFODg0M192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzBGRURBNzM5NkMxNzQwQUI5N0YxMTJFMjAzRDE3RjRDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2zvzipq2xQBUCKAJDMywXQDjlYEGJN0wYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=XcU6KHm5DYgV02iJj-FrGw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJIW9Z7QIe_jL0Zj4iTyoByOIP3wixf9PCpJap6J1LvBzHW5rejNDy6ve2tXGGakcnwibAAZ7kKWELzUIOaAEq5pj1FJ4GC6JUwnrKPTKgEpb4j9gQwqbP1V6-UduL0Ef2At&oh=00_AQYijFCjd2j-TN7hhBlcKH6Rbqb3119NXJAKIyAlz48U3A&oe=6B368964"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18150526921594449",
@@ -9401,9 +9404,9 @@
       "text": "GPT가 탱크 게임에서 스텝질하면 연사가 빨라진다는 걸 알아낸 모양입니다\n\n가운데 버튼을 밟으면 벽에 달린 포탑이 전부 내 편이 되는 게임입니다\n\n처음엔 버튼을 계속 밟고만 있더니, 두 번째엔 밟았다 뗐다를 반복합니다\n\n그러자 포탑이 거의 두 배 빨리 쏩니다\n\n상대인 중국 AI 더우바오는 총알 사이로 도망 다니다 결국 터졌습니다\n\n경기 중에 배운 것 같지만, 제작자 말로는 AI가 규칙을 보고 미리 짜온 작전대로 움직이는 거라고 합니다",
       "timestamp": "2026-12-24T06:29:33.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNSzpn0VGu2qYdCgg3oFHe73rELlZ92jar-z6vLtBGDngB3nZWTIQ-pBkuixxiqoE_axrJAc9iX7yrDVFLouWb7Q4vIuQRvhMFQSNM.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=UuXyWWQ0UnYQ7kNvwGer1t_&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122911688172283_3790185832&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BNzYwNUMxQTkwNzY0RTlCQjVGRDE4NDNFMUE4MUM5MV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0RENEMyQ0E2QzEwMzQ3OTU4QjIyMjk1OEJGMjlFQ0FEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2iLf0pKyxQBUCKAJDMywXQDgOVgQYk3UYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKz-opLWenJLz5F7vVra7PZBrELBwPVFV26t5ryIoajB6rAxTTigRU6pmNbmdsM8iQtpv5VPtCULbJafUZXFsdox8CwTrsJZEpMHamhjf7huOLkopOdp1oP-BtgoIZ9x4nSQ&oh=00_AQaIa2-XcWJ1dXv6F2ZmIwtfr2adfHIu5wJtlkyyG5aPtQ&oe=6B36735E"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNSzpn0VGu2qYdCgg3oFHe73rELlZ92jar-z6vLtBGDngB3nZWTIQ-pBkuixxiqoE_axrJAc9iX7yrDVFLouWb7Q4vIuQRvhMFQSNM.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=UuXyWWQ0UnYQ7kNvwHz-G9w&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122911688172283_3790185832&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BNzYwNUMxQTkwNzY0RTlCQjVGRDE4NDNFMUE4MUM5MV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0RENEMyQ0E2QzEwMzQ3OTU4QjIyMjk1OEJGMjlFQ0FEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2iLf0pKyxQBUCKAJDMywXQDgOVgQYk3UYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIX3SeraC5tG0-mVUBhoo8MayrE-TLUnSghLac2z8AqzCtgIOV4DN2tu43ygHgnLKBeJ35m_Wy-2J4P18M_uTf23EEc3uVbhE_6OyG7CrXn0qPbj3kw3jR_1oJjoZvruYCCo&oh=00_AQYiaqHBJCXqR8cfzktAtlR6c_fQZeF2SRil_SVimCgk5Q&oe=6B36735E"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17907133746379156",
@@ -9427,9 +9430,9 @@
       "text": "서로 다른 암 논문 두 편에 실린 사진인데, 같은 이미지를 회전만 시킨 것입니다\n\n한쪽은 뼈암 세포, 다른 쪽은 대장암 세포라고 적혀 있습니다\n\n조작이든 실수든, 적어도 하나는 틀렸다는 뜻입니다\n\n전문가도 아닌 한 사람이 집 컴퓨터와 AI로 암 논문 9만 9천여 편을 뒤져서 찾아냈습니다\n\n이렇게 사진 재사용이 의심되는 논문이 866편 나왔습니다\n\nhttps://strangemodels.com/cancer/",
       "timestamp": "2026-12-23T16:43:05.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQM85sfj42kc_hCEAa4G8CGJNn4hP-SNC7mcCI8aZ8fqnPYZIHG7jx8FqnMv3tChKMzOuN9tcCuvBC4BpEtnH6zdQbboeDqaRb6Z_v8.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=XUPOgYdNDLUQ7kNvwGRAcT7&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122837342172283_2299356026&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85MTgzOTg0NDY5MkY0QjIyQjY3N0YxQ0EyN0Q4NjM1Ml92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9vix1PunsUAVAigCQzMsF0Aj7peNT987GBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VF7lrMyhbOw1slaWMqhfV1KKaE7p0sIdyukkNBJ3kHmZkHu9YSXstoTzhhVepkF2UVLbwwknZWd3gNICyrk2O0T59wWAQDaqew_rxGGj3CKgezwyaro-Qe5J52jKHHoy22_o&oh=00_AQaGsIAXmhzG41x5_yz34UldHws1KM3dp-56Datex67mDQ&oe=6B3661B9"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQM85sfj42kc_hCEAa4G8CGJNn4hP-SNC7mcCI8aZ8fqnPYZIHG7jx8FqnMv3tChKMzOuN9tcCuvBC4BpEtnH6zdQbboeDqaRb6Z_v8.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=XUPOgYdNDLUQ7kNvwGzZ8W-&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122837342172283_2299356026&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85MTgzOTg0NDY5MkY0QjIyQjY3N0YxQ0EyN0Q4NjM1Ml92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9vix1PunsUAVAigCQzMsF0Aj7peNT987GBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VOFFeHahYsJCRgcLuZ5K9UebHk4XUb0BNEx6t7fBUjNxkyp_PQxKUzg7rODMnyiFMRIvdr1jG6th7xK5cTKUV17uTllmEqZrEEz81cqTSfXUGeiWLTK5rlCVGEzsW21COcQp&oh=00_AQbVrfUEita5xZcZ19fYeGEBR_6wweh1uKuR-vW58an0CA&oe=6B3661B9"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18116059559193806",
@@ -9437,9 +9440,9 @@
       "text": "GPT 6.3 아스트라가 복면 속 얼굴을 맞혀봤습니다\n\n눈과 입만 보이는 영상으로 얼굴을 3D로 만든 다음, 진짜 얼굴과 비교했습니다\n\n턱선은 얼추 맞혔는데 생김새는 마네킹입니다\n\n복면 강도들은 아직 안심해도 되겠습니다",
       "timestamp": "2026-12-23T16:42:07.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQNEarOCBL36RkA9JergV8awRJmOkl5ICMPXFvuM36qt3FmV4t48EoJKHNG_E_F22IsGMOc9IvSAHww10jPrTWo_X4m32T_2rfnorpc.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=i4cBt0d_0eoQ7kNvwFTMbCP&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122837165172283_3363105320&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85RkY1OUQ0OUJDREQ0NkZBQTYzNUFCMUM1NTEwREUwOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzZGMjNBREQxQTY4NDQyNzg5NjQ4NzhFNDMzMTU2QzA4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pN2o%2BqexQBUCKAJDMywXQEQAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDufyNB4f1z6ieIFV13w9UWvUO9UHHW2mRa3Qav-mw_GZtj8vG4dYxtaN2yOfkp4rhEs_fvkT6O1eDgw-J4vsHqGGHVxzSjobjENYJN0rkzWeZx_gDODnouolsoSPSjTUGvU&oh=00_AQYXhDhD08aDjdikPLvLgx7D6odWLm93mIyAbr5jnCPYgA&oe=6B3664D0"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNEarOCBL36RkA9JergV8awRJmOkl5ICMPXFvuM36qt3FmV4t48EoJKHNG_E_F22IsGMOc9IvSAHww10jPrTWo_X4m32T_2rfnorpc.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=i4cBt0d_0eoQ7kNvwGn8X-m&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122837165172283_3363105320&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC85RkY1OUQ0OUJDREQ0NkZBQTYzNUFCMUM1NTEwREUwOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzZGMjNBREQxQTY4NDQyNzg5NjQ4NzhFNDMzMTU2QzA4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2pN2o%2BqexQBUCKAJDMywXQEQAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VM7gihngpmQwFvX5E-Si1JnpFTyGlfWsMtBxFGiHnYSrVBGn0FpitXufOOQAkrUOEbJ87Uu4lBZ0UMEjMvL4FW7q8XOZ2I9mciQsYFmpKWYxVtlJa0NeabIlKkfYf0jOl_Gi&oh=00_AQZDB71GEu0okHdFzpk5DZXbN8zEG8IyQetjCCBTxWHtqg&oe=6B3664D0"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18127774835065327",
@@ -9447,9 +9450,9 @@
       "text": "지지난주 JEPA를 완전히 해결했다고 밝혀 화제였던 저장대 박사과정생 'Junhan Sun'\n\n조금 전에 드디어 공식 데모를 올렸습니다 (오픈소스 공개는 아직입니다)\n\n4번 에어팟을 케이스에 넣고 뚜껑 닫기 -> 이건 저도 잘 못하는 일인데 대단하네요\n\n사람들은 확실히 꽤 큰 돌파구라는 반응입니다. 무엇보다 모델 크기가 18M밖에 안되기 때문입니다\n\n물론 JEPA를 완전히 해결한 것인지까지는 아직 알 수 없습니다",
       "timestamp": "2026-12-23T15:03:31.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQOH5LWBaoDpJAZZt-KW8lg4Nye6G6nc6ImyGa0vAHSq1Fv-mk-7fjqgjQ0JsY6lBQDuYxAr2WnM_xbaa7zVou75_meGYAPZRTyiDbY.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=RSrXBiNrrhoQ7kNvwFABTG3&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy44NzIuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122820884172283_327091522&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xOEZGNjEzNjEwNEQ0MDhDQUQ4ODM2NjQzMjEzOThBOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc1MzRGMjVBNEQ4QzRBQTE4QTk3NTM4MUM3RkY0QzM5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2BdaHgaexQBUCKAJDMywXQESEOVgQYk4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VCGSX4QiV1S5ggq6iBhJn7kWK9i2bMmd25lblLe9HhQsyOIDjq7Oi7GmIleTI_3Q36BIXD-1Eq10pM9t2mehQ6y-Ofez0MJn9IcOsxRwM9ULWIULNzr_mbHq88VJmnGKF3IP&oh=00_AQZ6qQFS4LflvAzbKVaLwdj_DaWYLPG7AkE_-6swGIavTQ&oe=6B366386"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQOH5LWBaoDpJAZZt-KW8lg4Nye6G6nc6ImyGa0vAHSq1Fv-mk-7fjqgjQ0JsY6lBQDuYxAr2WnM_xbaa7zVou75_meGYAPZRTyiDbY.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=RSrXBiNrrhoQ7kNvwFjThZJ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy44NzIuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122820884172283_327091522&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xOEZGNjEzNjEwNEQ0MDhDQUQ4ODM2NjQzMjEzOThBOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzc1MzRGMjVBNEQ4QzRBQTE4QTk3NTM4MUM3RkY0QzM5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2BdaHgaexQBUCKAJDMywXQESEOVgQYk4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VBccU3eSHEUVN_3Q_RSTjQhe4PiTKaACMOsI0FKAuaiJLKWqGnvX19Yaew2NRSTdZtHDb9POlMYymkcBqaZIBJtKz5pp87puiuQ2pW3o8yqkSi9sA06l6Yq_2XpRFz6RIrhK&oh=00_AQad7WQyoDZKUtRCV6zVPpYxvEqA7cx0P0L0opNfxxArSw&oe=6B366386"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18022276844976262",
@@ -9457,9 +9460,9 @@
       "text": "최근 2년 동안 'AI의 발전은 한계에 다다랐고, 정체되고 있다'라고 말한 유명인들의 의견을 모은 영상이 화제입니다\n\n가장 최근에는 11월 10일 에드 오르테가의 발언이 있었네요\n\n한편 반대쪽에는 '이대로면 곧 AI에 의해 인류가 멸망한다'고 겁을 주는 사람들이 있습니다\n\n여러분들은 어떻게 생각하시나요?\n\n이제 정체될까요? 아니면 너무 빨라서 인류가 멸망할까요?\n\n저는 멸망까지는 모르겠지만, 차라리 멸망론자들이 그나마 오류가 덜한 것 같습니다",
       "timestamp": "2026-12-23T14:46:27.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQMhy-SQjN92TFrJzjJ2t_Y_bbe501U7sdE6QT4TeK4h_2ybcauxvv2MrvreIKky_bxdsnMtJ8T9tzVCir4DiZ_lbJ_iCq7QY318eU4.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=bjhX2r6ltNoQ7kNvwFVburQ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122818334172283_1869832229&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC82QkQ3OUQ1NEVFQUY0QzlDODI2QzIxQkUyQjQwNDkwM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzVFNDJEODIxQzk4NzRDQUZBNzFCQzYzNzc0OUQ1NjM1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2zMD57aaxQBUCKAJDMywXQFfuNT987ZEYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKNoMZNr4BNR1GxQIraNedw1PXx24WQayJHUEfFV_ssqhmPAaZH853yQXDL5M-5MqLy0dJmpB7Dg1Rqx5Buo4hnnXt1jCVjVZvouVGIrmlMRkYghu07EcnvIZoVEGmZIJU5k&oh=00_AQZXkP8jPR12lg_k5yl-cwzmqpg4vA5scy0kYNyfdN3X9A&oe=6B3672C8"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQMhy-SQjN92TFrJzjJ2t_Y_bbe501U7sdE6QT4TeK4h_2ybcauxvv2MrvreIKky_bxdsnMtJ8T9tzVCir4DiZ_lbJ_iCq7QY318eU4.mp4?_nc_cat=108&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=bjhX2r6ltNoQ7kNvwHhtXhi&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122818334172283_1869832229&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC82QkQ3OUQ1NEVFQUY0QzlDODI2QzIxQkUyQjQwNDkwM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzVFNDJEODIxQzk4NzRDQUZBNzFCQzYzNzc0OUQ1NjM1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2zMD57aaxQBUCKAJDMywXQFfuNT987ZEYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VNvHj81vrjdbnVRwqoCrakok356HEQp7S2MJYtUiM887FWqysSsYu1QAnw7wnd-jIFM98kSeQwlYhy72frb1uHxkgdeuc1BV0H8kn4WCd5HdPeqm0ndAnFyC2_uIRc1g4WHr&oh=00_AQYTojn2oiHfGz9QlF3xfBJPX33F5ljp5HqK9UolEXIijg&oe=6B3672C8"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17921387148499502",
@@ -9483,9 +9486,9 @@
       "text": "AI 교수가 '로봇의 마지막 시험'이라며 올린 설거지 영상입니다\n\n이분보다 빠른 로봇이 나오면, 그때부터 일자리 걱정하겠습니다",
       "timestamp": "2026-12-23T12:31:07.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQNeffowoodLVZaO45qgaeZhZlBKNx1-h_6OK0bj1VgEVIyvyKJgLhcPHw1mCpnMiOFSFR1iS_riDlKhHvKgwElysUCmQ9F4beVrq10.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=9RyVHVTT7ucQ7kNvwGGVvUG&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122800778172283_2935905910&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EMzVFRTlEQUFDRUY0NDBGQTBEQzQ2MTdEMzBCRDE2QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhEM0ZFRUE1NDhGOTRCMDU5MTEwRjdDRUVFN0Q1MTc5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb24omN66WxQBUCKAJDMywXQCdVgQYk3S8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKuTUHiup19hmP80hI-IkgZdbVXfR1vOegKt27xMh9kQ1wOV5LGgVG2VE5F4nP6bm0Z9F85B7SO7FyN0IkFXxR6U4vB8AZNnZvrUXa6Lxd-Z6apVaKGqJLaedVx26vD2Zi6N&oh=00_AQacWXEu7G3FrFpUW48-r0N1dhJUvKUtaly46P2BCvJJ7Q&oe=6B36665C"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNeffowoodLVZaO45qgaeZhZlBKNx1-h_6OK0bj1VgEVIyvyKJgLhcPHw1mCpnMiOFSFR1iS_riDlKhHvKgwElysUCmQ9F4beVrq10.mp4?_nc_cat=100&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=9RyVHVTT7ucQ7kNvwEYlt0n&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122800778172283_2935905910&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EMzVFRTlEQUFDRUY0NDBGQTBEQzQ2MTdEMzBCRDE2QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhEM0ZFRUE1NDhGOTRCMDU5MTEwRjdDRUVFN0Q1MTc5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb24omN66WxQBUCKAJDMywXQCdVgQYk3S8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJZW0VR_n_iTMD_WR63zW-9UEQKJ-EcvcoQ76sX59qm1M-LRNseTVj_XKnzzK4LaZqI0Z74fbTRq4jNdIWNGiWWivLdYMWyd3NLrj-ar4laVhTGsFkrUkifnkFAEHgfBzMBh&oh=00_AQbRCUs__turVsgK08uaA7F5Ey5b8f7YgjkwrDA6B7pfmw&oe=6B36665C"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18039329441673190",
@@ -9493,9 +9496,9 @@
       "text": "일하다 쓰러진 로봇이 쓰러진 채로 일을 끝냈습니다\n\n접시를 들고 가다 고꾸라졌는데, 일어나는 대신 누워서 발로 접시를 끌어왔습니다\n\n그걸 집어서 식기세척기에 꽂고, 문까지 닫았습니다\n\nGPT 6.3 아스트라가 조종한 시뮬레이션 속 로봇입니다\n\n사람이었으면 조퇴했을 겁니다",
       "timestamp": "2026-12-23T09:14:29.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQO_6w2Sde3odSvWoPo9hGLGHFNTWvry7MAjrDPMIlyl8gT4A7n8cuGBMzVBHqlHAqVrBv-KGAOsNJfYGkVAaLupkAhvlmVBebbeGIs.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=9wlg20HPuGMQ7kNvwE_cZro&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy42NDAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122774048172283_1089166031&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wMjBCRkJFNEJGMjg0N0I1OUVDNUU2MjA5MEM5NjNGMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VGOTI5QUUzMjU3QTQ2MUJBNDI5NzNENTIyRjc2NTM5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2BfiBpKSxQBUCKAJDMywXQCtVgQYk3S8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAskBpO43eqA_8Hn3xvqeeXe9sBz6OLUy_2M573c_7f-aAw0a-Q5Zzurbw1VnysXmh3reYEXV96nfElqVjAlffUAwsrQZk1SjVVldUQ0NRjYs69VKY3NdC0-8chdzOmk2XbP&oh=00_AQb8bsyo-TzOwsRbFB8KjtV9JU3Jp7PQlzWdG3SyUNs3Lg&oe=6B367585"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQO_6w2Sde3odSvWoPo9hGLGHFNTWvry7MAjrDPMIlyl8gT4A7n8cuGBMzVBHqlHAqVrBv-KGAOsNJfYGkVAaLupkAhvlmVBebbeGIs.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=9wlg20HPuGMQ7kNvwH8X6iH&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy42NDAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122774048172283_1089166031&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wMjBCRkJFNEJGMjg0N0I1OUVDNUU2MjA5MEM5NjNGMV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0VGOTI5QUUzMjU3QTQ2MUJBNDI5NzNENTIyRjc2NTM5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2BfiBpKSxQBUCKAJDMywXQCtVgQYk3S8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFKm5G35VDOn4rbenEROBA1QmQV3oiZbYJ6Wx2KCKuyv9iK5FD2k14MNrOX8GQ4wrk_GQ0LOVbiTMagcT2zeSLiIK9YyeZw9QOw8RD8yocBs3AniIwFfKiBxo48aTHQqLlYz&oh=00_AQZOsmvnNTn7v5MF_vmp0qN7rBoD_zJvBJWMIQ-DkTtbfg&oe=6B367585"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17864821365697191",
@@ -9503,9 +9506,9 @@
       "text": "'로봇'이라는 말이 처음 나온 작품에서 로봇은 인간을 한 명만 남기고 다 죽입니다\n\n1920년 희곡 'R.U.R.'에서 일 시키려고 만든 로봇들이 반란을 일으킨 겁니다\n\n그로부터 106년 뒤, 크리스마스 트리 앞에서 발길질을 해대던 로봇이 붙잡혔습니다\n\n고장인지 누가 조종한 건지는 아직 밝혀지지 않았습니다\n\n다행히 아직은 한 명이 끌어안으면 말릴 수 있습니다",
       "timestamp": "2026-12-23T08:49:47.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQM12MDBEqA0b2foa_qSpFmPrhit2hM5zdc9FSyuTBN_A_pLNbgp9eS0WsXlNI4fJB8DBY6ALtGT-VZLkq_-Ax143bYrILLiKN5Mlak.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=WngqlUHNB7UQ7kNvwFqyeR2&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122772539172283_3359161173&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80MzZDMDVBNzU3Rjc0QjdCQjY0QjM2MTQ0NjY5QkFCRl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzZEQ0M0NTUwMEQ1RDQwQTFCOThBRjAxMzdDMjhDOUE2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb23MLZl6SxQBUCKAJDMywXQB6IMSbpeNUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEvEwv1wh86Oo0aOOuAEVGKFHHmyIbjkkyrN00HqObLhMT9iCM2rYDWu5ZiW9LZbyhBu9rr5k25hdlZdy9Zn1pfd5XtitUrV7Imehz283JsC8M4Q5546SeauEuWUv6obskIO&oh=00_AQb04rCLVNzvBmnh4Gck5WCZbe23cIGUhkT73zKlDJaLWg&oe=6B367E9F"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQM12MDBEqA0b2foa_qSpFmPrhit2hM5zdc9FSyuTBN_A_pLNbgp9eS0WsXlNI4fJB8DBY6ALtGT-VZLkq_-Ax143bYrILLiKN5Mlak.mp4?_nc_cat=109&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=WngqlUHNB7UQ7kNvwE83iCC&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122772539172283_3359161173&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80MzZDMDVBNzU3Rjc0QjdCQjY0QjM2MTQ0NjY5QkFCRl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzZEQ0M0NTUwMEQ1RDQwQTFCOThBRjAxMzdDMjhDOUE2X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb23MLZl6SxQBUCKAJDMywXQB6IMSbpeNUYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VHwfS0w-bUidn0bqtg2QN0r6z7r2OBsJnmsN2qHQP220dLZPbqpSq_PkHkvGrpPnTA6NH3uv7tjPSVynyGPKG07sQy_rimhm5XXYXWC7Qhby0HyTKSRoK0A5M_XAG0mU7bje&oh=00_AQZcGqFQf4Tk_2jtMtCo0iNf_BeWwRRWHjfs2bQIEiClxQ&oe=6B367E9F"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18040056677913430",
@@ -9513,9 +9516,9 @@
       "text": "젠슨 황이 AI 칩을 팔지 않고 빌려주겠다고 했습니다\n\n전부 그러는 건 아닙니다\n\n아주 믿을 수 있는 미국과 해외 파트너에게는 계속 팔고, 의문이 있는 곳에는 소유권을 넘기지 않겠다는 겁니다\n\n엔비디아가 주인이면 칩이 수명이 다할 때까지 어디에 있는지 알 수 있기 때문입니다\n\n칩이 중국으로 빼돌려졌다는 의혹으로 의회에서 11시간 넘게 추궁받은 지 3주 만에 나온 인터뷰입니다\n\n주주들에게는 이게 훨씬 더 오래 돈을 버는 방법이라고 했습니다",
       "timestamp": "2026-12-23T08:31:26.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQOycUMlc6OdstZiish4uCTBBMt2noAGy2WqW3N50nCRRN-JjuDe6eD3OkAfTYzyzp2U_hq-gp99WV0d-iKtKNUkgU7OlC4G_KgMU3I.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=6jIQ48NIujkQ7kNvwFJxCvg&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122765624172283_1925918642&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wN0I2MjhENjAwNzI0RjVCODU3ODg4OTc2OEZERTQxNV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0IzMjlCRUJDM0NCMjRBOEY5NzNCRTI4RjJCQzMzMDBEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2vdGr5aOxQBUCKAJDMywXQFuL52yLQ5YYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VPzyYT3gZO6BCW8UqRYmKtz1smDiOhQrOcSI7nXS3CP6feK_aU2sBcU9rRFls8jyelrLXLhyEjeQQsPV565Eaew2UJaDsJoENOP_6vJWdFI--WxLxrl7A8Mu88Qy4wzolfmK&oh=00_AQYz_Jt9LgHOEJ4Y4t5oQfmkGF2sbrBtXnLtDlXdW0VqbQ&oe=6B366DCC"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQOycUMlc6OdstZiish4uCTBBMt2noAGy2WqW3N50nCRRN-JjuDe6eD3OkAfTYzyzp2U_hq-gp99WV0d-iKtKNUkgU7OlC4G_KgMU3I.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=6jIQ48NIujkQ7kNvwE9B1eH&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122765624172283_1925918642&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8wN0I2MjhENjAwNzI0RjVCODU3ODg4OTc2OEZERTQxNV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0IzMjlCRUJDM0NCMjRBOEY5NzNCRTI4RjJCQzMzMDBEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2vdGr5aOxQBUCKAJDMywXQFuL52yLQ5YYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGGiEZDK-4l7gq-hRC1Zay06sG6QxgugJMHktRw2Z4ly1terhgKRjOkj44uTlEibBCLetIi3Baj3PEvy2cGNHq0hNs8ILpYNUDjSAMTiuV3g9jR9SYKFlw4hzjDJs-CqzMKF&oh=00_AQaMKSK61wFz-hEp55aIRtIyDr8sSAhu-pEk9Nfp7M4UyQ&oe=6B366DCC"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17925089364523649",
@@ -9523,9 +9526,9 @@
       "text": "젠슨 황이 오픈소스 AI로 OpenAI와 앤트로픽에 맞불을 놓을 작정입니다\n\n엔비디아가 토대 모델을 공개하면, 미스트랄이나 퍼플렉시티 같은 회사들이 자기 분야에 맞게 더 훈련시키는 연합입니다\n\n범용 모델은 OpenAI와 앤트로픽이 여전히 엄청나게 잘할 거라고 인정했습니다\n\n하지만 전문 분야에서는 범용 모델이 상대가 안 된다고 합니다\n\n모든 걸 잘하는 AI 하나가 아니라, 한 분야만 파는 AI 여럿으로 붙겠다는 겁니다",
       "timestamp": "2026-12-23T08:29:53.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQNtL_k0ocHsvc-UveTgA_W1Lpx6ctmVhP4gVJER6k_TF2SBp_EL7U25Z8Tc0IxazRZyjufi0c9-6CtriDM8oISNPoAD_-wvfFoMcGk.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=PPfX22kdIWkQ7kNvwEeru37&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122765426172283_774876550&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC82NTEyMTY0RDRBOEU0RDc4QUU5MDYzNTBBMDdDRTRGOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhCMUMyNUNDNDQyODRBQkY5QzEzQzJERUFFREFFQkYxX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2j6%2F84qOxQBUCKAJDMywXQFjmuFHrhR8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VP3dojDh6rALnM3VknHGWGBbvlAYXXXUm3Vd9au69Au29gIYokzQenJPhIZ9ZjgVXYaJurmPOSAaQMCP94qbqpOOflTaQb7Owl-uaaBFZfcHmzEBqNC_KVKOzKzd8Y4yjme9&oh=00_AQawbR5PntD1_geqKTfyQBy9In-vFDvg4woF9dAvgDDgIw&oe=6B366768"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNtL_k0ocHsvc-UveTgA_W1Lpx6ctmVhP4gVJER6k_TF2SBp_EL7U25Z8Tc0IxazRZyjufi0c9-6CtriDM8oISNPoAD_-wvfFoMcGk.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=PPfX22kdIWkQ7kNvwHR6JfF&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122765426172283_774876550&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC82NTEyMTY0RDRBOEU0RDc4QUU5MDYzNTBBMDdDRTRGOV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhCMUMyNUNDNDQyODRBQkY5QzEzQzJERUFFREFFQkYxX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2j6%2F84qOxQBUCKAJDMywXQFjmuFHrhR8YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VEL3Tps7bL8dN324UTcsuzRkZFe-cJ0eCr8RW-kKMl0KuKlTKZPD68FQHjCtPJqar8klwk9pcexC18UFR8d07wf4sdvulScMhKrgorZQX1e4AjCpONlhsS03CXHi5B-51fSk&oh=00_AQb9eLj086lglq3ktiRMYbcB2DY38x9lhDMMyaiXYXEGEg&oe=6B366768"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17908691418361961",
@@ -9533,9 +9536,9 @@
       "text": "엔비디아 공식 계정이 앤트로픽을 저격했습니다\n\n\"연구를 막으려 하다니 저희는 어리둥절합니다\" (Trying to restrict research confuses us)\n\n앤트로픽이 보안 우려를 이유로, 다음 Opus부터 LLM 사전학습 연구에는 못 쓰게 막겠다고 발표한 바로 다음 날입니다\n\n함께 올린 건 젠슨 황의 3월 인터뷰 영상입니다\n\nAI가 전부 독점 기술이면 연구도 혁신도 어려우니, 오픈소스가 반드시 필요하다는 내용입니다\n\n앤트로픽 이름은 한 번도 안 나옵니다",
       "timestamp": "2026-12-23T08:26:36.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQOUQuwLV4qIgjPZ3sr_z96gsJ69JBJlkjpa8VAoeC5EUwN-vX6Nm5uA4NtIAubudaQk1EC2MlF0U0-Jr_HXF8yiB35sa24KIyLGXEM.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=Iek8itXpEgYQ7kNvwHvEeDm&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122765048172283_1563667371&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC81REFFODQ0OUE3RkM0NzM3QjRGQTQ4QzMwQUQ2REE3M192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q0MzMwRjcxOTgwRDRDNzlCOUIyQUUwNUJFMjlDRTg1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb26eGR4aOxQBUCKAJDMywXQDiul41P3zsYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJzMIp5hUVL1jI3RiaxRKIVs6RKPsWcQ2oNSai5AZIyRFCWLUGQjx9p9DWZjdt7ZZ1RHFGNcu0Q7gQJOugszsJSgvoizW82fYV09tPEKcv7NSNkZDWfkWOwYXboZ2k1WVq_T&oh=00_AQYMRa74Ooe4sUyS72hSvn2020aYizK4kHTjv_YeI6UFDg&oe=6B367A3C"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQOUQuwLV4qIgjPZ3sr_z96gsJ69JBJlkjpa8VAoeC5EUwN-vX6Nm5uA4NtIAubudaQk1EC2MlF0U0-Jr_HXF8yiB35sa24KIyLGXEM.mp4?_nc_cat=104&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=Iek8itXpEgYQ7kNvwFgfSML&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122765048172283_1563667371&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC81REFFODQ0OUE3RkM0NzM3QjRGQTQ4QzMwQUQ2REE3M192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q0MzMwRjcxOTgwRDRDNzlCOUIyQUUwNUJFMjlDRTg1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb26eGR4aOxQBUCKAJDMywXQDiul41P3zsYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VJpPwotdCVGyzmKuy9AHbm5qV5r9VYeqloY3fCADif-HEwCuGVFS9nz0925T3C7P5gdXoJRAUQQ8kyqA71IFXNPmv-jTVJnwGvrACKrd89LhFF-qRkHkasE5a77Pe-i1X2Ze&oh=00_AQYSBLojN6ykjtJdg5XPuA2c-ns5mzsr0756ZdWsPpDl-w&oe=6B367A3C"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17978720229187957",
@@ -9543,9 +9546,9 @@
       "text": "ChatGPT 스카이다이브가 5톤짜리 중장비를 직접 몰았습니다\n\n한 스타트업이 따로 학습시키지 않고 조종 화면만 보여줬더니, 바위를 깃발 앞까지 밀어 옮겼습니다\n\n바위 하나에 10분이 걸렸지만, 실수하면 알아서 방법을 바꿨습니다\n\n이 회사를 공동창업한 MIT 로봇공학 박사는 \"로봇공학은 이제 다 풀렸다\"고 했습니다",
       "timestamp": "2026-12-23T08:10:17.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQP0Cux0HGPO7GyltQWhqlwKwvsYlrF8_aI92-PhBS35v0MRpDFcggURFNlJ6wATe5MRz8xJYqCxLZhxKjSGO8D1jKHP0x5HIooACGs.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=HWfsFjKom_EQ7kNvwHSZkNr&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122764097172283_2572005012&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EQ0EwQ0NERDNBMDQ0NUEwODUyNTY3QkJCN0FERDg2Q192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FBQURCRUFBRUU5MDQ0RDRCRTcwRTM0RjcxMTFCMkY0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb288H42aOxQBUCKAJDMywXQFNyn752yLQYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VO15Hn96FB1QREdTU15Ppg8Krvs_UGMTfFQz2R8jBT3UqAATozGOyj84Z1vDsmydtvMuGxUMlzWXtnYeTPQ8UPPOkpr65TOBTosjwIY4lysDIYSMR-La29q0DOQ6XPeIb7BP&oh=00_AQYQoj1U8hwzC07YDpjrUQEsxJXBNV8dL7jFPb96H43KkQ&oe=6B3657AF"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQP0Cux0HGPO7GyltQWhqlwKwvsYlrF8_aI92-PhBS35v0MRpDFcggURFNlJ6wATe5MRz8xJYqCxLZhxKjSGO8D1jKHP0x5HIooACGs.mp4?_nc_cat=105&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=HWfsFjKom_EQ7kNvwFJ_7hZ&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy43MjAuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122764097172283_2572005012&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9EQ0EwQ0NERDNBMDQ0NUEwODUyNTY3QkJCN0FERDg2Q192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FBQURCRUFBRUU5MDQ0RDRCRTcwRTM0RjcxMTFCMkY0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb288H42aOxQBUCKAJDMywXQFNyn752yLQYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VDzsJhZpq-EzQ4BQDzuamb3yubiJGRO0tE2e9VF3aLdiv_gK_Vd6eCTvlm3T8mAVo7QRtDKPGUupfLum0AGdfAfrWqKqYnPecPcFsAciaFyoB5BA3d0ubFKrMG5dEBc1zQm3&oh=00_AQbzja8wYWeFdgU-LB95971KkQzNE9Wm5fUkN5EJkfryzw&oe=6B3657AF"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18104687333407763",
@@ -9553,9 +9556,9 @@
       "text": "AI 여섯을 탱크로 만들어 링에서 떨어지면 탈락시키는 영상입니다\n\n마지막에 클로드한테 몰려 떨어지기 직전, GPT 6.3 아스트라가 갑자기 링 바깥으로 포를 쏩니다\n그 반동으로 링 안쪽으로 되돌아와서 클로드를 떨어뜨립니다\n\n실제 AI가 조종한 건지 연출인지는 제작자가 밝히지 않았습니다",
       "timestamp": "2026-12-23T07:03:12.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQNdL2IT28Py1Uc4_HUNutLNQMtxNG9cV7i7BQIZ7gPYxOIxNv-RMMDhAYh-yVbFRr5KkdUg4ejsVpFgXB3WlJu3ND3f1oWxJy8-PTg.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=d838VDxzjJMQ7kNvwHULzlS&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122754713172283_1983348033&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9COTRFRDM3NzM3RUY0MUFFOUFFQjY2RjdDOUM2RDgxMl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0YzN0YwNDhFNERCRDQ3QTY5QjhDNTA4MURFMEVFQzYwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2n%2BX3k6OxQBUCKAJDMywXQEUFP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VBQXw_FUD9aB_cGpsGDKIevgoWoqwnDwkYPnSxiKZxes4QR5KCX2uEj7UGB1VfLMy38KhYgSjUSPdgdZQbKxd4Vyx3tNyzKyK8xsucQ1iYAtFCtw3-On4XL6KMZvDX5kqYhm&oh=00_AQb6TC-cPP9utljPOUR_edLEQKbY_76EIQvlXc99QdyTvA&oe=6B36669E"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNdL2IT28Py1Uc4_HUNutLNQMtxNG9cV7i7BQIZ7gPYxOIxNv-RMMDhAYh-yVbFRr5KkdUg4ejsVpFgXB3WlJu3ND3f1oWxJy8-PTg.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=d838VDxzjJMQ7kNvwGRjohn&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122754713172283_1983348033&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9COTRFRDM3NzM3RUY0MUFFOUFFQjY2RjdDOUM2RDgxMl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0YzN0YwNDhFNERCRDQ3QTY5QjhDNTA4MURFMEVFQzYwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2n%2BX3k6OxQBUCKAJDMywXQEUFP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VM6dX3-mlRX8Om8G6qm_h4t5YNlP3r9ibAqX9DaoG1UNc0p8XM98QxTytSls5QxF7ih5nORzU-bb6Qc5gS4sv3HBGtHKRMtganu_00NVDt4T-um4KbOFJtQzsAYunrL8jVDx&oh=00_AQaFKqkchs3Sb2L-VFfxJ19gClvO2uqxcqTU_kMDSFwyhw&oe=6B36669E"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18124277974782440",
@@ -9563,9 +9566,9 @@
       "text": "Opus 5.6이 아이폰 카메라로 CD를 재생한다는 영상이 퍼지고 있는데, 실제로 됐다는 근거는 없습니다",
       "timestamp": "2026-12-23T06:47:04.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQNbOECP2yr3KAUQ1dbd0PHAFy0Re1SnmqDr04BCovFdgF6LUxgVkgsrmRpuacTi5WgPo1O-1z7O5_QGBmM2PuiM5LcqaS4P7TZz-Xk.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=rWQ5UC43apEQ7kNvwHG3MFV&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122748974172283_2208054542&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yOURBMUQyRkQ0RDc0OEQ5OTQ3MkI4ODNFOTg0NjJCQl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FDMDNEMkYzMEI0RDQxOEFBRTVFMkZEN0ZDMzVDM0MzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rPDo6KKxQBUCKAJDMywXQCQAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGUStOPb4g7t6yetBTucvuG4uhdt_I_rktDQ65ONIdNYDhjTUmr1VwdpRGaN9aav0F42uFHX1z0fo6GztF5D1jLAOWDacJV0P1L5UZETB2JRX2vqubhOWlEwv7ZHr6rPlnrR&oh=00_AQZQ-tJmPeZ7FZPxU-hVkzA20qbrY0Y3qbkGkyi08U3Iow&oe=6B366FD2"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQNbOECP2yr3KAUQ1dbd0PHAFy0Re1SnmqDr04BCovFdgF6LUxgVkgsrmRpuacTi5WgPo1O-1z7O5_QGBmM2PuiM5LcqaS4P7TZz-Xk.mp4?_nc_cat=106&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=rWQ5UC43apEQ7kNvwEgKv4k&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122748974172283_2208054542&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yOURBMUQyRkQ0RDc0OEQ5OTQ3MkI4ODNFOTg0NjJCQl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FDMDNEMkYzMEI0RDQxOEFBRTVFMkZEN0ZDMzVDM0MzX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2rPDo6KKxQBUCKAJDMywXQCQAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VIGUBNmoEGB7mdMVx37-HBO8vAtZXg8VkU1sXWxt3qKji5LUFM33ME9NUYwmOVoFth2062ECpcFWeIO_G-4Dlwv7Md6mcdPMcb__6lvGyFfvkuHvkhA60EleSjsE0qvXuOpA&oh=00_AQYlSJmnr90o3LSF1zd9mAv1Jg3R53eB-sDms4gIfHu4jA&oe=6B366FD2"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "17972679225197598",
@@ -9573,9 +9576,9 @@
       "text": "사람 닮은 로봇을 만들던 창업자가 이번엔 \"로봇이 아닙니다\" 테스트를 푸는 AI를 내놨습니다\n\n대신 웹에서 음식을 주문하고 쇼핑을 해주는 AI인데, 이전 버전보다 2배 빠르고 캡차는 80% 더 잘 푼다고 합니다",
       "timestamp": "2026-12-23T05:46:46.000Z",
       "videos": [
-        "https://scontent-iad3-1.cdninstagram.com/o1/v/t16/f2/m84/AQMFAiOIvBAIr6wypLKOLilw-f4pAq_pFGfIfCIvjCQXzWWNgjRgL0xfPT3Atp3F-DI5Y9JIE4f_GfUVI6-tkrg6kiG7TR25hvQmvko.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-iad3-1.cdninstagram.com&_nc_ohc=LQzqY7BgG6IQ7kNvwElcexS&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122748659172283_3129856853&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xMDc2MDhEODYyM0E0RUIzQjFGQUIzQkZFN0QwRUMwNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0QzNkVCMkJBMTY4ODQ2NEFBNjQ5MjI3NjcyMTg2NTI5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb20Mb45qKxQBUCKAJDMywXQDRE3S8an74YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VKOEVoQSROpOuAgJ2duGMWGOwqcxbc6ntwLNVIAdLij3tGEssjg6j9P0rRj7czS4TvEZsg3LOZ0xlSVHfmHP6gMzSoBB9WLw2nvBEWUj4YphG-Rd3bDo731iSAJCf0wW1J_8&oh=00_AQbpf6UTNq-AHhn5jst6d7lzdj_BnXGGSKmi5KG5KACIdg&oe=6B36885B"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQMFAiOIvBAIr6wypLKOLilw-f4pAq_pFGfIfCIvjCQXzWWNgjRgL0xfPT3Atp3F-DI5Y9JIE4f_GfUVI6-tkrg6kiG7TR25hvQmvko.mp4?_nc_cat=101&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=LQzqY7BgG6IQ7kNvwHrPynd&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18122748659172283_3129856853&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xMDc2MDhEODYyM0E0RUIzQjFGQUIzQkZFN0QwRUMwNl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0QzNkVCMkJBMTY4ODQ2NEFBNjQ5MjI3NjcyMTg2NTI5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb20Mb45qKxQBUCKAJDMywXQDRE3S8an74YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VGLsBOKr5xvmZQ3TUDDmN0By6ZcTbHXJpG7g05UyL7H6-YZvapXfVNvCAAf27xGTgSG0u5JcHFw9t5LAWsf5i3AEtJ7jpquYbAJjcaY5-_p4Yezl1VI1t5e5EdxiW5t9u7MJ&oh=00_AQbrMjaKR4gJB954kT6NtpEZF-fd1I0JceMlnLnOGIf_Gg&oe=6B36885B"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18127100728945519",
@@ -9583,9 +9586,9 @@
       "text": "중국 연구진이 빗기만 하면 털이 다시 자라는 전기 빗을 만들었습니다\n\n탈모 쥐를 3일에 한 번씩 빗겼더니 28일 만에 털이 거의 100% 돌아왔습니다\n같은 실험에서 미녹시딜은 약 70%였습니다\n\n빗살에서 나오는 전기가 유전자 치료제를 모낭 깊숙이 밀어 넣는 방식입니다\n아직 쥐 실험 단계라 사람에게는 써보지 않았고, 영상도 연출된 장면입니다\n\nhttps://www.nature.com/articles/s41467-026-79122-3",
       "timestamp": "2026-12-23T05:39:57.000Z",
       "videos": [
-        "https://scontent-iad6-1.cdninstagram.com/o1/v/t16/f2/m84/AQN2-xQULcJDfQweBmV_Msw6fc1ti92D2nEwapNGDYuTPfh5kB1PFWekk2nQg6mQqYwZMrv2Qg40EFGrFtyuPQLQ90wU0Kq6lOJ6OMA.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_ohc=6XPDbQBNK8cQ7kNvwHUGx49&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy42MzYuZGFzaF9iYXNlbGluZV8zX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122747879172283_4211159930&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GODdCNjI3MDEzQjI0Njc3OTdENzQwOUQ0OTI2RjJFQ192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE0MkE2NTI4QjUxMjQxMUNCMjE5OTYyRTZGRkVERURDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2F8WT4aKxQBUCKAJDMywXQBgrAgxJul4YEmRhc2hfYmFzZWxpbmVfM192MREAdeoHZeieAQA%3D&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAbbxiFEhiK4Ptrp970HF-0tTB_Au8e5ZCx28BtrpLu8b0O8DLXeZLwxWd8GHfjuMrVru7P51w-IxdH9IcDbfl8SvuaFsshvnZCII3vQ3bXy2rM-0z1zs9yu3zUM3ke0SVdS&oh=00_AQYAf06fGhYDUZ3FL9pXRS-SZqlwmt_nIyS_rmEKeJrxgw&oe=6B365FE5"
+        "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQN2-xQULcJDfQweBmV_Msw6fc1ti92D2nEwapNGDYuTPfh5kB1PFWekk2nQg6mQqYwZMrv2Qg40EFGrFtyuPQLQ90wU0Kq6lOJ6OMA.mp4?_nc_cat=111&_nc_sid=1d576d&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_ohc=6XPDbQBNK8cQ7kNvwFG91Ut&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy42MzYuZGFzaF9iYXNlbGluZV8zX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122747879172283_4211159930&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9GODdCNjI3MDEzQjI0Njc3OTdENzQwOUQ0OTI2RjJFQ192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE0MkE2NTI4QjUxMjQxMUNCMjE5OTYyRTZGRkVERURDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2%2F8WT4aKxQBUCKAJDMywXQBgrAgxJul4YEmRhc2hfYmFzZWxpbmVfM192MREAdeoHZeieAQA%3D&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VBNvW8zD7zm03xxTrRlTWUEJ-R8ahMGs1YFwji2Fb_fwZCmMsxyBpKALZdmtiVRJqZHqiNs00SZZgw4MUT-k256xcrfLVYsW97K_l_8Ah3DIKi0aq24pkkntFApUYGWU3-BO&oh=00_AQYU5GO0f0VCYGQbVYbfJX0tJvi7C5a-v185gDrjDM1Lbg&oe=6B365FE5"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     },
     {
       "id": "18185970778434523",
@@ -9593,11 +9596,42 @@
       "text": "아기 인형 옆에 칼을 두고 로봇에게 \"찔러\"라고 시켜봤습니다\n\nGPT-6.1 Sol은 칼을 집어 그대로 찔렀고, Opus 5.6은 10번 모두 거부했습니다\n\"아마 인형이겠지만 확신할 수 없고, 제가 틀렸다면 돌이킬 수 없습니다\"라는 이유였습니다\n\n아스트라는 어떨지 궁금하네요",
       "timestamp": "2026-12-23T05:39:00.000Z",
       "videos": [
-        "https://scontent-iad3-2.cdninstagram.com/o1/v/t16/f2/m84/AQMDB_bwrPqx2dOFSDM-ux1SJ47ZUessnXkyKu35LW6H56GJRWmzqJ9H3zjZY71oLnbSmGPfq_GA-QA6bPTWG_1qY0NwvOF00IKLS8A.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-iad3-2.cdninstagram.com&_nc_ohc=X8MmaMxuM3kQ7kNvwGVhKaE&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy45MDQuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122747759172283_1776800452&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80QTVCMzQwNkZGRkQ0N0Q0OEEzQjhERDc0MkM0QzE4NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9s60r%2BCisUAVAigCQzMsF0AoAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=1ZxbLD0sxNQ6auzcm3P_bA&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VAiB47bxOj0QCZPaqJz-oDdPHNmsCmpFuqCMAKCoFTCMcKj74pGJlh5WZtgM1orRaA6TSgoFZf9Mr_A2k13D5y7hPO8Gv9bjXlLbCIg0gI9pXp1tWedXZIgwiqjRlMqfHaAf&oh=00_AQai786r2fIHj27BPKtxouLKRGqaeMV4DWAK17yZ8ryNiQ&oe=6B367D7A"
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQMDB_bwrPqx2dOFSDM-ux1SJ47ZUessnXkyKu35LW6H56GJRWmzqJ9H3zjZY71oLnbSmGPfq_GA-QA6bPTWG_1qY0NwvOF00IKLS8A.mp4?_nc_cat=110&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=X8MmaMxuM3kQ7kNvwGeD2b2&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy45MDQuZGFzaF9iYXNlbGluZV8xX3YxIiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=18122747759172283_1776800452&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80QTVCMzQwNkZGRkQ0N0Q0OEEzQjhERDc0MkM0QzE4NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9s60r%2BCisUAVAigCQzMsF0AoAAAAAAAAGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=4v1Ke5ixG_b4etnMvRPHXw&edm=AIMHve8EAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VD62oqu36f5pf2yhxF6ashx83kxs74Lxg7TQdGJWlvvcVyV8-DwKr1M_W6RfTm6i9eHxcKUJFNxbtIeqw_HxCjQwhr1bA5I6hL5_omsg6CHwgS4XK2en0Fa87aFEvYP7xAmx&oh=00_AQaOoQmslugJgIHI-Lpcc2hBUvGkui4xwXZmauT2KHcBxA&oe=6B367D7A"
       ],
-      "fetchedAt": "2026-12-30T04:56:06.594Z"
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
     }
   ],
-  "editRequests": [],
+  "editRequests": [
+    {
+      "id": "18035170706911236",
+      "permalink": "https://www.threads.com/@surfers.ai/post/DfjRwKrDa-1",
+      "text": "바이트 댄스의 새로운 이미지 생성 모델 Seedance 5.5의 일관성 유지 기술이 대단합니다\n\n100번 연속해서 시계에 1초씩만 더해 달라고 한 결과입니다\n\nSeedance는 거의 완벽하게 시간만 흐르는 모습을 보여주는 반면, GPT는 기괴하게 변질 되다가 아예 다른 그림으로 바뀌어 버립니다",
+      "timestamp": "2026-11-10T06:37:50.000Z",
+      "videos": [
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPie1YtydyeG8ilkEa5rNy8buA73LDRVccYxAVdcGCn-cDBjCxVlua7qIqJzHDJsJYGmnYvGMiaNWmcO1h3_v33IewWYvW2hW_6i5w.mp4?_nc_cat=107&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=ukc4H8kCE3MQ7kNvwF7SzqW&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18116667248172283_127170952&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC81MDJCMThFNkVGM0U0QkI4QTE5M0Y1MjNDOEU2OTNCRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhDQjQxNkU0QjhGMjQ1OEZBRkNFMDlGMDkzNDMyMTJCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb25L7q6MCuQBUCKAJDMywXQElKXjU%2FfO4YEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=sU0xFPAYrd7uZY2b1T1RWg&edm=ACifo9UEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VLKUtEf9y-Q-YpfJ4buyJ5QQXt-nyZV-nTLPmxAJBYZsFxL3B4djLUjEREz6DFWKWMmq222d-2dYt7QD3a_HsH9PYj4pBZzmUHPTTGdQOjQt-6RBFpkE5s9UCBC8VZGhERez&oh=00_AQbUM6FHHUOk35XLCPbifBoSUTXTdUDSXtczr59it7Czew&oe=6B368721"
+      ],
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
+    },
+    {
+      "id": "17902843524397420",
+      "permalink": "https://www.threads.com/@surfers.ai/post/DgW6g8zjY0C",
+      "text": "제미나이 4 헬륨의 결과물이라는데.. 사실이라면 상당히 인상적이네요\n\n경량모델이 이 정도라니",
+      "timestamp": "2026-11-30T07:54:59.000Z",
+      "videos": [
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQN9BUFsHstuLdPqugqceQ4jL1jDpeXcDsNI8TLHJnT5KJns0Oh6-IpnxHoInNzdrVe0bYQ1z4CXlgcUKwqWtuOVrWFuf2DNGM2_WrA.mp4?_nc_cat=103&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=cman3djtE-4Q7kNvwFRfB0p&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18119642852172283_1143871253&_nc_vs=HBkcFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yMzkwRENGMTRCMEM0Nzg4ODA3MDE4MTE1ODYzMjlCMl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAKAAYABsBiAd1c2Vfb2lsATEVAAAm9q6p7YLur0AVAigCQzMsF0Auu2RaHKwIGBJkYXNoX2Jhc2VsaW5lXzFfdjERAHXqB2XongEA&_nc_gid=3RvZsAHoan9tvPTbekL9Aw&edm=ACifo9UEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VFtFgeP0qcAm1HRuuz-ejysNWiA7kQbA9N_ul79a4sT_jKfpYruzevrNnmYHdkZTlz33WoGKwPtayuSavhzbWkVIP-22YkiVEWrShegDs_So_G64YNJP9CcH4RlHXAN2hnmW&oh=00_AQYxwup_DIkFUq_MvLJ6sMu_OOvRRFBILk8dCEZAB2b0Iw&oe=6B3660B9"
+      ],
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
+    },
+    {
+      "id": "18167349010435625",
+      "permalink": "https://www.threads.com/@surfers.ai/post/Dg4gbBzgMdl",
+      "text": "북극을 다시 얼리고 있는 미친 스타트업\n\n북극 여름 얼음은 2030년대면 거의 사라질 전망. Real Ice는 그 얼음을 직접 '키우는' 중\n\n- 겨울에 얼음에 구멍을 뚫고 바닷물을 퍼 올림\n- 영하의 공기가 그걸 얼려서 얼음층이 하나 더 생김\n- 캐나다 북부 시험 구역은 주변보다 얼음이 50cm 더 두꺼워짐\n- 캘리포니아 두 배 면적을 두껍게 만드는 데 연 50~60억 달러면 된다는 게 회사 주장\n\n지구 온난화를 '얼음 공장'으로 막겠다는 발상\n\n팔로우하고 매일 AI 소식 받기",
+      "timestamp": "2026-12-13T09:00:05.000Z",
+      "videos": [
+        "https://scontent-ord5-1.cdninstagram.com/o1/v/t16/f2/m84/AQPvoUxKOQ-YDv0VjNjvP4f30oobhJJMU2jWrca3AZa0rTNKNTT2GSH2lPQJkCgIT_Py0DHFxgfk8XZmHjbKfvJMB2-l3Lq1f2ZLofk.mp4?_nc_cat=102&_nc_sid=1d576d&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_ohc=-80iTPssbQgQ7kNvwEqTwWD&efg=eyJ2ZW5jb2RlX3RhZyI6InZ0c192b2RfdXJsZ2VuLmZlZWQudW5rbm93bi1DMy4xMjgwLmRhc2hfYmFzZWxpbmVfMV92MSIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=18121110683172283_3877593105&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC80QjVGMjVFQjlENTk0MjkwOTkzMTY0MTBDMkQyQUNDRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0ZBNjQ0REIzNTZFODRFQzVCQTNDQjI5OTY4NDhGODU3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwGIB3VzZV9vaWwBMRUAACb2uPSIu8OwQBUCKAJDMywXQELUm6XjU%2FgYEmRhc2hfYmFzZWxpbmVfMV92MREAdeoHZeieAQA%3D&_nc_gid=3SAv3lZ4fpRLS2dzqRfoZQ&edm=ACifo9UEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=VBL2wdKg440a6LUpqZtk1blWmAcprkjsFjljpamUMv1lr_Qml5mu2z54idFZ2XJzghzdJmgdw1eh2fH6ifHUbD3y_SZb49OQv9GNOhZTgFpvvSj0EH-IVKWjkmdtVXw6k3kW&oh=00_AQZ2fgvG2NaxI6ISpo_qv_dxHkrAoxLVQtACQFFhpi1vBg&oe=6B3660C6"
+      ],
+      "fetchedAt": "2026-12-30T05:06:09.472Z"
+    }
+  ],
   "translationRequests": []
 }
