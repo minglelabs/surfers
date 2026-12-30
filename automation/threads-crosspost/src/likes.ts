@@ -15,6 +15,8 @@ export type PostLikes = {
 };
 export type LikesState = {
   posts: Record<string, PostLikes>;
+  /** Posts whose likes could not be read, and when that was last tried. */
+  missed?: Record<string, string> | undefined;
   /** After a refusal nothing is read before this moment. */
   pausedUntil?: string | undefined;
   /** Since when no likes could be read at all, and whether the owner was told. */
@@ -62,9 +64,13 @@ export async function readLikes(state: LikesState, deps: LikesDeps, options: Lik
   state.pausedUntil = undefined;
   const listed = deps.feed.filter((item) => item.videos.length > 0 && Date.parse(item.timestamp) <= now.getTime());
   const age = (item: YoutubeFeedItem) => now.getTime() - Date.parse(item.timestamp);
+  const missed = Object.fromEntries(listed.flatMap(({ id }) => (state.missed?.[id] ? [[id, state.missed[id]]] : [])));
+  state.missed = missed;
   state.posts = Object.fromEntries(listed.flatMap(({ id }) => (state.posts[id] ? [[id, state.posts[id]]] : [])));
   // The newest first: only they can still be fast.
   const items = listed
+    // One unreadable post (deleted, say) is tried again now and then, not every minute.
+    .filter((item) => !missed[item.id] || age(item) <= FAST_WITHIN || now.getTime() - Date.parse(missed[item.id]!) >= HOUR)
     .filter((item) => due(age(item), state.posts[item.id], options, now.getTime()))
     .sort((a, b) => age(a) - age(b))
     .slice(0, PER_RUN);
@@ -79,9 +85,11 @@ export async function readLikes(state: LikesState, deps: LikesDeps, options: Lik
         try {
           count = await deps.read(permalink);
         } catch (error) {
-          problems.push(error instanceof Error ? error.message : String(error));
+          problems.push(`${permalink}: ${error instanceof Error ? error.message : String(error)}`);
+          missed[id] = now.toISOString();
           return;
         }
+        delete missed[id];
         const before = state.posts[id]?.passed;
         const passed = before ?? (count >= options.enough ? "likes" : age(item) <= FAST_WITHIN && count >= options.fast ? "fast" : undefined);
         state.posts[id] = { count, at: now.toISOString(), passed };
@@ -95,7 +103,7 @@ export async function readLikes(state: LikesState, deps: LikesDeps, options: Lik
     state.unread = undefined;
     return;
   }
-  state.pausedUntil = new Date(now.getTime() + PAUSE).toISOString();
+  if (items.length > 1) state.pausedUntil = new Date(now.getTime() + PAUSE).toISOString();
   state.unread ??= { since: now.toISOString() };
   if (!state.unread.told && now.getTime() - Date.parse(state.unread.since) >= ALARM) {
     state.unread.told = true;

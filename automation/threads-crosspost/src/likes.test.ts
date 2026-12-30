@@ -49,9 +49,19 @@ test("one last look after a day decides; pictures are not read", async () => {
 });
 
 test("a refusal pauses the reading and is reported once after a day", async () => {
-  const { reads, notes, state, at } = setup([post("a")], () => {
+  const { reads, notes, state, at } = setup([post("a"), post("b")], () => {
     throw new Error("The embed page answered 429.");
   });
-  for (const minute of [1, 3, 7, 800, 1450, 1500]) await at(minute);
-  assert.deepEqual([reads.length, notes.length, state.posts], [5, 1, {}]);
+  for (const minute of [1, 3, 7, 800, 1450, 1520]) await at(minute);
+  assert.deepEqual([reads.length, notes.length, state.posts], [10, 1, {}]);
+});
+
+test("one unreadable post does not hold up the others", async () => {
+  const { reads, state, at } = setup([post("gone"), post("new", 100)], (id) => {
+    if (id === "gone") throw new Error("The embed page shows no counts.");
+    return 5;
+  });
+  for (const minute of [90, 91, 95, 108, 151]) await at(minute);
+  assert.deepEqual(reads, ["gone@90", "new@108", "new@151", "gone@151"]);
+  assert.equal(state.posts.new?.passed, "fast");
 });
